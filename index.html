@@ -132,6 +132,14 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .post:hover .cap,.post:focus-visible .cap{opacity:1}
 .post.ph{display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,#6a1429,#2a0610)}
 .post.ph svg{width:44%;opacity:.5}
+.igside{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.igprof{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.igprof[hidden]{display:none}
+.igprof img{width:56px;height:56px;border-radius:50%;border:2px solid var(--gold);object-fit:cover}
+.igprof b{display:block;font-family:"Archivo Narrow",sans-serif;font-size:19px}
+.igprof small{color:#e7cfd5;font-size:14px}
+.post .ico{position:absolute;top:10px;right:10px;width:22px;height:22px;filter:drop-shadow(0 1px 3px #0009)}
+.post .st{display:inline-block;margin-top:4px;font-size:13px;color:var(--gold)}
 @media(max-width:600px){.posts{grid-template-columns:repeat(2,minmax(0,1fr))}.post .cap{opacity:1}}
 @media(prefers-reduced-motion:reduce){.post img{transition:none}}
 
@@ -249,7 +257,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
         <h2>Dal palco, ultimi post</h2>
         <p class="lead">Montaggi, regie e spettacoli: le foto arrivano da sole dal mio Instagram.</p>
       </div>
-      <a class="btn main" href="https://www.instagram.com/salandrewhall/">@salandrewhall</a>
+      <div class="igside"><a class="igprof" id="igprof" href="https://www.instagram.com/salandrewhall/" hidden></a><a class="btn main" href="https://www.instagram.com/salandrewhall/">Seguimi su Instagram</a></div>
     </div>
     <div class="posts" id="posts"></div>
   </div>
@@ -486,7 +494,7 @@ if(WHATSAPP){const a=document.getElementById('wa');a.href='https://wa.me/'+WHATS
 
 /* ===== FEED INSTAGRAM =====
    Incolla qui l'ID del feed JSON di Behold (behold.so) e il sito mostrerà da solo gli ultimi post. */
-const BEHOLD_FEED_ID='';
+const BEHOLD_FEED_ID='9jPZlDdnkSO1ugyuKk8B';
 const IG='https://www.instagram.com/salandrewhall/';
 const box=document.getElementById('posts');
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -495,12 +503,21 @@ const placeholders=()=>{box.innerHTML=Array.from({length:6},()=>`<a class="post 
 placeholders();
 if(BEHOLD_FEED_ID){
   fetch('https://feeds.behold.so/'+BEHOLD_FEED_ID).then(r=>r.json()).then(d=>{
-    const list=(d.posts||d||[]).slice(0,9);
+    const list=(d.posts||[]).slice(0,9);
     if(!list.length)return;
+    const n=v=>Number(v||0).toLocaleString('it-IT');
+    if(d.profilePictureUrl){
+      const pr=document.getElementById('igprof');
+      pr.innerHTML=`<img src="${esc(d.profilePictureUrl)}" alt="" width="56" height="56"><span><b>@${esc(d.username)}</b><small>${n(d.followersCount)} follower</small></span>`;
+      pr.hidden=false;
+    }
+    const play='<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6z" fill="#fff"/></svg>';
     box.innerHTML=list.map(p=>{
-      const img=(p.sizes&&p.sizes.medium&&p.sizes.medium.mediaUrl)||(p.mediaType==='VIDEO'?p.thumbnailUrl:p.mediaUrl)||p.thumbnailUrl||'';
+      const sz=p.sizes&&p.sizes.medium;
+      const img=(sz&&sz.mediaUrl)||(p.mediaType==='VIDEO'?p.thumbnailUrl:p.mediaUrl)||p.thumbnailUrl||'';
       const cap=(p.prunedCaption||p.caption||'').slice(0,110);
-      return `<a class="post" href="${esc(p.permalink||IG)}"><img src="${esc(img)}" alt="${esc(cap||'Post Instagram')}" loading="lazy">${cap?`<span class="cap">${esc(cap)}</span>`:''}</a>`;
+      const stats=`<span class="st">&#9829; ${n(p.likeCount)} &middot; ${n(p.commentsCount)} commenti</span>`;
+      return `<a class="post" href="${esc(p.permalink||IG)}"><img src="${esc(img)}" alt="${esc(cap||'Post Instagram di @salandrewhall')}" loading="lazy">${p.mediaType==='VIDEO'?play:''}<span class="cap">${cap?esc(cap)+'<br>':''}${stats}</span></a>`;
     }).join('');
   }).catch(()=>{});
 }
