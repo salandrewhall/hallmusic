@@ -162,7 +162,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .goname{font:700 clamp(18px,2.4vw,24px) "Archivo Narrow",sans-serif}
 .gonote{color:#e7cfd5;font-size:14px}
 .cuetable{font-size:15px}
-.crow{display:grid;grid-template-columns:52px 6px minmax(0,1.5fr) minmax(0,1.5fr) 190px;gap:12px;align-items:center;padding:10px 16px;border-bottom:1px solid #ffffff12;cursor:pointer}
+.crow{display:grid;grid-template-columns:52px 6px minmax(0,1.5fr) minmax(0,1.6fr) 130px;gap:12px;align-items:center;padding:10px 16px;border-bottom:1px solid #ffffff12;cursor:pointer}
 .crow.hd{cursor:default;font-size:13px;color:#e7cfd5;background:#1a040a;padding-top:8px;padding-bottom:8px}
 .crow:not(.hd):hover{background:#ffffff0d}
 .crow.sel{background:var(--gold);color:#2a0610}
@@ -511,26 +511,26 @@ document.getElementById('y').textContent=new Date().getFullYear();
 
 /* ===== LAVORI 2026 ===== */
 const WORKS=[
- {n:'5',col:'#ffcf6e',t:'Mamma Mia!',when:'17 dicembre 2026 – 10 gennaio 2027',where:'Teatro Sistina, Roma',role:'Fonico di palco',next:true,
+ {n:'5',col:'#ffcf6e',t:'Mamma Mia!',when:'Natale 2026',where:'Teatro Sistina, Roma',role:'Fonico di palco',next:true,
   txt:'Chiudo l’anno con le canzoni degli ABBA. C’è l’orchestra dal vivo, quindi il mio posto è sul palco: ascolti per musicisti e attori, perché tutto il Sistina possa cantare Dancing Queen.',
   facts:[['Regia','Massimo Romeo Piparo'],['Cast','Luca Ward, Paolo Conticini, Sabrina Marciano, Massimo Ciavarro'],['Orchestra','dal vivo, diretta da Emanuele Friello'],['Musica','24 successi degli ABBA']],link:'https://ilsistina.it/mamma-mia-2026/'},
  {n:'4',col:'#ff7a8a',t:'Il ragazzo dai pantaloni rosa – in tournée',when:'Autunno 2026',where:'Teatro Verdi Firenze, Teatro Valli Reggio Emilia, Politeama Pratese, Teatro Sistina',role:'Fonico di sala',
   txt:'Lo stesso spettacolo, visto dall’altra parte: questa volta in regia. A ogni teatro un impianto diverso (cluster, stack appoggiati, impianto residente) da montare, tarare e far suonare come a casa. Gli show QLab sono due, serale e matinée, con una macchina di backup.',
   facts:[['Regia','Massimo Romeo Piparo'],['Protagonisti','Samuele Carrino, Rossella Brescia'],['Cosa ho fatto','progetto impianto, QLab, mix di sala']],link:'https://ilsistina.it/il-ragazzo-dai-pantaloni-rosa'},
- {n:'3',col:'#7cc4ff',t:'Shall We Dance! – tour estivo',when:'Estate 2026 – settembre',where:'Arene estive italiane e Teatro Sistina',role:'RF manager, microfonista e fonico di palco',
-  txt:'Un’estate in giro per l’Italia con i ballerini di Ballando con le stelle: si monta, si suona, si smonta, si riparte. E a fine settembre il gran finale apre la stagione del Sistina.',
+ {n:'3',col:'#7cc4ff',t:'Shall We Dance! – tour estivo',when:'Estate 2026',where:'Arene estive italiane e Teatro Sistina',role:'RF manager, microfonista e fonico di palco',
+  txt:'Un’estate in giro per l’Italia con i ballerini di Ballando con le stelle: si monta, si suona, si smonta, si riparte. E il gran finale apre la stagione del Sistina.',
   facts:[['Protagonista','Giovanni Pernice'],['Con','Nikita Perotti, Sophia Berto, Erica Martinelli'],['In scena','4 coppie di performer e orchestra dal vivo'],['Direzione artistica','Massimo Romeo Piparo']],link:'https://ilsistina.it/'},
- {n:'2',col:'#b58cff',t:'Il ragazzo dai pantaloni rosa',when:'20 febbraio – 8 marzo 2026',where:'Teatro Sistina, Roma',role:'Fonico di palco',
+ {n:'2',col:'#b58cff',t:'Il ragazzo dai pantaloni rosa',when:'Inverno 2026',where:'Teatro Sistina, Roma',role:'Fonico di palco',
   txt:'La prima assoluta del musical tratto dal film. Con l’orchestra dal vivo ho seguito il palco: musicisti e cast dovevano sentirsi bene per raccontare una storia così importante.',
   facts:[['Regia','Massimo Romeo Piparo'],['Cast','Samuele Carrino, Sara Ciocca, Rossella Brescia'],['Arrangiamenti','Emanuele Friello'],['Canzoni','tra cui Canta ancora di Arisa']],link:'https://ilsistina.it/il-ragazzo-dai-pantaloni-rosa'},
- {n:'1',col:'#ff5a5a',t:'Moulin Rouge! Il Musical',when:'Gennaio 2026',where:'Sistina Chapiteau, Tor di Quinto, Roma',role:'Fonico di palco',
-  txt:'La prima versione italiana del musical da dieci Tony Awards, sotto il grande tendone del Sistina Chapiteau. Orchestra dal vivo e un ritmo da kolossal: dal palco, un mese di gennaio da ricordare.',
+ {n:'1',col:'#ff5a5a',t:'Moulin Rouge! Il Musical',when:'Inizio 2026',where:'Sistina Chapiteau, Tor di Quinto, Roma',role:'Fonico di palco',
+  txt:'La prima versione italiana del musical da dieci Tony Awards, sotto il grande tendone del Sistina Chapiteau. Orchestra dal vivo e un ritmo da kolossal: dal palco, un inizio d’anno da ricordare.',
   facts:[['Regia','Massimo Romeo Piparo'],['Protagonisti','Diana Del Bufalo, Luca Gaudiano'],['Numeri','78.480 spettatori in 19 settimane'],['Ogni sera','oltre 100 persone al lavoro']],link:'https://ilsistina.it/moulin-rouge-il-musical-a-roma'}
 ];
 const cuesEl=document.getElementById('cues');
 let cueSel=0;
 const renderCues=()=>{
-  cuesEl.innerHTML='<div class="crow hd" aria-hidden="true"><span class="num">N.</span><span></span><span>Spettacolo</span><span class="wh">Dove</span><span class="pe">Periodo</span></div>'+
+  cuesEl.innerHTML='<div class="crow hd" aria-hidden="true"><span class="num">N.</span><span></span><span>Spettacolo</span><span class="wh">Dove</span><span class="pe">Quando</span></div>'+
   WORKS.map((w,i)=>`<div class="crow${i===cueSel?' sel':''}" role="option" tabindex="0" aria-selected="${i===cueSel}" data-i="${i}"><span class="num">${w.n}</span><span class="bar" style="background:${w.col}"></span><span class="nm">${i===cueSel?'<span class="pl"></span>':''}${w.t}</span><span class="wh dim">${w.where}</span><span class="pe dim">${w.when}</span></div>`).join('');
   const w=WORKS[cueSel];
   document.getElementById('goname').textContent=w.n+' · '+w.t;
