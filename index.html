@@ -151,25 +151,36 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .lb span{color:var(--gold)}
 .lu{font-size:16px;color:#f1dfe3}
 
-/* lavori: lista cue stile QLab */
-.cues{margin-top:28px;border-top:1px solid #ffffff26}
-.cue{border-bottom:1px solid #ffffff26}
-.cue summary{list-style:none;display:grid;grid-template-columns:44px 6px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 4px;cursor:pointer;min-height:44px}
-.cue summary::-webkit-details-marker{display:none}
-.cue summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.cue .num{font-family:"Archivo Narrow",sans-serif;font-size:15px;color:#e7cfd5;text-align:right}
-.cue .bar{align-self:stretch;border-radius:3px}
-.cue h3{margin:0;font-size:clamp(20px,2.6vw,26px)}
-.cue .meta{display:block;color:#e7cfd5;font-size:14px;margin-top:2px}
-.cue .role{font-size:13px;font-weight:600;border-radius:999px;padding:5px 12px;white-space:nowrap;border:1px solid currentColor}
-.cue .go{display:inline-block;font-size:12px;font-weight:700;color:#2a0610;background:var(--gold);border-radius:4px;padding:2px 7px;margin-left:8px;vertical-align:middle}
-.cue .body{padding:0 4px 22px 70px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 40px}
-.cue .body p{margin:0 0 10px;color:#f1dfe3}
-.cue dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:15px}
-.cue dt{color:#e7cfd5}.cue dd{margin:0}
-.cue .body a{color:var(--gold)}
+/* lavori: lista cue, grafica Hall Music */
+.rack{margin-top:28px;border:1px solid #ffffff2b;border-radius:14px;overflow:hidden;background:#24060e}
+.gohead{display:flex;gap:16px;align-items:stretch;padding:16px;border-bottom:1px solid #ffffff1f;background:#2e0812}
+.gobtn{flex:none;width:112px;min-height:86px;border-radius:10px;border:3px solid var(--gold);background:#3a0915;color:var(--gold);font:700 40px "Archivo Narrow",sans-serif;cursor:pointer;transition:transform .08s,background .2s}
+.gobtn:hover{background:#4a1020}.gobtn:active{transform:scale(.96)}
+.gobtn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.gotxt{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0}
+.goname,.gonote{border:1px solid #ffffff26;border-radius:6px;padding:8px 12px;background:#1a040a}
+.goname{font:700 clamp(18px,2.4vw,24px) "Archivo Narrow",sans-serif}
+.gonote{color:#e7cfd5;font-size:14px}
+.cuetable{font-size:15px}
+.crow{display:grid;grid-template-columns:52px 6px minmax(0,1.5fr) minmax(0,1.5fr) 190px;gap:12px;align-items:center;padding:10px 16px;border-bottom:1px solid #ffffff12;cursor:pointer}
+.crow.hd{cursor:default;font-size:13px;color:#e7cfd5;background:#1a040a;padding-top:8px;padding-bottom:8px}
+.crow:not(.hd):hover{background:#ffffff0d}
+.crow.sel{background:var(--gold);color:#2a0610}
+.crow.sel .dim{color:#5a2a10}
+.crow:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.crow .num{text-align:right;font-family:"Archivo Narrow",sans-serif;font-weight:700}
+.crow .bar{align-self:stretch;border-radius:3px;min-height:22px}
+.crow .nm{font-weight:600}
+.crow .dim{color:#e7cfd5}
+.crow .pl{width:0;height:0;border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent;display:inline-block;margin-right:8px;vertical-align:middle}
+.cuedetail{padding:20px 20px 22px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px 40px}
+.cuedetail h3{grid-column:1/-1;margin:0;font-size:clamp(22px,2.8vw,30px)}
+.cuedetail p{margin:0 0 10px;color:#f1dfe3}
+.cuedetail dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:15px}
+.cuedetail dt{color:#e7cfd5}.cuedetail dd{margin:0}
+.cuedetail a{color:var(--gold)}
 .srcnote{margin-top:16px;font-size:13px;color:#e7cfd5}
-@media(max-width:700px){.cue summary{grid-template-columns:30px 5px minmax(0,1fr)}.cue .role{grid-column:3;justify-self:start}.cue .body{padding-left:8px;grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.crow{grid-template-columns:30px 5px minmax(0,1fr)}.crow .wh,.crow .pe{display:none}.cuedetail{grid-template-columns:minmax(0,1fr)}.gobtn{width:84px;font-size:32px}}
 
 /* strumenti */
 .kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 36px;margin-top:28px}
@@ -286,8 +297,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <section class="band works" id="lavori">
   <div class="wrap">
     <h2>Lavori 2026</h2>
-    <p class="lead">Il mio anno come una lista di cue: tocca un titolo per aprirlo. Il primo è quello che sta per andare in GO.</p>
-    <div class="cues" id="cues"></div>
+    <p class="lead">Il mio posto preferito è la regia, in sala: lì nasce il suono che arriva al pubblico. E avere fatto tanto palco mi fa capire al volo cosa serve a chi è in scena. Premi GO per scorrere l’anno.</p>
+    <div class="rack">
+      <div class="gohead">
+        <button class="gobtn" id="gobtn" type="button" aria-label="Vai allo spettacolo successivo">GO</button>
+        <div class="gotxt"><div class="goname" id="goname"></div><div class="gonote" id="gonote"></div></div>
+      </div>
+      <div class="cuetable" role="listbox" aria-label="Lavori 2026" id="cues"></div>
+      <div class="cuedetail" id="cuedetail" aria-live="polite"></div>
+    </div>
     <p class="srcnote">Date, cast e numeri dalle pagine ufficiali del Teatro Sistina, di Turismo Roma e dalla stampa.</p>
   </div>
 </section>
@@ -353,7 +371,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 {
 const svc=[
  ['Conferenze ed eventi','Congressi, convention, presentazioni e premiazioni. Radiomicrofoni per i relatori, microfoni per le domande dal pubblico, l\'audio dei contributi video e registrazione degli interventi. Qui il complimento più bello è che nessuno si accorga dell\'audio.','<rect x="6" y="20" width="28" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M20 20V8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><rect x="16" y="3" width="8" height="9" rx="4" fill="currentColor"/><path d="M12 27h16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>'],
- ['Fonico FOH e palco','Mixaggio dello spettacolo in sala e gestione degli ascolti sul palco, wedge e in-ear.','<path d="M8 6v28M20 6v28M32 6v28" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><rect x="4" y="22" width="8" height="5" rx="1.5" fill="currentColor"/><rect x="16" y="11" width="8" height="5" rx="1.5" fill="currentColor"/><rect x="28" y="17" width="8" height="5" rx="1.5" fill="currentColor"/>'],
+ ['Fonico di sala (FOH)','Il mix dello spettacolo che arriva al pubblico: è il ruolo che preferisco. Quando serve seguo anche il palco, con wedge e in-ear.','<path d="M8 6v28M20 6v28M32 6v28" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><rect x="4" y="22" width="8" height="5" rx="1.5" fill="currentColor"/><rect x="16" y="11" width="8" height="5" rx="1.5" fill="currentColor"/><rect x="28" y="17" width="8" height="5" rx="1.5" fill="currentColor"/>'],
  ['Radiomicrofoni e RF','Piano frequenze con Wireless Workbench, coordinamento di sistemi Sennheiser e microfonazione degli attori.','<path d="M20 22v14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="20" cy="18" r="4" fill="currentColor"/><path d="M12 10a11 11 0 0 0 0 16M28 10a11 11 0 0 1 0 16M7 5a18 18 0 0 0 0 26M33 5a18 18 0 0 1 0 26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>'],
  ['Show QLab e OSC','Dal copione ai cue: effetti, basi e musiche. Con i comandi OSC, QLab richiama le scene del mixer e dialoga con le altre macchine dello show, compresa una macchina di backup sincronizzata. Un tasto GO e parte tutto.','<rect x="4" y="6" width="32" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M16 14l10 6-10 6z" fill="currentColor"/>'],
  ['Taratura impianti','Misura e allineamento con Smaart: ritardi, equalizzazione e copertura uniforme della sala.','<path d="M4 28c6 0 6-14 12-14s6 10 12 10 6-12 8-12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M4 34h32" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>'],
@@ -498,8 +516,8 @@ const WORKS=[
   facts:[['Regia','Massimo Romeo Piparo'],['Cast','Luca Ward, Paolo Conticini, Sabrina Marciano, Massimo Ciavarro'],['Orchestra','dal vivo, diretta da Emanuele Friello'],['Musica','24 successi degli ABBA']],link:'https://ilsistina.it/mamma-mia-2026/'},
  {n:'4',col:'#ff7a8a',t:'Il ragazzo dai pantaloni rosa – in tournée',when:'Autunno 2026',where:'Teatro Verdi Firenze, Teatro Valli Reggio Emilia, Politeama Pratese, Teatro Sistina',role:'Fonico di sala',
   txt:'Lo stesso spettacolo, visto dall’altra parte: questa volta in regia. A ogni teatro un impianto diverso (cluster, stack appoggiati, impianto residente) da montare, tarare e far suonare come a casa. Gli show QLab sono due, serale e matinée, con una macchina di backup.',
-  facts:[['Regia','Massimo Romeo Piparo'],['Protagonisti','Samuele Carrino, Rossella Brescia'],['Ruolo','progetto impianto, QLab, mix di sala']],link:'https://ilsistina.it/il-ragazzo-dai-pantaloni-rosa'},
- {n:'3',col:'#7cc4ff',t:'Shall We Dance! – tour estivo',when:'Estate 2026 – settembre',where:'Arene estive italiane e Teatro Sistina',role:'Squadra audio',
+  facts:[['Regia','Massimo Romeo Piparo'],['Protagonisti','Samuele Carrino, Rossella Brescia'],['Cosa ho fatto','progetto impianto, QLab, mix di sala']],link:'https://ilsistina.it/il-ragazzo-dai-pantaloni-rosa'},
+ {n:'3',col:'#7cc4ff',t:'Shall We Dance! – tour estivo',when:'Estate 2026 – settembre',where:'Arene estive italiane e Teatro Sistina',role:'RF manager, microfonista e fonico di palco',
   txt:'Un’estate in giro per l’Italia con i ballerini di Ballando con le stelle: si monta, si suona, si smonta, si riparte. E a fine settembre il gran finale apre la stagione del Sistina.',
   facts:[['Protagonista','Giovanni Pernice'],['Con','Nikita Perotti, Sophia Berto, Erica Martinelli'],['In scena','4 coppie di performer e orchestra dal vivo'],['Direzione artistica','Massimo Romeo Piparo']],link:'https://ilsistina.it/'},
  {n:'2',col:'#b58cff',t:'Il ragazzo dai pantaloni rosa',when:'20 febbraio – 8 marzo 2026',where:'Teatro Sistina, Roma',role:'Fonico di palco',
@@ -509,7 +527,20 @@ const WORKS=[
   txt:'La prima versione italiana del musical da dieci Tony Awards, sotto il grande tendone del Sistina Chapiteau. Orchestra dal vivo e un ritmo da kolossal: dal palco, un mese di gennaio da ricordare.',
   facts:[['Regia','Massimo Romeo Piparo'],['Protagonisti','Diana Del Bufalo, Luca Gaudiano'],['Numeri','78.480 spettatori in 19 settimane'],['Ogni sera','oltre 100 persone al lavoro']],link:'https://ilsistina.it/moulin-rouge-il-musical-a-roma'}
 ];
-document.getElementById('cues').innerHTML=WORKS.map((w,i)=>`<details class="cue"${i===0?' open':''}><summary><span class="num">${w.n}</span><span class="bar" style="background:${w.col}"></span><span><h3>${w.t}${w.next?'<span class="go">GO</span>':''}</h3><span class="meta">${w.when} · ${w.where}</span></span><span class="role" style="color:${w.col}">${w.role}</span></summary><div class="body"><p>${w.txt}</p><div><dl>${w.facts.map(f=>`<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join('')}</dl><p style="margin-top:12px"><a href="${w.link}">Pagina ufficiale</a></p></div></div></details>`).join('');
+const cuesEl=document.getElementById('cues');
+let cueSel=0;
+const renderCues=()=>{
+  cuesEl.innerHTML='<div class="crow hd" aria-hidden="true"><span class="num">N.</span><span></span><span>Spettacolo</span><span class="wh">Dove</span><span class="pe">Periodo</span></div>'+
+  WORKS.map((w,i)=>`<div class="crow${i===cueSel?' sel':''}" role="option" tabindex="0" aria-selected="${i===cueSel}" data-i="${i}"><span class="num">${w.n}</span><span class="bar" style="background:${w.col}"></span><span class="nm">${i===cueSel?'<span class="pl"></span>':''}${w.t}</span><span class="wh dim">${w.where}</span><span class="pe dim">${w.when}</span></div>`).join('');
+  const w=WORKS[cueSel];
+  document.getElementById('goname').textContent=w.n+' · '+w.t;
+  document.getElementById('gonote').textContent=(w.next?'Prossimo spettacolo · ':'')+w.when+' · '+w.where;
+  document.getElementById('cuedetail').innerHTML=`<h3>${w.t}</h3><p>${w.txt}</p><div><dl><dt>Il mio ruolo</dt><dd>${w.role}</dd>${w.facts.map(f=>`<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join('')}</dl><p style="margin-top:12px"><a href="${w.link}">Pagina ufficiale</a></p></div>`;
+};
+renderCues();
+cuesEl.addEventListener('click',e=>{const r=e.target.closest('.crow[data-i]');if(!r)return;cueSel=+r.dataset.i;renderCues();cuesEl.querySelector('.sel').focus()});
+cuesEl.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();cueSel=(cueSel+(e.key==='ArrowDown'?1:WORKS.length-1))%WORKS.length;renderCues();cuesEl.querySelector('.sel').focus()}else if(e.key==='Enter'||e.key===' '){const r=e.target.closest('.crow[data-i]');if(r){e.preventDefault();cueSel=+r.dataset.i;renderCues();cuesEl.querySelector('.sel').focus()}}});
+document.getElementById('gobtn').addEventListener('click',()=>{cueSel=(cueSel+1)%WORKS.length;renderCues()});
 
 /* ===== WHATSAPP =====
    Scrivi qui il numero con il prefisso, senza spazi né +, es. 393331234567. Vuoto = la voce non compare. */
