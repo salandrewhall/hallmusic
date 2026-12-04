@@ -151,6 +151,26 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .lb span{color:var(--gold)}
 .lu{font-size:16px;color:#f1dfe3}
 
+/* lavori: lista cue stile QLab */
+.cues{margin-top:28px;border-top:1px solid #ffffff26}
+.cue{border-bottom:1px solid #ffffff26}
+.cue summary{list-style:none;display:grid;grid-template-columns:44px 6px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 4px;cursor:pointer;min-height:44px}
+.cue summary::-webkit-details-marker{display:none}
+.cue summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.cue .num{font-family:"Archivo Narrow",sans-serif;font-size:15px;color:#e7cfd5;text-align:right}
+.cue .bar{align-self:stretch;border-radius:3px}
+.cue h3{margin:0;font-size:clamp(20px,2.6vw,26px)}
+.cue .meta{display:block;color:#e7cfd5;font-size:14px;margin-top:2px}
+.cue .role{font-size:13px;font-weight:600;border-radius:999px;padding:5px 12px;white-space:nowrap;border:1px solid currentColor}
+.cue .go{display:inline-block;font-size:12px;font-weight:700;color:#2a0610;background:var(--gold);border-radius:4px;padding:2px 7px;margin-left:8px;vertical-align:middle}
+.cue .body{padding:0 4px 22px 70px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 40px}
+.cue .body p{margin:0 0 10px;color:#f1dfe3}
+.cue dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:15px}
+.cue dt{color:#e7cfd5}.cue dd{margin:0}
+.cue .body a{color:var(--gold)}
+.srcnote{margin-top:16px;font-size:13px;color:#e7cfd5}
+@media(max-width:700px){.cue summary{grid-template-columns:30px 5px minmax(0,1fr)}.cue .role{grid-column:3;justify-self:start}.cue .body{padding-left:8px;grid-template-columns:minmax(0,1fr)}}
+
 /* strumenti */
 .kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 36px;margin-top:28px}
 .kit div{border-top:2px solid var(--ink);padding:14px 0 22px}
@@ -265,26 +285,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
 <section class="band works" id="lavori">
   <div class="wrap">
-    <h2>Lavori</h2>
-    <p class="lead">Il diario di lavoro, giorno per giorno, è su Instagram. Qui un progetto per farti un'idea.</p>
-    <div class="show">
-      <div>
-        <span class="tag">Musical in tournée</span>
-        <h3>Il Ragazzo dai Pantaloni Rosa</h3>
-        <p>Progetto e montaggio dell'impianto audio nelle diverse sale della tournée, dal cluster sospeso del Sistina agli stack appoggiati sul palco, fino all'impianto residente dei teatri. Programmazione degli show QLab per le versioni serale e matinée, con macchina di backup sincronizzata via OSC.</p>
-        <div class="roles"><span>Progetto impianto</span><span>QLab</span><span>Radiomicrofoni</span><span>Montaggio</span></div>
-      </div>
-      <ul class="tour">
-        <li><b>Teatro Sistina</b><span>Roma</span></li>
-        <li><b>Teatro Verdi</b><span>Firenze</span></li>
-        <li><b>Teatro Municipale Romolo Valli</b><span>Reggio Emilia</span></li>
-        <li><b>Teatro Politeama Pratese</b><span>Prato</span></li>
-      </ul>
-    </div>
-    <a class="ig" href="https://www.instagram.com/salandrewhall/">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="5" width="30" height="30" rx="9" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="20" cy="20" r="7" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="28.5" cy="11.5" r="1.8" fill="currentColor"/></svg>
-      <span><small>Backstage, montaggi e spettacoli</small><b>Seguimi su Instagram · @salandrewhall</b></span>
-    </a>
+    <h2>Lavori 2026</h2>
+    <p class="lead">Il mio anno come una lista di cue: tocca un titolo per aprirlo. Il primo è quello che sta per andare in GO.</p>
+    <div class="cues" id="cues"></div>
+    <p class="srcnote">Date, cast e numeri dalle pagine ufficiali del Teatro Sistina, di Turismo Roma e dalla stampa.</p>
   </div>
 </section>
 
@@ -485,6 +489,27 @@ const toggle=async()=>{
 btns.forEach(b=>{b.dataset.l=b.querySelector('span').textContent;b.addEventListener('click',toggle)});
 mixEl.addEventListener('input',setMix);
 document.getElementById('y').textContent=new Date().getFullYear();
+
+
+/* ===== LAVORI 2026 ===== */
+const WORKS=[
+ {n:'5',col:'#ffcf6e',t:'Mamma Mia!',when:'17 dicembre 2026 – 10 gennaio 2027',where:'Teatro Sistina, Roma',role:'Fonico di palco',next:true,
+  txt:'Chiudo l’anno con le canzoni degli ABBA. C’è l’orchestra dal vivo, quindi il mio posto è sul palco: ascolti per musicisti e attori, perché tutto il Sistina possa cantare Dancing Queen.',
+  facts:[['Regia','Massimo Romeo Piparo'],['Cast','Luca Ward, Paolo Conticini, Sabrina Marciano, Massimo Ciavarro'],['Orchestra','dal vivo, diretta da Emanuele Friello'],['Musica','24 successi degli ABBA']],link:'https://ilsistina.it/mamma-mia-2026/'},
+ {n:'4',col:'#ff7a8a',t:'Il ragazzo dai pantaloni rosa – in tournée',when:'Autunno 2026',where:'Teatro Verdi Firenze, Teatro Valli Reggio Emilia, Politeama Pratese, Teatro Sistina',role:'Fonico di sala',
+  txt:'Lo stesso spettacolo, visto dall’altra parte: questa volta in regia. A ogni teatro un impianto diverso (cluster, stack appoggiati, impianto residente) da montare, tarare e far suonare come a casa. Gli show QLab sono due, serale e matinée, con una macchina di backup.',
+  facts:[['Regia','Massimo Romeo Piparo'],['Protagonisti','Samuele Carrino, Rossella Brescia'],['Ruolo','progetto impianto, QLab, mix di sala']],link:'https://ilsistina.it/il-ragazzo-dai-pantaloni-rosa'},
+ {n:'3',col:'#7cc4ff',t:'Shall We Dance! – tour estivo',when:'Estate 2026 – settembre',where:'Arene estive italiane e Teatro Sistina',role:'Squadra audio',
+  txt:'Un’estate in giro per l’Italia con i ballerini di Ballando con le stelle: si monta, si suona, si smonta, si riparte. E a fine settembre il gran finale apre la stagione del Sistina.',
+  facts:[['Protagonista','Giovanni Pernice'],['Con','Nikita Perotti, Sophia Berto, Erica Martinelli'],['In scena','4 coppie di performer e orchestra dal vivo'],['Direzione artistica','Massimo Romeo Piparo']],link:'https://ilsistina.it/'},
+ {n:'2',col:'#b58cff',t:'Il ragazzo dai pantaloni rosa',when:'20 febbraio – 8 marzo 2026',where:'Teatro Sistina, Roma',role:'Fonico di palco',
+  txt:'La prima assoluta del musical tratto dal film. Con l’orchestra dal vivo ho seguito il palco: musicisti e cast dovevano sentirsi bene per raccontare una storia così importante.',
+  facts:[['Regia','Massimo Romeo Piparo'],['Cast','Samuele Carrino, Sara Ciocca, Rossella Brescia'],['Arrangiamenti','Emanuele Friello'],['Canzoni','tra cui Canta ancora di Arisa']],link:'https://ilsistina.it/il-ragazzo-dai-pantaloni-rosa'},
+ {n:'1',col:'#ff5a5a',t:'Moulin Rouge! Il Musical',when:'Gennaio 2026',where:'Sistina Chapiteau, Tor di Quinto, Roma',role:'Fonico di palco',
+  txt:'La prima versione italiana del musical da dieci Tony Awards, sotto il grande tendone del Sistina Chapiteau. Orchestra dal vivo e un ritmo da kolossal: dal palco, un mese di gennaio da ricordare.',
+  facts:[['Regia','Massimo Romeo Piparo'],['Protagonisti','Diana Del Bufalo, Luca Gaudiano'],['Numeri','78.480 spettatori in 19 settimane'],['Ogni sera','oltre 100 persone al lavoro']],link:'https://ilsistina.it/moulin-rouge-il-musical-a-roma'}
+];
+document.getElementById('cues').innerHTML=WORKS.map((w,i)=>`<details class="cue"${i===0?' open':''}><summary><span class="num">${w.n}</span><span class="bar" style="background:${w.col}"></span><span><h3>${w.t}${w.next?'<span class="go">GO</span>':''}</h3><span class="meta">${w.when} · ${w.where}</span></span><span class="role" style="color:${w.col}">${w.role}</span></summary><div class="body"><p>${w.txt}</p><div><dl>${w.facts.map(f=>`<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join('')}</dl><p style="margin-top:12px"><a href="${w.link}">Pagina ufficiale</a></p></div></div></details>`).join('');
 
 /* ===== WHATSAPP =====
    Scrivi qui il numero con il prefisso, senza spazi né +, es. 393331234567. Vuoto = la voce non compare. */
