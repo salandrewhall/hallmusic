@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hall Music · Fonico a Roma</title>
-<meta name="description" content="Andrea Sala, fonico a Roma per teatri, musical, concerti, conferenze, congressi ed eventi aziendali. Audio per teatro, musical e live: mixaggio, radiomicrofoni, QLab, taratura impianti.">
+<title>Andrea Sala · Fonico per teatro, conferenze ed eventi a Roma | Hall Music</title>
+<meta name="description" content="Andrea Sala, fonico a Roma: teatro e musical al Sistina, concerti, conferenze, congressi ed eventi aziendali. Fonico di sala, RF manager e microfonista, ascolto in cuffia. Solo audio.">
 <link rel="canonical" href="https://hallmusic.it/">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
@@ -15,7 +15,7 @@
 <meta property="og:description" content="Fonico di sala a Roma per teatri, musical, concerti, conferenze ed eventi aziendali. Radiomicrofoni, QLab e taratura impianti.">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Andrea Sala","alternateName":"Hall Music","jobTitle":"Fonico di sala","url":"https://hallmusic.it/","sameAs":["https://www.instagram.com/salandrewhall/"],"address":{"@type":"PostalAddress","addressLocality":"Roma","addressCountry":"IT"},"knowsAbout":["Fonico di sala","Fonico di palco","Audio per teatro e musical","Radiomicrofoni e coordinamento RF","QLab","Taratura impianti audio","Audio per conferenze ed eventi aziendali"]}
+{"@context":"https://schema.org","@type":"Person","name":"Andrea Sala","alternateName":"Hall Music","jobTitle":"Fonico di sala","url":"https://hallmusic.it/","sameAs":["https://www.instagram.com/salandrewhall/"],"address":{"@type":"PostalAddress","addressLocality":"Roma","addressCountry":"IT"},"knowsAbout":["Fonico di sala","Fonico di palco","Audio per teatro e musical","Radiomicrofoni e coordinamento RF","QLab","Taratura impianti audio","Audio per conferenze, congressi ed eventi aziendali","Sistemi di ascolto in cuffia","Microfonista"]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,6 +56,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .hero{background:radial-gradient(120% 90% at 70% 0%,#5a1024 0%,var(--velvet) 45%,var(--velvet2) 100%);color:#fff;padding-bottom:0}
 .hero h1{font-size:clamp(46px,9vw,104px);line-height:.98;margin:0 0 18px;font-weight:700;text-wrap:balance}
 .hero h1 em{font-style:normal;color:var(--gold)}
+.hero .claim{font:600 clamp(19px,2.4vw,24px)/1.3 "Archivo Narrow",sans-serif;letter-spacing:.02em;color:var(--gold);margin:-4px 0 14px}
 .hero p{font-size:18px;color:#f1dfe3;max-width:56ch}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 8px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid var(--gold)}
@@ -192,6 +193,52 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .cuedetail dt{color:#e7cfd5}.cuedetail dd{margin:0}
 .cuedetail a{color:var(--gold)}
 .srcnote{margin-top:16px;font-size:13px;color:#e7cfd5}
+/* repertorio: strisce di nastro */
+.rep{background:var(--card);border-bottom:1px solid var(--line)}
+.reps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px;margin-top:30px}
+.rc{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:0 20px 20px;display:flex;flex-direction:column}
+.rc.top{border:2px solid var(--gold);box-shadow:0 14px 28px -18px #7d173088}
+.tape{align-self:flex-start;margin:-12px 0 14px -4px;background:#f4f0e6;color:#1d0a0f;font:700 18px/1 "Archivo Narrow",sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:9px 14px 8px;transform:rotate(-1.5deg);box-shadow:0 2px 4px #0003;clip-path:polygon(2% 0,98% 4%,100% 50%,97% 100%,3% 96%,0 45%)}
+.rc:nth-child(even) .tape{transform:rotate(1.2deg)}
+.rc .meta{font-size:14px;color:var(--mute);margin:0 0 8px}
+.rc .role{display:inline-block;align-self:flex-start;font:700 13px "Archivo Narrow",sans-serif;letter-spacing:.04em;text-transform:uppercase;background:var(--velvet);color:#fff;border-radius:4px;padding:4px 8px;margin-bottom:12px}
+.rc.top .role{background:var(--gold);color:#2a0610}
+.rc p{font-size:15px;margin:0 0 10px}
+.rc dl{margin:0 0 10px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14px}
+.rc dt{color:var(--mute)}.rc dd{margin:0}
+.rc ul{margin:0 0 10px;padding:0;list-style:none;font-size:14px}
+.rc li{padding:7px 0;border-top:1px dashed var(--line)}
+.rc li b{font-family:"Archivo Narrow",sans-serif;font-size:15px}
+.rc .lk{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;font-weight:600}
+.rc .lk a{color:var(--wine)}
+:root[data-theme=dark] .rc .lk a{color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .rc .lk a{color:var(--gold)}}
+.rc.wide{grid-column:1/-1}
+.rep .srcnote{color:var(--mute)}
+.confs{margin-top:44px}
+.bgh{font:700 18px "Archivo Narrow",sans-serif;letter-spacing:.04em;text-transform:uppercase;margin:28px 0 0;color:var(--wine)}
+:root[data-theme=dark] .bgh{color:var(--gold)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bgh{color:var(--gold)}}
+.silent{list-style:none;margin:16px 0 0;padding:0;border-top:1px solid var(--line)}
+.silent li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:12px 2px;border-bottom:1px solid var(--line)}
+.silent b{font:700 18px "Archivo Narrow",sans-serif}
+.silent span{font-size:14px;color:var(--mute)}
+.rmt2{font:700 11px "Archivo Narrow",sans-serif;font-style:normal;letter-spacing:.06em;text-transform:uppercase;background:var(--gold);color:#2a0610;padding:2px 6px;border-radius:3px}
+.bgp{font-size:15px;color:var(--mute);margin:6px 0 0}
+.confs h3{font-size:clamp(24px,3vw,32px);margin:0 0 6px}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px;margin-top:20px}
+.bdg{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:26px 16px 16px;text-align:left}
+.bdg:before{content:"";position:absolute;top:9px;left:50%;width:34px;height:7px;margin-left:-17px;border-radius:4px;background:var(--line)}
+.bdg .ev{font:700 19px/1.15 "Archivo Narrow",sans-serif;margin:0 0 4px}
+.bdg .wh{font-size:13px;color:var(--mute);margin:0 0 8px}
+.bdg .ds{font-size:14px;margin:0}
+.bdg.rm{border-top:5px solid var(--gold)}
+.bdg .rmt{position:absolute;top:-10px;right:12px;font:700 11px "Archivo Narrow",sans-serif;letter-spacing:.06em;text-transform:uppercase;background:var(--gold);color:#2a0610;padding:3px 7px;border-radius:3px}
+.rc.wide .tape{justify-self:start}
+@media(min-width:900px){.rc.wide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:36px}.rc.wide .tape,.rc.wide .meta,.rc.wide .role{grid-column:1}.rc.wide>div.l{grid-column:1}.rc.wide ul{grid-column:2;grid-row:1/span 5;margin-top:22px}.rc.wide .lk{grid-column:1}}
+.rc .more{display:none}
+@media(max-width:760px){.rc .more{display:inline-block;align-self:flex-start;margin-top:4px;background:none;border:1px solid var(--line);border-radius:6px;padding:8px 14px;font:600 14px Inter,sans-serif;color:inherit;cursor:pointer;min-height:40px}
+.rc:not(.open)>.l,.rc:not(.open)>ul,.rc:not(.open)>.lk{display:none}}
 @media(max-width:760px){.crow{grid-template-columns:30px 5px minmax(0,1fr)}.crow .wh,.crow .pe{display:none}.cuedetail{grid-template-columns:minmax(0,1fr)}.gobtn{width:84px;font-size:32px}}
 
 /* strumenti */
@@ -211,6 +258,17 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 /* contatti */
 .contact{background:var(--velvet2);color:#fff}
 .contact .lead{color:#e7cfd5}
+[hidden]{display:none!important}
+.cform{margin-top:34px;max-width:760px;display:grid;gap:14px}
+.cform h3{margin:0;font-size:24px}
+.frow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.cform label{display:grid;gap:6px;font-size:14px;color:#e7cfd5}
+.cform input,.cform select,.cform textarea{font:16px Inter,sans-serif;color:#fff;background:#ffffff12;border:1px solid #ffffff38;border-radius:10px;padding:12px;min-height:46px;width:100%;box-sizing:border-box}
+.cform select option{color:#1d0a0f}
+.cform input:focus,.cform select:focus,.cform textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.cform .hp{display:none}
+.cform button{justify-self:start}
+.fstat{margin:0;min-height:1.2em;color:var(--gold)}
 .ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:28px}
 .way{display:block;text-decoration:none;border:1px solid #ffffff2e;border-radius:14px;padding:22px;min-height:44px}
 .way:hover,.way:focus-visible{border-color:var(--gold);outline:none}
@@ -233,12 +291,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   <div class="wrap">
     <a class="brand" href="#top">Hall<span>Music</span></a>
     <nav class="nav" aria-label="Menu">
-      <a href="#mixa">Mixa tu</a>
       <a href="#servizi">Servizi</a>
       <a href="#lavori">Lavori</a>
-      <a href="#attrezzi">Attrezzatura</a>
-      <a href="#contatti">Contatti</a>
+      <a href="#conferenze">Conferenze</a>
       <a href="#chi-sono">Chi sono</a>
+      <a href="#contatti">Contatti</a>
     </nav>
   </div>
 </header>
@@ -246,6 +303,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <section class="band hero" id="top">
   <div class="wrap">
     <h1>Andrea Sala,<br><em>fonico di sala.</em></h1>
+    <p class="claim">Teatro, concerti, conferenze ed eventi a Roma. Solo audio.</p>
     <p>Audio per teatro, musical e concerti dal vivo. A Roma, dal progetto dell'impianto all'ultimo cue dello spettacolo: teatri, musical, concerti, conferenze ed eventi aziendali in città e dintorni.</p>
     <div class="cta">
       <a class="btn main" href="#contatti">Contattami</a>
@@ -322,6 +380,24 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   </div>
 </section>
 
+<section class="band rep" id="repertorio">
+  <div class="wrap">
+    <h2>Repertorio</h2>
+    <p class="lead">Le strisce di nastro che restano attaccate al banco dopo lo show: un titolo, un ruolo, tanti ricordi. Ogni lavoro mi ha insegnato qualcosa, e sono ancora qui a imparare.</p>
+    <div class="reps" id="reps"></div>
+    <div class="confs" id="conferenze">
+      <h3>Conferenze, fiere e grandi eventi</h3>
+      <p class="lead">Congressi, fiere e convention: sale piene, tante lingue, cuffie da far funzionare tutte e subito. Qui il suono deve essere chiaro e non deve farsi notare.</p>
+      <h4 class="bgh">In regia: fonico di sala e RF</h4>
+      <div class="badges" id="badges"></div>
+      <h4 class="bgh">Grandi eventi e congressi · sistemi di ascolto in cuffia</h4>
+      <p class="bgp">Con SilentSystems, come tecnico audio: sale parallele, traduzioni e platee da migliaia di persone, ognuna con la sua cuffia.</p>
+      <ul class="silent" id="badges2"></ul>
+    </div>
+    <p class="srcnote">Date, cast e dettagli dalle pagine ufficiali, da Turismo Roma e dalla stampa di settore (Sound&amp;Lite, Showgear Network, Liminateatri, Avvenire, Il Post).</p>
+  </div>
+</section>
+
 <section class="band gear" id="attrezzi">
   <div class="wrap gearwrap">
     <div class="label" aria-hidden="true">
@@ -362,6 +438,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
       <a class="way" id="wa" href="https://www.instagram.com/salandrewhall/" hidden><small>WhatsApp, scrivimi o chiamami</small><b id="wan"></b></a>
       <div class="way"><small>Dove lavoro</small><b>Roma e dintorni</b></div>
     </div>
+    <form class="cform" id="cform" hidden>
+      <h3>Oppure scrivimi qui</h3>
+      <div class="frow">
+        <label>Nome<input name="name" required autocomplete="name"></label>
+        <label>Email o telefono<input name="contatto" required></label>
+      </div>
+      <div class="frow">
+        <label>Tipo di lavoro<select name="tipo"><option>Conferenza o evento aziendale</option><option>Teatro o musical</option><option>Concerto</option><option>Altro</option></select></label>
+        <label>Data e luogo<input name="quando_dove" placeholder="es. 12 marzo, Roma EUR"></label>
+      </div>
+      <label>Messaggio<textarea name="message" rows="4" required></textarea></label>
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+      <button class="btn main" type="submit">Invia</button>
+      <p class="fstat" id="fstat" role="status"></p>
+    </form>
   </div>
 </section>
 
@@ -375,7 +466,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <script>
 {
 const svc=[
- ['Conferenze ed eventi','Congressi, convention, presentazioni e premiazioni. Radiomicrofoni per i relatori, microfoni per le domande dal pubblico, l\'audio dei contributi video e registrazione degli interventi. Qui il complimento più bello è che nessuno si accorga dell\'audio.','<rect x="6" y="20" width="28" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M20 20V8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><rect x="16" y="3" width="8" height="9" rx="4" fill="currentColor"/><path d="M12 27h16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>'],
+ ['Conferenze ed eventi','Congressi, convention, forum e premiazioni. Relatori sempre chiari in ogni punto della sala, radiomicrofoni gestiti senza interferenze, cambi veloci tra un panel e l\'altro, domande dal pubblico, audio dei video, ascolto in cuffia e registrazione degli interventi. Qui il complimento più bello è che nessuno si accorga dell\'audio.','<rect x="6" y="20" width="28" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M20 20V8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><rect x="16" y="3" width="8" height="9" rx="4" fill="currentColor"/><path d="M12 27h16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>'],
  ['Fonico di sala (FOH)','Il mix dello spettacolo che arriva al pubblico, sui banchi digitali dei principali marchi: è il ruolo che preferisco. Quando serve seguo anche il palco, con wedge e in-ear.','<path d="M8 6v28M20 6v28M32 6v28" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><rect x="4" y="22" width="8" height="5" rx="1.5" fill="currentColor"/><rect x="16" y="11" width="8" height="5" rx="1.5" fill="currentColor"/><rect x="28" y="17" width="8" height="5" rx="1.5" fill="currentColor"/>'],
  ['Radiomicrofoni e RF','Piano frequenze con Wireless Workbench, coordinamento di sistemi Sennheiser e microfonazione degli attori.','<path d="M20 22v14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="20" cy="18" r="4" fill="currentColor"/><path d="M12 10a11 11 0 0 0 0 16M28 10a11 11 0 0 1 0 16M7 5a18 18 0 0 0 0 26M33 5a18 18 0 0 1 0 26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>'],
  ['Show QLab e OSC','Dal copione ai cue: effetti, basi e musiche. Con i comandi OSC, QLab richiama le scene del mixer e dialoga con le altre macchine dello show, compresa una macchina di backup sincronizzata. Un tasto GO e parte tutto.','<rect x="4" y="6" width="32" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M16 14l10 6-10 6z" fill="currentColor"/>'],
@@ -524,7 +615,8 @@ const WORKS=[
   facts:[['Regia','Massimo Romeo Piparo'],['Cast','Samuele Carrino, Sara Ciocca, Rossella Brescia'],['Arrangiamenti','Emanuele Friello'],['Canzoni','tra cui Canta ancora di Arisa']],link:'https://ilsistina.it/il-ragazzo-dai-pantaloni-rosa'},
  {n:'1',col:'#ff5a5a',t:'Moulin Rouge! Il Musical',when:'Inizio 2026',where:'Sistina Chapiteau, Tor di Quinto, Roma',role:'Fonico di palco',
   txt:'La prima versione italiana del musical da dieci Tony Awards, sotto il grande tendone del Sistina Chapiteau. Orchestra dal vivo e un ritmo da kolossal: dal palco, un inizio d’anno da ricordare.',
-  facts:[['Regia','Massimo Romeo Piparo'],['Protagonisti','Diana Del Bufalo, Luca Gaudiano'],['Numeri','78.480 spettatori in 19 settimane'],['Ogni sera','oltre 100 persone al lavoro']],link:'https://ilsistina.it/moulin-rouge-il-musical-a-roma'}
+  facts:[['Regia','Massimo Romeo Piparo'],['Protagonisti','Diana Del Bufalo, Luca Gaudiano'],['Regie audio','due Allen&amp;Heath S5000, una in sala e una sul palco: io ero su quella del palco'],['Numeri','78.480 spettatori in 19 settimane'],['Ogni sera','oltre 100 persone al lavoro']],link:'https://ilsistina.it/moulin-rouge-il-musical-a-roma',
+  press:['Ne parla Showgear Network','https://www.showgearnet.com/it/allen/']}
 ];
 const cuesEl=document.getElementById('cues');
 let cueSel=0;
@@ -534,15 +626,89 @@ const renderCues=()=>{
   const w=WORKS[cueSel];
   document.getElementById('goname').textContent=w.n+' · '+w.t;
   document.getElementById('gonote').textContent=(w.next?'Prossimo spettacolo · ':'')+w.when+' · '+w.where;
-  document.getElementById('cuedetail').innerHTML=`<h3>${w.t}</h3><p>${w.txt}</p><div><dl><dt>Il mio ruolo</dt><dd>${w.role}</dd>${w.facts.map(f=>`<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join('')}</dl><p style="margin-top:12px"><a href="${w.link}">Pagina ufficiale</a></p></div>`;
+  document.getElementById('cuedetail').innerHTML=`<h3>${w.t}</h3><p>${w.txt}</p><div><dl><dt>Il mio ruolo</dt><dd>${w.role}</dd>${w.facts.map(f=>`<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join('')}</dl><p style="margin-top:12px"><a href="${w.link}">Pagina ufficiale</a>${w.press?` · <a href="${w.press[1]}">${w.press[0]}</a>`:''}</p></div>`;
 };
 renderCues();
 cuesEl.addEventListener('click',e=>{const r=e.target.closest('.crow[data-i]');if(!r)return;cueSel=+r.dataset.i;renderCues();cuesEl.querySelector('.sel').focus()});
 cuesEl.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();cueSel=(cueSel+(e.key==='ArrowDown'?1:WORKS.length-1))%WORKS.length;renderCues();cuesEl.querySelector('.sel').focus()}else if(e.key==='Enter'||e.key===' '){const r=e.target.closest('.crow[data-i]');if(r){e.preventDefault();cueSel=+r.dataset.i;renderCues();cuesEl.querySelector('.sel').focus()}}});
 document.getElementById('gobtn').addEventListener('click',()=>{cueSel=(cueSel+1)%WORKS.length;renderCues()});
 
+/* ===== REPERTORIO =====
+   Un titolo = una scheda, anche se fatto più volte. top:true = in evidenza (oro). */
+const REP=[
+ {t:'Rockin’1000',top:true,wide:true,meta:'Stadi e piazze d’Europa · 2023–2025',role:'Tecnico audio dell’ascolto in cuffia · con Silent Systems',
+  txt:'La band più grande del mondo: mille musicisti che suonano insieme come uno solo. Il trucco è in cuffia: sequenze e click arrivano a tutti e mille, e io ero il tecnico audio di riferimento del sistema di ascolto. Il click più affollato della mia vita.',
+  facts:[['Come funziona','ogni musicista ascolta in cuffia le sequenze e il tempo, così mille strumenti restano insieme'],['Con','Silent Systems, che segue il monitoraggio dei 1000']],
+  dates:[['Madrid 2023','Cívitas Metropolitano, lo stadio dell’Atlético: la prima volta di Rockin’1000 in Spagna'],
+         ['Roma 2023','Stadio dei Marmi: Aperol Rockin’1000, prima tappa italiana dello Humans World Tour, con Rkomi'],
+         ['Cesena 2023','Stadio Manuzzi: il concerto per la Romagna dopo l’alluvione, con Lodovica Comello e Rodrigo D’Erasmo'],
+         ['Roma 2024','Stadio Olimpico: Rockin’100 per l’apertura della finale di Coppa Italia, in diretta su Mediaset'],
+         ['Torino 2024','Inalpi Arena'],
+         ['Leiria 2024','Estádio Municipal: il debutto in Portogallo, con Pedro Abrunhosa e Nic Cester dei Jet'],
+         ['Berlino 2024','Festival della Libertà per i 35 anni dalla caduta del Muro: 4 km di musica lungo il Muro'],
+         ['Cesena 2025','10 Years Celebration al Manuzzi: due sere con Piero Pelù, Negrita, Negramaro, Francesca Michielin e i Fast Animals and Slow Kids'],
+         ['Leiria 2025','il ritorno in Portogallo, con Tim degli Xutos &amp; Pontapés e Marisa Liz']],
+  links:[['Sito ufficiale','https://rockin1000.com/']]},
+ {t:'Giubileo dei Giovani',top:true,meta:'Tor Vergata, Roma · Estate 2025',role:'Squadra tecnica audio · torri delay L-Acoustics',
+  txt:'Un milione di ragazzi da 146 paesi su una spianata di 96 ettari. Ho montato una marea di torri delay con impianti L-Acoustics: il lavoro è far arrivare la stessa voce, a tempo, dal primo all’ultimo ragazzo. Una location da record, con impianti da far tremare i polsi.',
+  facts:[['Sulla spianata','179 torri audio e video, 2.000 diffusori'],['Il mio lavoro','montaggio e allestimento delle torri delay'],['Impianti','L-Acoustics']],
+  links:[['Come è stato organizzato (Il Post)','https://www.ilpost.it/2025/08/04/roma-giubileo-giovani-organizzazione/']]},
+ {t:'Il Marchese del Grillo',top:true,meta:'Teatro Sistina, Roma · Autunno 2022 e Primavera 2023',role:'Fonico di sala',
+  txt:'Il mio posto preferito, in regia, per un titolo che ha aperto la stagione del Sistina. È andato così bene che è tornato in scena a fine stagione: e io sempre lì, in sala.',
+  facts:[['Con','Max Giusti'],['Regia','Massimo Romeo Piparo'],['Musiche','Emanuele Friello'],['Nei crediti','“suono Andrea Sala”']],
+  links:[['La recensione','https://www.liminateatri.it/il-marchese-del-grillo-dal-grande-schermo-al-sipario-del-sistina-di-sergio-roca/']]},
+ {t:'West Side Story',meta:'Tour estivo · Estate 2025',role:'Fonico di palco',
+  txt:'Bernstein nei teatri all’aperto più belli d’Italia. Fare palco tra pietre di duemila anni fa ti rimette al posto giusto: piccolo, e pieno di rispetto.',
+  facts:[['Tappe','Arena di Catona, Sferisterio di Macerata, Teatro Antico di Taormina, Teatro Romano di Verona'],['Regia','Massimo Romeo Piparo'],['Tony','Luca Gaudiano'],['Orchestra','18 elementi dal vivo, diretta da Emanuele Friello']],
+  links:[['Pagina ufficiale','https://ilsistina.it/west-side-story']]},
+ {t:'Cats',meta:'Teatro Sistina, Roma · Inverno 2022–23',role:'RF manager e microfonista',
+  txt:'I gatti tra le rovine di Roma, con il Colosseo sullo sfondo. Audio immersivo e tracking degli attori: la voce segue chi è in scena. A me la gestione RF e i radiomicrofoni headset, con le capsule nascoste nel trucco.',
+  facts:[['Con','Malika Ayane'],['Audio','d&amp;b Soundscape e tracking Zactrack'],['Regia','Massimo Romeo Piparo']],
+  links:[['Ne parla Sound&amp;Lite n. 153','https://www.soundlite.it/rivista/eyJpdiI6Ikt2RFlZbDlYdVErbzN0M2J4STlOZXc9PSIsInZhbHVlIjoiMEdmVGRZWmo0UlBqdUR4U3FkVklmdz09IiwibWFjIjoiNWE1OTYwMjIxNmQ4MmE0NmY2MDM4MTY4YmIyMGQ0MTJkZmMwNjE1Y2VmNWFhYWEzOWJlNjQ4Mzk3YmYwZmUxZCJ9']]},
+ {t:'Rugantino',meta:'Teatro Sistina, Roma · Inverno 2023',role:'RF manager e microfonista',
+  txt:'Il classico della commedia musicale romana, nell’allestimento storico. Giocare in casa con un titolo così è sempre un’emozione.',
+  facts:[['Con','Michele La Ginestra, Serena Autieri'],['Allestimento','Garinei e Giovannini'],['Musiche','Armando Trovajoli']],
+  links:[['Teatro Sistina','https://ilsistina.it/']]},
+ {t:'Billy Elliot',meta:'Teatro Sistina, Roma · Primavera 2023',role:'RF manager e microfonista',
+  txt:'Danza, ragazzi in scena e cambi velocissimi: per chi gestisce radiomicrofoni, una palestra bellissima.',
+  facts:[['Con','Giulio Scarpati, Rossella Brescia'],['Musiche','Elton John'],['Regia','Massimo Romeo Piparo']],
+  links:[['Teatro Sistina','https://ilsistina.it/']]}
+];
+const BADGE=c=>`<div class="bdg${c.rm?' rm':''}">${c.rm?'<span class="rmt">Roma</span>':''}<p class="ev">${c.ev}</p><p class="wh">${c.wh}</p><p class="ds">${c.ds}</p>${c.lk?`<p class="ds" style="margin-top:8px"><a href="${c.lk}" target="_blank" rel="noopener" style="color:inherit;font-weight:600">Approfondisci ↗</a></p>`:''}</div>`;
+const REGIA=[
+ {ev:'Alice nella Città · Festa del Cinema di Roma',wh:'Teatro Sistina · Ottobre 2026 · Fonico di sala',ds:'Il festival per le nuove generazioni, parallelo alla Festa del Cinema: anteprime, incontri, interviste e premiazioni. In sala ho seguito tra gli altri l’apertura con Wildwood di LAIKA e l’incontro con Jeremy Renner.',rm:true,lk:'https://www.alicenellacitta.com/'},
+ {ev:'Festa della Polizia di Stato',wh:'Piazza del Popolo · Aprile 2026 · RF manager e microfonista',ds:'174° anniversario della Polizia di Stato: cerimonia ufficiale con le più alte cariche dello Stato e quattro giorni di eventi in piazza, con la partecipazione dei The Kolors.',rm:true,lk:'https://www.turismoroma.it/it/node/170243'}
+];
+const SILENT=[
+ ['World Business Forum','MiCo, Milano · 2024 · con Mario Draghi tra gli speaker'],
+ ['Convention di una multinazionale del tech','MiCo, Milano · migliaia di partecipanti in cuffia, con i The Kolors'],
+ ['Convention di una multinazionale della ristorazione','Palacongressi di Rimini · 2025'],
+ ['Forum PA','Roma · 2024 e 2025','rm'],
+ ['SPS Italia','Fiere di Parma · 2024 e 2025']
+];
+document.getElementById('badges').innerHTML=REGIA.map(BADGE).join('');
+document.getElementById('badges2').innerHTML=SILENT.map(s=>`<li><b>${s[0]}</b><span>${s[1]}</span>${s[2]?'<i class="rmt2">Roma</i>':''}</li>`).join('');
+const repsEl=document.getElementById('reps');repsEl.innerHTML=REP.map(r=>`<article class="rc${r.top?' top':''}${r.wide?' wide':''}">
+<span class="tape">${r.t}</span><p class="meta">${r.meta}</p><span class="role">${r.role}</span>
+<div class="l"><p>${r.txt}</p><dl>${r.facts.map(f=>`<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join('')}</dl></div>
+${r.dates?`<ul>${r.dates.map(d=>`<li><b>${d[0]}</b> · ${d[1]}</li>`).join('')}</ul>`:''}
+<button class="more" type="button" aria-expanded="false">Dettagli</button>
+<div class="lk">${r.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join('')}</div></article>`).join('');
+repsEl.addEventListener('click',e=>{const b=e.target.closest('.more');if(!b)return;const c=b.closest('.rc');const o=c.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Chiudi':'Dettagli';});
+
 /* ===== WHATSAPP =====
    Scrivi qui il numero con il prefisso, senza spazi né +, es. 393331234567. Vuoto = la voce non compare. */
+const WEB3FORMS_KEY='';
+{const f=document.getElementById('cform');
+ if(WEB3FORMS_KEY){f.hidden=false;
+  f.addEventListener('submit',async e=>{e.preventDefault();const st=document.getElementById('fstat');const b=f.querySelector('button');
+   const d=Object.fromEntries(new FormData(f));if(d.botcheck)return;delete d.botcheck;
+   d.access_key=WEB3FORMS_KEY;d.subject='Nuovo contatto da hallmusic.it · '+d.tipo;d.from_name='hallmusic.it';
+   b.disabled=true;st.textContent='Invio in corso…';
+   try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});const j=await r.json();
+    if(j.success){f.reset();st.textContent='Grazie! Messaggio arrivato, ti rispondo appena esco dalla regia.';}else throw 0;}
+   catch(_){st.textContent='Qualcosa non è andato: scrivimi su Instagram @salandrewhall.';}
+   b.disabled=false;});}}
 const WHATSAPP='';
 if(WHATSAPP){const a=document.getElementById('wa');a.href='https://wa.me/'+WHATSAPP;a.hidden=false;
   document.getElementById('wan').textContent='+'+WHATSAPP.replace(/^(\d{2})(\d{3})(\d{3})(\d+)$/,'$1 $2 $3 $4');}
