@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hall Timer · il timer per lo spettacolo che parte da solo con QLab · gratis</title>
+<meta name="description" content="Hall Timer è il timer gratuito per Mac che parte da solo con il GO di QLab, anche quando il GO lo dà il maestro. Marker per atti, storico delle sessioni, medie delle repliche ed export in PDF.">
+<link rel="canonical" href="https://hallmusic.it/hall-timer/">
+<meta property="og:title" content="Hall Timer · il timer che parte da solo con QLab">
+<meta property="og:description" content="Gratis per Mac. Imposti la cue una volta: al primo GO dello spettacolo il tempo parte da solo.">
+<meta property="og:url" content="https://hallmusic.it/hall-timer/">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Hall Timer","operatingSystem":"macOS 11 o successivo","applicationCategory":"MultimediaApplication","softwareVersion":"2.2","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Andrea Sala","url":"https://hallmusic.it/"},"url":"https://hallmusic.it/hall-timer/"}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: un fonico che ha risolto un suo problema e lo regala ai colleghi, con un sorriso
+   IDEA: la regia buia, il maestro alza la bacchetta, e il tempo parte da solo
+   COLOUR and TYPE: velluto bordeaux, oro luce di scena, cifre monospace da display; come hallmusic.it */
+:root{color-scheme:dark;--velvet:#3a0915;--velvet2:#2a0610;--deep:#16050a;--gold:#ffcf6e;--wine:#7d1730;
+  --ink:#f6eef0;--mute:#c9b2b7;--line:#ffffff1f;--card:#21090f;--green:#7ee3a1;--red:#ff5a5f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand,.tag{font-family:"Archivo Narrow","Arial Narrow",sans-serif}
+h2{font-size:clamp(32px,4.4vw,46px);line-height:1.05;margin:0 0 14px;text-wrap:balance}
+h3{font-size:21px;line-height:1.2;margin:0 0 6px}
+p{margin:0 0 14px;max-width:64ch}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(56px,7vw,104px) max(5vw,16px)}
+.lead{font-size:18px;color:var(--mute)}
+header{position:sticky;top:0;z-index:10;background:#1a050bcc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);max-width:none}
+.brand{font-size:22px;font-weight:700;text-decoration:none}.brand span{color:var(--gold)}
+header nav a{font:500 16px "Archivo Narrow",sans-serif;text-decoration:none;opacity:.85;margin-left:18px}
+header nav a:hover{color:var(--gold);opacity:1}
+.btn{display:inline-flex;align-items:center;gap:10px;justify-content:center;min-height:54px;padding:0 28px;border-radius:999px;font:600 17px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn svg{width:20px;height:20px}
+.btn.main{background:var(--gold);color:#2a0610;box-shadow:0 10px 30px -10px #ffcf6e99}
+.btn.main:hover{filter:brightness(1.06)}
+.btn.pp{background:#ffffff12;color:#fff;border:1px solid #ffffff3d;min-height:46px;font-size:15px;padding:0 20px}
+.btn.pp:hover{border-color:var(--gold)}
+
+/* hero */
+.hero{background:radial-gradient(110% 80% at 75% 0%,#5a1024 0%,var(--velvet) 45%,var(--deep) 100%);padding-top:clamp(40px,6vw,80px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.tag{display:inline-block;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);border:1px solid #ffcf6e66;border-radius:999px;padding:6px 12px;margin-bottom:18px}
+.hero h1{font-size:clamp(44px,7vw,84px);line-height:.98;margin:0 0 18px;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero .lead{font-size:clamp(17px,1.6vw,20px);color:#f1dfe3}
+.dl{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:26px}
+.free{font:700 15px "Archivo Narrow",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
+.fine{font-size:14px;color:var(--mute);margin-top:12px}
+.fine a{color:var(--gold)}
+
+/* app mockup: disegno originale della finestra di Hall Timer */
+.stage{position:relative}
+.baton{position:absolute;left:-6%;top:-14%;width:52%;opacity:.9;pointer-events:none}
+.app{position:relative;background:#120408;border:1px solid #ffffff26;border-radius:16px;box-shadow:0 40px 80px -30px #000,0 0 0 8px #ffffff08;overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 14px;background:#1d070d;border-bottom:1px solid #ffffff14;font-size:13px;color:var(--mute)}
+.bar i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+.bar span{margin-left:8px}.bar em{margin-left:auto;font-style:normal;opacity:.7}
+.screen{padding:clamp(22px,3.5vw,34px) 20px 20px;text-align:center}
+.status{font:600 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);height:18px}
+.status.run{color:var(--green)}
+.time{font:700 clamp(52px,8vw,98px)/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:-.02em;margin:10px 0 6px;font-variant-numeric:tabular-nums}
+.started{color:var(--mute);font-size:15px;min-height:24px}
+.over{height:30px;margin-top:6px;font:700 17px "JetBrains Mono",monospace;color:var(--red);visibility:hidden}
+.over.on{visibility:visible;animation:blink 1s steps(2,start) infinite}
+@keyframes blink{to{opacity:.25}}
+.ctrls{display:flex;gap:10px;justify-content:center;margin-top:10px}
+.ctrls span{font:600 14px Inter,sans-serif;padding:9px 18px;border-radius:10px;border:1px solid #ffffff2e}
+.ctrls span.on{background:var(--gold);color:#2a0610;border-color:var(--gold)}
+.log{margin:16px 0 0;text-align:left;border-top:1px solid #ffffff14;padding-top:10px;font-size:13px;color:var(--mute)}
+.log div{display:flex;justify-content:space-between;gap:10px;padding:3px 4px;font-family:"JetBrains Mono",monospace}
+.log b{color:var(--ink);font-weight:500}
+.qlab{display:flex;align-items:center;gap:10px;margin:14px auto 0;width:max-content;max-width:100%;background:#ffffff0d;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:500 13px "JetBrains Mono",monospace;color:var(--mute)}
+.qlab b{color:#2a0610;background:var(--green);border-radius:6px;padding:3px 9px;font:700 13px Inter,sans-serif;transition:transform .15s}
+.qlab b.hit{transform:scale(1.15);box-shadow:0 0 0 6px #7ee3a133}
+
+
+/* clip: per ora animazioni d'esempio, poi i video veri registrati sul Mac */
+.clip{position:relative;margin:0;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:radial-gradient(120% 100% at 30% 0%,#3b2a4a 0%,#1b1426 55%,#0e0b14 100%);border:1px solid #ffffff26;box-shadow:0 40px 80px -30px #000}
+.clip.m{aspect-ratio:3/4}
+.clip.m .sc{width:420px;height:560px}
+.clip .sc{-webkit-text-size-adjust:none;text-size-adjust:none;position:absolute;left:0;top:0;width:800px;height:500px;transform-origin:0 0;font:14px Inter,system-ui,sans-serif;color:#eee}
+.clip .badge{position:absolute;right:10px;top:8px;z-index:5;font:600 11px Inter,sans-serif;letter-spacing:.04em;background:#000a;color:#ffcf6e;border:1px solid #ffcf6e55;border-radius:6px;padding:3px 8px}
+.win{position:absolute;background:#1c1c1f;border:1px solid #ffffff22;border-radius:10px;box-shadow:0 20px 50px -10px #000c;overflow:hidden;transition:transform .35s cubic-bezier(.2,.9,.3,1.2),opacity .25s}
+.win .tb{height:30px;display:flex;align-items:center;gap:7px;padding:0 10px;background:#2a2a2e;font-size:12px;color:#aaa;border-bottom:1px solid #0006}
+.win .tb i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.win .tb i:nth-child(2){background:#febc2e}.win .tb i:nth-child(3){background:#28c840}
+.win .tb span{margin-left:6px}
+.ql .gobar{display:flex;align-items:center;gap:12px;padding:12px;background:#232327;border-bottom:1px solid #0006}
+.ql .gob{width:74px;height:46px;border-radius:8px;background:#2f8f4e;color:#fff;font:800 20px Inter,sans-serif;display:grid;place-items:center;transition:transform .12s,background .12s}
+.ql .gob.hit{transform:scale(.92);background:#4fd27b}
+.ql .nx{font-size:12px;color:#aaa;line-height:1.3}.ql .nx b{display:block;color:#fff;font-size:15px}
+.ql .cue{display:grid;grid-template-columns:22px 40px 1fr 60px;align-items:center;height:30px;padding:0 10px;font-size:13px;border-bottom:1px solid #ffffff0d;color:#ccc}
+.ql .cue .ic{width:14px;height:14px;border-radius:3px;background:#6b6bd6}
+.ql .cue.sc2 .ic{background:#c9a227}
+.ql .cue.ph{background:#2c4a7a;color:#fff}
+.ql .cue.run{background:#1f4d2e;color:#fff}
+.ql .cue .d{text-align:right;color:#888;font-family:"JetBrains Mono",monospace;font-size:12px}
+.ht{background:#120408;border-color:#ffffff2a}
+.ht .tb{background:#1d070d}
+.ht .bd{padding:18px 18px 14px;text-align:center}
+.ht .st{font:600 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#c9b2b7;height:14px}
+.ht .st.run{color:#7ee3a1}
+.ht .tm{font:700 66px/1 "JetBrains Mono",monospace;margin:10px 0 4px;color:#f6eef0;font-variant-numeric:tabular-nums}
+.ht .sa{font-size:13px;color:#c9b2b7;height:18px}
+.ht .ov{height:22px;margin-top:6px;font:700 15px "JetBrains Mono",monospace;color:#ffa94d;opacity:0}
+.ht .ov.on{opacity:1}.ht .ov.red{color:#ff5a5f;animation:blink 1s steps(2,start) infinite}
+.ht .lg{margin-top:10px;border-top:1px solid #ffffff14;text-align:left;font:12px "JetBrains Mono",monospace;color:#c9b2b7}
+.ht .lg div{display:flex;justify-content:space-between;padding:5px 4px;border-bottom:1px solid #ffffff0a;transition:opacity .3s,background .3s,max-height .3s;max-height:30px;overflow:hidden}
+.ht .lg div.new{background:#ffcf6e22}
+.ht .lg div.gone{opacity:0;max-height:0;padding:0 4px}
+.ht .lg b{color:#f6eef0;font-weight:500}
+.ht .lg .x{color:#ff8a8f;margin-left:10px}
+.ht .btns{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.ht .btns span{font:600 12px Inter,sans-serif;padding:6px 12px;border-radius:8px;border:1px solid #ffffff2e;transition:background .15s}
+.ht .btns span.on,.ht .btns span.hit{background:#ffcf6e;color:#2a0610;border-color:#ffcf6e}
+.dock{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:10px;padding:8px 12px;border-radius:16px;background:#ffffff1f;backdrop-filter:blur(8px)}
+.dock i{width:40px;height:40px;border-radius:10px;background:linear-gradient(#555,#333);display:block}
+.dock i.me{background:radial-gradient(circle at 50% 45%,#3a0915 0 55%,#ffcf6e 56% 62%,#3a0915 63%);position:relative}
+.dock i.me.bounce{animation:bounce .5s 2}
+@keyframes bounce{50%{transform:translateY(-14px)}}
+.toast{position:absolute;left:50%;bottom:16px;transform:translate(-50%,20px);opacity:0;background:#2a2a2e;border:1px solid #ffffff22;border-radius:10px;padding:8px 14px;font-size:13px;transition:.3s;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}.toast u{color:#ffcf6e;text-decoration:none;margin-left:12px;font-weight:600}
+.pdf{position:absolute;width:190px;height:250px;background:#fff;color:#222;border-radius:4px;box-shadow:0 20px 40px #000a;padding:14px;font-size:9px;transform:translateY(30px) rotate(3deg);opacity:0;transition:.45s}
+.pdf.on{opacity:1;transform:rotate(3deg)}
+.pdf h5{margin:0 0 6px;font:700 13px Inter,sans-serif}
+.pdf .r{display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:3px 0}
+.pdf .r.h{font-weight:700;color:#7d1730}
+.sheet{position:absolute;left:50%;top:40px;transform:translate(-50%,-12px);opacity:0;background:#2a2a2e;border:1px solid #ffffff22;border-radius:10px;padding:14px;width:280px;font-size:13px;transition:.3s}
+.sheet.on{opacity:1;transform:translate(-50%,0)}
+.sheet .in{margin-top:8px;background:#1c1c1f;border:1px solid #4d8dff;border-radius:6px;padding:7px 9px;min-height:32px;font-size:14px}
+.cur{position:absolute;width:18px;height:18px;z-index:4;transition:left .7s cubic-bezier(.4,.1,.2,1),top .7s cubic-bezier(.4,.1,.2,1);pointer-events:none;filter:drop-shadow(0 1px 2px #000)}
+.cur.clk{transform:scale(.85)}
+.set .row2{display:flex;justify-content:space-between;align-items:center;padding:10px 4px;border-bottom:1px solid #ffffff10;font-size:13px;color:#ddd;text-align:left}
+.sw{width:38px;height:22px;border-radius:11px;background:#555;position:relative;transition:.25s;flex:none}
+.sw:after{content:"";position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.25s}
+.sw.on{background:#34c759}.sw.on:after{left:18px}
+.set .val{color:#888}.set .dim{opacity:.4;transition:.3s}.set .dim.on{opacity:1}
+
+/* righe alla Cubase */
+.row{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,64px);align-items:center;margin-top:clamp(48px,7vw,96px)}
+.row.rev{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}.row.rev .txt{order:2}
+.row h3{font-size:clamp(26px,3vw,36px);margin-bottom:12px}
+.row p{color:var(--mute);font-size:17px}
+.opts{list-style:none;margin:6px 0 16px;padding:0;border-top:1px solid var(--line)}
+.opts li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.opts b{font:700 18px "Archivo Narrow",sans-serif}
+.opts span{color:var(--mute);font-size:15px}
+.row.su .clip{box-shadow:0 0 0 1px #ffcf6e55,0 40px 80px -30px #000}
+.kick{display:block;font:700 13px "Archivo Narrow",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.minis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(48px,7vw,96px);border-top:1px solid var(--line);padding-top:28px}
+.minis b{display:block;font:700 19px "Archivo Narrow",sans-serif;margin-bottom:4px}
+.minis span{color:var(--mute);font-size:15px}
+@media(max-width:600px){.minis{grid-template-columns:minmax(0,1fr)!important}.row p,.lead{font-size:16px}.band{padding:48px 18px}.btn{width:100%}.dl{flex-direction:column;align-items:stretch;text-align:center}.ver{grid-template-columns:auto 1fr}}
+@media(max-width:600px){.clip .badge{font-size:9px;padding:2px 6px;top:6px;right:6px}}
+@media(max-width:860px){.row,.row.rev{grid-template-columns:minmax(0,1fr)}.row.rev .txt{order:0}.minis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+
+/* story */
+.story .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.quote{font:700 clamp(26px,3.2vw,38px)/1.15 "Archivo Narrow",sans-serif;color:var(--gold);margin:0;text-wrap:balance}
+
+/* how */
+.how{background:var(--velvet2)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px;counter-reset:s}
+.step{background:#ffffff08;border:1px solid var(--line);border-radius:16px;padding:26px 22px}
+.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--gold);color:#2a0610;font:700 20px "Archivo Narrow",sans-serif;margin-bottom:16px}
+.step p{color:var(--mute);margin:0}
+
+/* features */
+.feats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px;margin-top:34px}
+.feat{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--card)}
+.feat svg{width:30px;height:30px;color:var(--gold);margin-bottom:10px}
+.feat p{color:var(--mute);margin:0;font-size:15px}
+.feat .opt{display:inline-block;font:600 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);border:1px solid #ffcf6e55;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+.feat.big{grid-column:1/-1;background:linear-gradient(120deg,#3a0915,#21090f);border-color:#ffcf6e55;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.feat.big svg{width:46px;height:46px;margin:0}
+.feat.big h3{font-size:26px}
+.optnote{margin-top:18px;color:var(--mute);font-size:15px}
+
+/* kit + faq */
+.kit{background:var(--velvet2)}
+.kit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
+.box{border:1px solid var(--line);border-radius:16px;padding:26px;background:#ffffff06}
+.box ul{list-style:none;padding:0;margin:14px 0 0}
+.box li{padding:12px 0 12px 26px;border-top:1px dashed var(--line);position:relative}
+.box li:before{content:"✓";color:var(--green);font-weight:700;position:absolute;left:2px}
+details{border-top:1px solid var(--line);padding:16px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font:700 19px "Archivo Narrow",sans-serif;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--gold);font-size:24px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{color:var(--mute);margin:10px 0 0}
+
+/* donazione */
+.vers{display:grid;gap:0;margin-top:26px;border-top:1px solid var(--line)}
+.ver{display:grid;grid-template-columns:80px 140px minmax(0,1fr);gap:6px 18px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.ver b{font:700 22px "Archivo Narrow",sans-serif;color:var(--gold)}
+.ver span{color:var(--mute);font-size:14px}
+.ver p{margin:0;color:var(--mute)}
+@media(max-width:620px){.ver{grid-template-columns:auto 1fr}.ver p{grid-column:1/-1}}
+.tip{background:radial-gradient(90% 120% at 50% 100%,#5a1024 0%,var(--deep) 70%)}
+.tip .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) auto;gap:clamp(24px,5vw,64px);align-items:center}
+.tip h2{font-size:clamp(34px,4.6vw,54px)}
+.qr{background:#f5f6fa;border-radius:18px;padding:14px;width:220px;text-align:center;color:#2a0610;font-size:13px;font-weight:600}
+.qr img{width:100%;height:auto;display:block;border-radius:8px}
+.final{text-align:center}
+.final .dl{justify-content:center}
+
+/* grazie dopo il download */
+.thanks{position:fixed;inset:auto 16px 16px auto;z-index:20;max-width:380px;background:#21090f;border:1px solid var(--gold);border-radius:16px;padding:20px 20px 18px;box-shadow:0 20px 60px -10px #000;transform:translateY(140%);visibility:hidden;transition:transform .35s ease,visibility .35s}
+.thanks.on{transform:none;visibility:visible}
+.thanks h3{color:var(--gold)}
+.thanks p{color:var(--mute);font-size:15px}
+.thanks .x{position:absolute;top:8px;right:10px;background:none;border:0;color:var(--mute);font-size:24px;cursor:pointer;width:40px;height:40px}
+
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+@media(max-width:860px){
+ .hero .wrap,.story .wrap,.kit .wrap,.tip .wrap{grid-template-columns:minmax(0,1fr)}
+ .steps{grid-template-columns:minmax(0,1fr)}
+ .baton,.qr{display:none}
+ header nav{display:none}
+ .feat.big{grid-template-columns:minmax(0,1fr)}
+ .thanks{inset:auto 12px 12px 12px;max-width:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="https://hallmusic.it/">Hall<span>Music</span></a>
+    <nav><a href="#come">Come funziona</a><a href="#cosa">Cosa fa</a><a href="#faq">Domande</a><a href="#novita">Novità</a><a href="#scarica">Scarica</a></nav>
+  </div>
+</header>
+
+<section class="band hero">
+  <div class="wrap">
+    <div>
+      <span class="tag">Hall Timer · per Mac con QLab</span>
+      <h1>Il timer che <em>parte da solo.</em></h1>
+      <p class="lead">Lo imposti una volta in QLab. Al primo GO dello spettacolo il tempo parte, anche se quel GO lo dà il maestro dal podio. Tu non devi ricordarti niente: pensi al mix.</p>
+      <p class="lead" style="margin-top:-4px">E lo cuci addosso al tuo show: marker con i nomi che vuoi tu, opzioni che accendi solo se ti servono.</p>
+      <div class="dl" id="scarica">
+        <a class="btn main dllink" href="#" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>Scarica Hall Timer</a>
+        <span class="free">Gratis · v2.2</span>
+      </div>
+      <p class="fine">Per tutti i Mac, Apple Silicon e Intel, da macOS 11 · Ti è utile? <a href="#grazie">Offrimi un caffè</a></p>
+    </div>
+    <figure class="clip" data-scene="hero" aria-label="Video: QLab manda il GO e Hall Timer parte da solo"></figure>
+  </div>
+</section>
+
+<section class="band story">
+  <div class="wrap">
+    <p class="quote">«Ok, si parte. Il timer? Me lo sono scordato. Di nuovo.»</p>
+    <div>
+      <p>Sono un fonico di teatro e di musical, spesso con l'orchestra dal vivo. A ogni replica devo segnare quanto dura lo spettacolo, e ogni sera c'era lo stesso rischio: il maestro attacca, le mani vanno sui fader e il cronometro resta a zero.</p>
+      <p>Allora l'ho fatto partire da QLab. La cue di partenza ce l'ho già nello show: quando parte lei, parte anche il tempo. Poi gli ho aggiunto quello che mi serviva sera dopo sera: i marker per gli atti, lo storico, le medie, il PDF per la produzione. Ora lo regalo ai colleghi.</p>
+      <p style="color:var(--mute)">Andrea Sala · <a href="https://hallmusic.it/">hallmusic.it</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="band how" id="come">
+  <div class="wrap">
+    <h2>Si imposta una volta sola</h2>
+    <p class="lead">Ci vogliono cinque minuti, la prima volta. Poi te ne dimentichi, che è proprio quello che vuoi.</p>
+    <div class="steps">
+      <div class="step"><h3>Installa l'app</h3><p>Trascina <b>Hall Timer</b> in Applicazioni e aprila la prima volta seguendo la guida: macOS chiede il permesso una volta sola per ogni Mac.</p></div>
+      <div class="step"><h3>Incolla le righe in QLab</h3><p>Crea le cue Script di <b>partenza</b> e <b>stop</b>, e tutti i <b>marker</b> che vuoi: il nome che dai alla cue diventa il nome del marker. Le righe sono già pronte nel kit, basta copiarle.</p></div>
+      <div class="step"><h3>Manda GO</h3><p>Al GO Hall Timer si apre da solo se è chiuso, si azzera e parte. I marker segnano i pezzi dello show, lo stop chiude la sessione. Tutto si fa anche a mano.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="cosa">
+  <div class="wrap">
+    <h2>Pensato per la regia</h2>
+    <p class="lead">Fa una cosa sola, prendere il tempo dello show, ma la fa fino in fondo.</p>
+
+    <div class="row">
+      <div class="txt"><span class="kick">Partenza automatica</span><h3>Parte con il GO, anche quello del maestro</h3><p>Il tempo parte con la cue di QLab, non con il tuo dito. Se nel tuo show il primo GO arriva dal podio o da una tastiera dell'orchestra, Hall Timer parte esattamente lì. E se l'app è chiusa, la cue la apre da sola.</p></div>
+      <figure class="clip" data-scene="open" aria-label="Video: Hall Timer chiuso si apre da solo al GO di QLab e parte"></figure>
+    </div>
+
+    <div class="row rev su">
+      <div class="txt"><span class="kick">⚙ Su misura</span><h3>Lo regoli tu, come serve al tuo show</h3><p>Di base Hall Timer è un timer e basta. Dalle Impostazioni accendi solo quello che ti serve, e lo regoli sui tuoi numeri:</p>
+        <ul class="opts">
+          <li><b>Media delle repliche</b><span>accesa o spenta</span></li>
+          <li><b>Tolleranza</b><span>quanto puoi sforare prima del rosso</span></li>
+          <li><b>Repliche da contare</b><span>per esempio le ultime 10</span></li>
+          <li><b>Ignora le sessioni corte</b><span>così le prove non sporcano le medie</span></li>
+          <li><b>Fine prevista</b><span>a che ora chiude lo show</span></li>
+          <li><b>Scarto verde e rosso</b><span>nello storico, replica per replica</span></li>
+        </ul>
+        <p>Le scelte restano salvate, e con Esporta e Importa te le porti su ogni Mac.</p></div>
+      <figure class="clip" data-scene="settings" aria-label="Video: nelle impostazioni si accende la media delle repliche"></figure>
+    </div>
+
+    <div class="row">
+      <div class="txt"><span class="kick">Marker personalizzabili</span><h3>I marker li chiami come vuoi</h3><p>Ogni marker è una cue di QLab: la crei, le dai un nome, e Hall Timer usa proprio quel nome. «Primo atto», «Cambio scena», «Bis», «Coffee break»: ne metti quanti ne servono, dove servono, e ritrovi quei nomi nello storico, nelle medie e nel PDF.</p><p>Per questo va bene per un musical come per un concerto, un evento o un convegno.</p></div>
+      <figure class="clip" data-scene="marker" aria-label="Video: il GO sul marker Intervallo chiude il primo atto e lo scrive nello storico"></figure>
+    </div>
+
+    <div class="row rev">
+      <div class="txt"><span class="kick">Media delle repliche · opzione</span><h3>Ti avvisa se stasera si va lunghi</h3><p>Per ogni pezzo calcola la durata media delle repliche. Il tempo grande resta tranquillo; sotto, se il primo atto sfora, compare un secondo timer: prima arancione, poi rosso lampeggiante oltre la tolleranza.</p></div>
+      <figure class="clip" data-scene="media" aria-label="Video: il primo atto supera la media e compare il timer rosso lampeggiante"></figure>
+    </div>
+
+    <div class="row">
+      <div class="txt"><span class="kick">Storico ed export</span><h3>Le prove fuori, il PDF alla produzione</h3><p>Le prove si tolgono con la ×, e se sbagli c'è «Annulla». Con «Esporta» scegli un nome e nasce un PDF leggibile con sessioni, marker e medie, da stampare o mandare. Con «Importa» lo ricarichi su un altro Mac.</p></div>
+      <figure class="clip" data-scene="storico" aria-label="Video: una prova viene cancellata dallo storico e poi viene esportato il PDF"></figure>
+    </div>
+
+
+    <div class="minis">
+      <div><b>Tempo grande</b><span>Leggibile da lontano, con «Iniziato alle 21:02».</span></div>
+      <div><b>Stop e Riprendi</b><span>Per l'intervallo. Azzera chiede conferma. Barra spaziatrice.</span></div>
+      <div><b>Schermo sempre acceso</b><span>Il Mac non va in stop a metà atto.</span></div>
+      <div><b>Qualsiasi Mac</b><span>Apple Silicon e Intel, da macOS 11.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band kit" id="faq">
+  <div class="wrap">
+    <div class="box">
+      <h2>Cosa c'è nel kit</h2>
+      <ul>
+        <li>L'app <b>Hall Timer</b> per Mac</li>
+        <li>La guida PDF passo passo</li>
+        <li>Le righe pronte da copiare nelle cue di QLab</li>
+        <li>Il promemoria per la prima apertura su un Mac nuovo</li>
+      </ul>
+      <div class="dl"><a class="btn main dllink" href="#" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>Scarica il kit</a><span class="free">Gratis</span></div>
+    </div>
+    <div>
+      <h2>Domande</h2>
+      <details><summary>È davvero gratis?</summary><p>Sì, scarichi e usi tutto. Se ti è utile puoi lasciarmi un'offerta libera con PayPal, ma non è obbligatorio.</p></details>
+      <details><summary>Con quale versione di QLab funziona?</summary><p>Usa le cue Script ed è provato con QLab 5. Le righe da incollare sono già pronte nel kit, non serve saper programmare.</p></details>
+      <details><summary>Devo ricordarmi di aprirlo prima dello show?</summary><p>No. Se l'app è chiusa, la cue di partenza la apre e la fa partire. Va aperta a mano solo la primissima volta su ogni Mac, per dare il permesso a macOS: la guida spiega come in due passaggi.</p></details>
+      <details><summary>Perché macOS dice che l'app non si può aprire?</summary><p>Perché non viene dall'App Store. È normale: la prima volta vai in Impostazioni di Sistema → Privacy e sicurezza → «Apri comunque». Lo trovi spiegato nel file «LEGGI PRIMA» del kit.</p></details>
+      <details><summary>Va bene anche per concerti o convegni?</summary><p>Sì. I marker prendono il nome della cue che crei tu, quindi li adatti a qualsiasi scaletta: atti, brani, interventi dei relatori, pause.</p></details>
+      <details><summary>Serve internet?</summary><p>No, funziona tutto offline, sul Mac della regia.</p></details>
+      <details><summary>Posso usarlo su più Mac?</summary><p>Sì. E con Esporta e Importa ti porti dietro anche lo storico e le impostazioni.</p></details>
+      <details><summary>Ho un problema o un'idea, a chi scrivo?</summary><p>A me. Su Instagram <a href="https://www.instagram.com/salandrewhall/">@salandrewhall</a> o dal modulo su <a href="https://hallmusic.it/#contatti">hallmusic.it</a>. Molte funzioni sono nate proprio dalle sessioni vere.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="novita">
+  <div class="wrap">
+    <h2>Novità</h2>
+    <p class="lead">Il link per scaricare è sempre lo stesso e porta sempre all'ultima versione. Lo storico e le impostazioni restano anche quando aggiorni.</p>
+    <div class="vers">
+      <div class="ver"><b>v2.2</b><span>Dicembre 2026</span><p>Storico delle sessioni con × e «Annulla», marker per gli atti, media delle repliche con secondo timer rosso, export in PDF con il nome che scegli e «Importa», pannello ⚙ Impostazioni.</p></div>
+      <div class="ver"><b>v2.1</b><span>Dicembre 2026</span><p>Nuovo nome, Hall Timer. La cue di partenza apre l'app da sola se è chiusa.</p></div>
+      <div class="ver"><b>v2.0</b><span>Dicembre 2026</span><p>App nativa per tutti i Mac, Apple Silicon e Intel.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band tip" id="grazie">
+  <div class="wrap">
+    <div>
+      <h2>Ti è utile? Offrimi un caffè.</h2>
+      <p class="lead">O una birra dopo lo smontaggio. Hall Timer resta gratis per tutti: un'offerta libera mi aiuta a migliorarlo e ad aggiungere le idee che arrivano dai colleghi.</p>
+      <div class="dl"><a class="btn main pplink" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.5 21H4.6a.6.6 0 0 1-.6-.7L6.7 3.6A.8.8 0 0 1 7.5 3h6.2c3.6 0 5.6 1.8 5.1 5-.6 3.9-3.2 5.5-6.7 5.5H10a.8.8 0 0 0-.8.7z" opacity=".6"/><path d="M9.6 21H8l.9-5.6a.8.8 0 0 1 .8-.6h1.6c3.3 0 5.6-1.4 6.3-4.6 1.4 1 1.9 2.6 1.6 4.6-.6 3.3-2.9 4.8-6.1 4.8h-1.2a.8.8 0 0 0-.8.7z"/></svg>Lascia un'offerta con PayPal</a></div>
+      <p class="fine">Importo libero · con PayPal o carta</p>
+    </div>
+    <div class="qr"><img src="paypal-qr.png" alt="Codice QR PayPal per lasciare un'offerta" width="220" height="220">Inquadra con il telefono</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>Hall Timer v2.2 · © 2026 Andrea Sala · <a href="https://hallmusic.it/">hallmusic.it</a></span><span>QLab è un marchio di Figure 53, che non è collegata a questa app.</span></div>
+</footer>
+
+<aside class="thanks" id="thx" aria-live="polite">
+  <button class="x" type="button" aria-label="Chiudi">×</button>
+  <h3>Buon show!</h3>
+  <p>Il download è partito. Se Hall Timer ti salva una replica, offrimi un caffè: anche poco fa la differenza.</p>
+  <a class="btn pp pplink" href="#" target="_blank" rel="noopener">Offerta con PayPal</a>
+</aside>
+
+<script>
+// Link del kit e di PayPal: si cambiano solo qui.
+const DOWNLOAD_URL='Kit-Hall-Timer.zip';
+const SHOW_BADGE=false;
+const PAYPAL_URL='https://www.paypal.com/qrcodes/p2pqrc/PVETQ275TEVSE';
+document.querySelectorAll('.pplink').forEach(a=>a.href=PAYPAL_URL);
+const thx=document.getElementById('thx');
+document.querySelectorAll('.dllink').forEach(a=>{if(DOWNLOAD_URL){a.href=DOWNLOAD_URL;a.addEventListener('click',()=>setTimeout(()=>thx.classList.add('on'),900));}else{a.removeAttribute('download');a.href='https://hallmusic.it/#contatti';a.lastChild.textContent=' In arrivo a giorni · avvisami';}});
+thx.querySelector('.x').addEventListener('click',()=>thx.classList.remove('on'));
+
+// Clip d'esempio animate (poi sostituite dai video veri registrati sul Mac)
+{
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=s=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s/60)%60,x=s%60;return h+':'+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0');};
+const hhmm=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const CUR='<svg viewBox="0 0 24 24"><path d="M3 2l15 9-7 1.5L8 20z" fill="#fff" stroke="#000" stroke-width="1.2"/></svg>';
+
+function qlab(x,y,w,cues){
+  const q=el('div','win ql');q.style.cssText=`left:${x}px;top:${y}px;width:${w}px`;
+  q.innerHTML='<div class="tb"><i></i><i></i><i></i><span>Spettacolo.qlab5</span></div>';
+  const gb=el('div','gobar');const go=el('div','gob','GO');const nx=el('div','nx');gb.append(go,nx);q.append(gb);
+  const rows=cues.map(c=>{const r=el('div','cue'+(c.s?' sc2':''),`<span class="ic"></span><span>${c.n}</span><span>${c.t}</span><span class="d">${c.d||''}</span>`);q.append(r);return r;});
+  let ph=0;
+  const setPh=i=>{ph=i;rows.forEach((r,j)=>r.classList.toggle('ph',j===i));nx.innerHTML='Prossima<b>'+(cues[i]?cues[i].t:'—')+'</b>';};
+  setPh(0);
+  return{q,go:async()=>{go.classList.add('hit');rows[ph].classList.add('run');const k=ph;setTimeout(()=>rows[k].classList.remove('run'),900);await wait(140);go.classList.remove('hit');setPh(ph+1);},setPh,reset:()=>setPh(0)};
+}
+function timer(x,y,w,opt={}){
+  const t=el('div','win ht');t.style.cssText=`left:${x}px;top:${y}px;width:${w}px`;
+  t.innerHTML='<div class="tb"><i></i><i></i><i></i><span>Hall Timer</span><span style="margin-left:auto">⚙</span></div>';
+  const bd=el('div','bd');const st=el('div','st','In attesa del GO…'),tm=el('div','tm','0:00:00'),sa=el('div','sa',''),ov=el('div','ov','');
+  const btns=el('div','btns','<span class="b1">Avvia</span><span>Azzera</span>'+(opt.exp?'<span class="b3">Esporta</span>':''));
+  const lg=el('div','lg');bd.append(st,tm,sa,ov,btns,lg);t.append(bd);tm.style.fontSize=Math.min(opt.fs||66,Math.floor((w-44)/4.5))+'px';
+  let base=0,t0=0,run=false,avg=null,tol=4;
+  const tick=()=>{if(run){const s=base+(performance.now()-t0)/1000;tm.textContent=fmt(s);
+      if(avg!=null){const d=s-avg;if(d>0){ov.classList.add('on');ov.textContent='+'+fmt(d)+' oltre la media';ov.classList.toggle('red',d>tol);}else ov.classList.remove('on','red');}}
+    if(alive)requestAnimationFrame(tick);};
+  let alive=true;requestAnimationFrame(tick);
+  return{t,st,lg,btns,
+    start(from=0,label='In corso'){base=from;t0=performance.now();run=true;st.textContent=label;st.classList.add('run');
+      const d=new Date(Date.now()-from*1000);sa.textContent='Iniziato alle '+hhmm(d);btns.querySelector('.b1').textContent='Stop';btns.querySelector('.b1').classList.add('on');tm.textContent=fmt(from);},
+    stop(){run=false;st.textContent='Fermo';st.classList.remove('run');btns.querySelector('.b1').textContent='Riprendi';btns.querySelector('.b1').classList.remove('on');},
+    label(s){st.textContent=s;},
+    avg(a,tl){avg=a;if(tl!=null)tol=tl;},
+    reset(){run=false;base=0;avg=null;tm.textContent='0:00:00';sa.textContent='';st.textContent='In attesa del GO…';st.classList.remove('run');ov.classList.remove('on','red');
+      const b=btns.querySelector('.b1');b.textContent='Avvia';b.classList.remove('on');lg.innerHTML='';},
+    log(a,b,cls){const r=el('div',cls||'',`<span>${a}</span><b>${b}</b>`);lg.append(r);return r;},
+    kill(){alive=false;}};
+}
+function cursor(sc){const c=el('div','cur',CUR);c.style.left=(W(sc)-40)+'px';c.style.top=(H(sc)-30)+'px';sc.append(c);
+  return{c,home(){return this.to(W(sc)-40,H(sc)-30);},async el(e,dx=0,dy=0){const r=e.getBoundingClientRect(),s0=sc.getBoundingClientRect(),k=s0.width/W(sc);return this.to((r.left-s0.left)/k+dx,(r.top-s0.top)/k+dy);},async to(x,y){c.style.left=x+'px';c.style.top=y+'px';await wait(750);},async click(){c.classList.add('clk');await wait(150);c.classList.remove('clk');}};}
+
+const M=sc=>sc.dataset.m==='1',W=sc=>M(sc)?420:800,H=sc=>M(sc)?560:500;
+const CUES=[{n:'1',t:'Preshow · annunci',d:'0:45'},{n:'2',t:'Partenza Hall Timer',s:1},{n:'3',t:'Ouverture',d:'3:12'},{n:'4',t:'Scena 1',d:'2:05'},{n:'M1',t:'Intervallo',s:1},{n:'5',t:'Entr\'acte',d:'2:40'}];
+
+const SCENES={
+ async hero(sc){
+  const m=M(sc),Q=m?qlab(10,14,400,CUES):qlab(24,40,380,CUES),T=m?timer(40,312,340):timer(424,70,352);sc.append(Q.q,T.t);
+  for(;;){Q.setPh(1);T.reset();await wait(1800);
+   await Q.go();T.start(0,'In corso');await wait(2200);
+   await Q.go();await wait(5200);}
+ },
+ async open(sc){
+  const m=M(sc),Q=m?qlab(10,10,400,CUES):qlab(24,40,360,CUES),T=m?timer(40,296,340):timer(410,60,360);T.t.style.opacity=0;T.t.style.transform='scale(.85) translateY(30px)';
+  const dock=el('div','dock','<i></i><i></i><i class="me"></i><i></i>');sc.append(Q.q,T.t,dock);const me=dock.querySelector('.me');
+  for(;;){T.reset();T.t.style.opacity=0;T.t.style.transform='scale(.85) translateY(30px)';Q.setPh(1);await wait(1600);
+   await Q.go();me.classList.add('bounce');await wait(900);me.classList.remove('bounce');
+   T.t.style.opacity=1;T.t.style.transform='none';T.start(0,'In corso');await wait(5500);}
+ },
+ async marker(sc){
+  const m=M(sc),Q=m?qlab(10,10,400,CUES):qlab(24,40,360,CUES),T=m?timer(30,290,360):timer(410,50,366);sc.append(Q.q,T.t);
+  for(;;){T.reset();Q.setPh(4);T.start(3518,'In corso · Primo atto');T.log('Ouverture · 21:02','0:03:12');await wait(2600);
+   await Q.go();T.label('In corso · Intervallo');const r=T.log('Primo atto · 21:05','0:55:26','new');await wait(1200);r.classList.remove('new');await wait(4200);}
+ },
+ async media(sc){
+  const m=M(sc),T=m?timer(14,110,392,{fs:80}):timer(170,40,460,{fs:86});sc.append(T.t);
+  for(;;){T.reset();T.log('Primo atto · media ultime 10','1:04:30');T.log('Secondo atto · media','0:52:10');
+   T.avg(3870,4);T.start(3866,'In corso · Primo atto');await wait(12000);}
+ },
+ async storico(sc){
+  const m=M(sc),T=m?timer(10,20,400,{exp:true}):timer(150,24,500,{exp:true});sc.append(T.t);const toast=el('div','toast','Sessione cancellata<u>Annulla</u>');const sheet=el('div','sheet','Nome del PDF<div class="in"></div>');
+  const pdf=el('div','pdf','<h5>Mamma Mia – Dicembre</h5><div class="r h"><span>Sab 20 · 21:02</span><span>2:41:18</span></div><div class="r"><span>Primo atto</span><span>1:05:02</span></div><div class="r"><span>Intervallo</span><span>0:20:11</span></div><div class="r"><span>Secondo atto</span><span>0:53:40</span></div><div class="r h"><span>Dom 21 · 17:00</span><span>2:38:55</span></div><div class="r"><span>Primo atto</span><span>1:04:12</span></div><div class="r"><span>Intervallo</span><span>0:19:30</span></div><div class="r"><span>Secondo atto</span><span>0:52:48</span></div><div class="r h"><span>Medie</span><span></span></div><div class="r"><span>Primo atto</span><span>1:04:37</span></div>');
+  pdf.style.left=m?'200px':'560px';pdf.style.top=m?'290px':'190px';sc.append(toast,sheet,pdf);const C=cursor(sc);
+  for(;;){T.reset();toast.classList.remove('on');sheet.classList.remove('on');pdf.classList.remove('on');sheet.querySelector('.in').textContent='';
+   T.t.querySelector('.tm').textContent='2:41:18';T.label('Storico');
+   const rows=[['Sab 20 · 21:02 · Replica','2:41:18'],['Sab 20 · 16:30 · Prova','0:42:05'],['Dom 21 · 17:00 · Replica','2:38:55'],['Lun 22 · 21:00 · Replica','2:40:02']].map(([a,b])=>T.log(a,b+'<span class="x">×</span>'));
+   await wait(1000);await C.el(rows[1].querySelector('.x'),0,2);await C.click();rows[1].classList.add('gone');toast.classList.add('on');await wait(1800);toast.classList.remove('on');
+   const ex=T.btns.querySelector('.b3');await C.el(ex,30,12);await C.click();ex.classList.add('hit');setTimeout(()=>ex.classList.remove('hit'),300);
+   sheet.classList.add('on');const name='Mamma Mia – Dicembre';for(let i=1;i<=name.length;i++){sheet.querySelector('.in').textContent=name.slice(0,i);await wait(55);}
+   await wait(500);sheet.classList.remove('on');pdf.classList.add('on');await C.home();await wait(3800);}
+ },
+ async settings(sc){
+  const S=el('div','win set');const m=M(sc);S.style.cssText=m?'left:20px;top:14px;width:380px':'left:40px;top:50px;width:340px';
+  S.innerHTML='<div class="tb"><i></i><i></i><i></i><span>Impostazioni</span></div><div style="padding:10px 14px"><div class="row2"><span>Media delle repliche</span><span class="sw"></span></div><div class="row2 dim"><span>Tolleranza prima del rosso</span><span class="val">1 min</span></div><div class="row2 dim"><span>Repliche da contare</span><span class="val">ultime 10</span></div><div class="row2 dim"><span>Ignora sessioni sotto</span><span class="val">30 min</span></div><div class="row2"><span>Fine prevista</span><span class="sw"></span></div></div>';
+  const T=m?timer(40,300,340):timer(410,70,366);sc.append(S,T.t);const C=cursor(sc);const sw=S.querySelector('.sw'),dims=S.querySelectorAll('.dim');
+  for(;;){T.reset();sw.classList.remove('on');dims.forEach(d=>d.classList.remove('on'));T.start(3864,'In corso · Primo atto');await wait(1500);
+   await C.el(sw,22,8);await C.click();sw.classList.add('on');dims.forEach(d=>d.classList.add('on'));
+   T.avg(3870,3);T.log('Primo atto · media','1:04:30');await C.home();await wait(8000);}
+ }
+};
+
+const fit=f=>{const sc=f.querySelector('.sc');if(sc)sc.style.transform='scale('+(f.clientWidth/W(sc))+')';};
+const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target)));
+const started=new WeakSet();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!started.has(e.target)){started.add(e.target);SCENES[e.target.dataset.scene](e.target.querySelector('.sc'));}}),{threshold:.25});
+document.querySelectorAll('.clip').forEach(f=>{const sc=el('div','sc');const mob=f.clientWidth<560;if(mob){sc.dataset.m='1';f.classList.add('m');}f.append(sc);if(typeof SHOW_BADGE!=='undefined'&&SHOW_BADGE)f.append(el('span','badge','Esempio · qui andrà il video vero'));fit(f);ro.observe(f);
+  if(still)SCENES[f.dataset.scene](sc);else io.observe(f);});
+}
+
+</script>
+</body>
+</html>
