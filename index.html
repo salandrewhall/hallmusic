@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Andrea Sala · Fonico per teatro, conferenze ed eventi a Roma | Hall Music</title>
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta name="theme-color" content="#3a0915">
+<meta property="og:image" content="https://hallmusic.it/img/anteprima.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hall Music · Andrea Sala, fonico di sala a Roma">
+<meta name="twitter:image" content="https://hallmusic.it/img/anteprima.jpg">
 <meta name="description" content="Andrea Sala, fonico a Roma: teatro e musical al Sistina, concerti, conferenze, congressi ed eventi aziendali. Fonico di sala, RF manager e microfonista, ascolto in cuffia. Solo audio.">
 <link rel="canonical" href="https://hallmusic.it/">
 <meta name="robots" content="index, follow">
@@ -13,7 +22,7 @@
 <meta property="og:site_name" content="Hall Music">
 <meta property="og:title" content="Hall Music · Andrea Sala, fonico a Roma">
 <meta property="og:description" content="Fonico di sala a Roma per teatri, musical, concerti, conferenze ed eventi aziendali. Radiomicrofoni, QLab e taratura impianti.">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Andrea Sala","alternateName":"Hall Music","jobTitle":"Fonico di sala","url":"https://hallmusic.it/","sameAs":["https://www.instagram.com/salandrewhall/"],"address":{"@type":"PostalAddress","addressLocality":"Roma","addressCountry":"IT"},"knowsAbout":["Fonico di sala","Fonico di palco","Audio per teatro e musical","Radiomicrofoni e coordinamento RF","QLab","Taratura impianti audio","Audio per conferenze, congressi ed eventi aziendali","Sistemi di ascolto in cuffia","Microfonista"]}
 </script>
@@ -283,13 +292,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 }
 @media(max-width:520px){header .wrap{flex-wrap:wrap;row-gap:0;padding-bottom:6px}.nav{width:100%;gap:0 18px}.nav a{padding:6px 0;font-size:16px}.nav a[href='/hall-timer/']{color:var(--gold);opacity:1}html{scroll-padding-top:130px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.led{animation:none!important}}
+.brand{display:inline-flex;align-items:center}.brand .logo{width:24px;height:24px;flex:none;margin-right:9px}
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap">
-    <a class="brand" href="#top">Hall<span>Music</span></a>
+    <a class="brand" href="#top"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><rect x="20" y="4" width="60" height="92" rx="12" fill="none" stroke="#f6e9ec" stroke-width="7"/><circle cx="50" cy="28" r="9" fill="#f6e9ec"/><circle cx="50" cy="64" r="20" fill="none" stroke="#ffcf6e" stroke-width="7"/><circle cx="50" cy="64" r="7" fill="#ffcf6e"/></svg>Hall<span>Music</span></a>
     <nav class="nav" aria-label="Menu">
       <a href="#servizi">Servizi</a>
       <a href="#lavori">Lavori</a>
@@ -626,7 +636,7 @@ const renderCues=()=>{
   WORKS.map((w,i)=>`<div class="crow${i===cueSel?' sel':''}" role="option" tabindex="0" aria-selected="${i===cueSel}" data-i="${i}"><span class="num">${w.n}</span><span class="bar" style="background:${w.col}"></span><span class="nm">${i===cueSel?'<span class="pl"></span>':''}${w.t}</span><span class="wh dim">${w.where}</span><span class="pe dim">${w.when}</span></div>`).join('');
   const w=WORKS[cueSel];
   document.getElementById('goname').textContent=w.n+' · '+w.t;
-  document.getElementById('gonote').textContent=(w.next?'Prossimo spettacolo · ':'')+w.when+' · '+w.where;
+  document.getElementById('gonote').textContent=w.when+' · '+w.where;
   document.getElementById('cuedetail').innerHTML=`<h3>${w.t}</h3><p>${w.txt}</p><div><dl><dt>Il mio ruolo</dt><dd>${w.role}</dd>${w.facts.map(f=>`<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join('')}</dl><p style="margin-top:12px"><a href="${w.link}">Pagina ufficiale</a>${w.press?` · <a href="${w.press[1]}">${w.press[0]}</a>`:''}</p></div>`;
 };
 renderCues();
