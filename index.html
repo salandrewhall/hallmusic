@@ -281,7 +281,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   .show,.about,.gearwrap{grid-template-columns:minmax(0,1fr)}
   .nav{gap:2px 14px}.nav a{font-size:16px}
 }
-@media(max-width:520px){.nav a:nth-child(n+4){display:none}}
+@media(max-width:520px){header .wrap{flex-wrap:wrap;row-gap:0;padding-bottom:6px}.nav{width:100%;gap:0 18px}.nav a{padding:6px 0;font-size:16px}.nav a[href='/hall-timer/']{color:var(--gold);opacity:1}html{scroll-padding-top:130px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.led{animation:none!important}}
 </style>
 </head>
