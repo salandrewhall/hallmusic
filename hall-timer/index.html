@@ -255,6 +255,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
         <span class="free">Gratis · v2.2</span>
       </div>
       <p class="fine">Per tutti i Mac, Apple Silicon e Intel, da macOS 11 · Ti è utile? <a href="#grazie">Offrimi un caffè</a></p>
+      <p class="fine">Se Chrome avvisa che il file «potrebbe essere pericoloso», è normale per i programmi nuovi e gratuiti: clicca <b>Scarica file sospetto</b>. <a href="#faq-chrome">Perché?</a></p>
     </div>
     <figure class="clip" data-scene="hero" aria-label="Video: QLab manda il GO e Hall Timer parte da solo"></figure>
   </div>
@@ -343,12 +344,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
         <li>Il promemoria per la prima apertura su un Mac nuovo</li>
       </ul>
       <div class="dl"><a class="btn main dllink" href="#" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>Scarica il kit</a><span class="free">Gratis</span></div>
+      <p class="fine">Avviso di Chrome? Clicca <b>Scarica file sospetto</b>. <a href="#faq-chrome">Perché?</a></p>
     </div>
     <div>
       <h2>Domande</h2>
       <details><summary>È davvero gratis?</summary><p>Sì, scarichi e usi tutto. Se ti è utile puoi lasciarmi un'offerta libera con PayPal, ma non è obbligatorio.</p></details>
       <details><summary>Con quale versione di QLab funziona?</summary><p>Usa le cue Script ed è provato con QLab 5. Le righe da incollare sono già pronte nel kit, non serve saper programmare.</p></details>
       <details><summary>Devo ricordarmi di aprirlo prima dello show?</summary><p>No. Se l'app è chiusa, la cue di partenza la apre e la fa partire. Va aperta a mano solo la primissima volta su ogni Mac, per dare il permesso a macOS: la guida spiega come in due passaggi.</p></details>
+      <details id="faq-chrome"><summary>Chrome dice che il file potrebbe essere pericoloso?</summary><p>È un avviso automatico che Chrome mostra per i file scaricati ancora da poche persone, come succede con un programma nuovo e gratuito. Il kit non contiene niente di strano: clicca «Scarica file sospetto» e il download parte. Con Safari l'avviso di solito non compare.</p></details>
       <details><summary>Perché macOS dice che l'app non si può aprire?</summary><p>Perché non viene dall'App Store. È normale: la prima volta vai in Impostazioni di Sistema → Privacy e sicurezza → «Apri comunque». Lo trovi spiegato nel file «LEGGI PRIMA» del kit.</p></details>
       <details><summary>Va bene anche per concerti o convegni?</summary><p>Sì. I marker prendono il nome della cue che crei tu, quindi li adatti a qualsiasi scaletta: atti, brani, interventi dei relatori, pause.</p></details>
       <details><summary>Serve internet?</summary><p>No, funziona tutto offline, sul Mac della regia.</p></details>
@@ -505,5 +508,6 @@ document.querySelectorAll('.clip').forEach(f=>{const sc=el('div','sc');const mob
 }
 
 </script>
+<script>document.querySelectorAll('a[href="#faq-chrome"]').forEach(a=>a.addEventListener('click',()=>{const d=document.getElementById('faq-chrome');if(d)d.open=true}))</script>
 </body>
 </html>
