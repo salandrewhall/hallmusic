@@ -20,12 +20,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Hall Timer è il timer gratuito per Mac che parte da solo con il GO di QLab, anche quando il GO lo dà il maestro. Marker per atti, storico delle sessioni, medie delle repliche ed export in PDF.">
 <link rel="canonical" href="https://hallmusic.it/hall-timer/">
+<link rel="alternate" hreflang="it" href="https://hallmusic.it/hall-timer/">
+<link rel="alternate" hreflang="en" href="https://hallmusic.it/hall-timer/en/">
+<link rel="alternate" hreflang="x-default" href="https://hallmusic.it/hall-timer/en/">
 <meta property="og:title" content="Hall Timer · il timer che parte da solo con QLab">
 <meta property="og:description" content="Gratis per Mac. Imposti la cue una volta: al primo GO dello spettacolo il tempo parte da solo.">
 <meta property="og:url" content="https://hallmusic.it/hall-timer/">
 <meta property="og:type" content="website">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Hall Timer","operatingSystem":"macOS 11 o successivo","applicationCategory":"MultimediaApplication","softwareVersion":"2.2","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Andrea Sala","url":"https://hallmusic.it/"},"url":"https://hallmusic.it/hall-timer/"}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Hall Timer","operatingSystem":"macOS 10.15 o successivo","applicationCategory":"MultimediaApplication","softwareVersion":"2.3","inLanguage":["it","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@type":"Person","name":"Andrea Sala","url":"https://hallmusic.it/"},"url":"https://hallmusic.it/hall-timer/"}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -247,6 +250,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
  .thanks{inset:auto 12px 12px 12px;max-width:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+header a.lng{text-decoration:none;color:var(--ink)}header .lngm{display:none;font:500 14px "Archivo Narrow",sans-serif;border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+@media(max-width:860px){header .lngm{display:inline-block}}
+nav a.lng{border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:12px;letter-spacing:.04em}
 .brand{display:inline-flex;align-items:center}.brand .logo{width:24px;height:24px;flex:none;margin-right:9px}
 </style>
 </head>
@@ -254,7 +260,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <header>
   <div class="wrap">
     <a class="brand" href="https://hallmusic.it/"><svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><rect x="20" y="4" width="60" height="92" rx="12" fill="none" stroke="#f6e9ec" stroke-width="7"/><circle cx="50" cy="28" r="9" fill="#f6e9ec"/><circle cx="50" cy="64" r="20" fill="none" stroke="#ffcf6e" stroke-width="7"/><circle cx="50" cy="64" r="7" fill="#ffcf6e"/></svg>Hall<span>Music</span></a>
-    <nav><a href="#come">Come funziona</a><a href="#cosa">Cosa fa</a><a href="#faq">Domande</a><a href="#novita">Novità</a><a href="#scarica">Scarica</a></nav>
+    <nav><a href="#come">Come funziona</a><a href="#cosa">Cosa fa</a><a href="#faq">Domande</a><a href="#novita">Novità</a><a href="#scarica">Scarica</a><a class="lng" href="/hall-timer/en/" hreflang="en" lang="en" title="English version">EN</a></nav>
+    <a class="lng lngm" href="/hall-timer/en/" hreflang="en" lang="en" title="English version">EN</a>
   </div>
 </header>
 
@@ -267,9 +274,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       <p class="lead" style="margin-top:-4px">E lo cuci addosso al tuo show: marker con i nomi che vuoi tu, opzioni che accendi solo se ti servono.</p>
       <div class="dl" id="scarica">
         <a class="btn main dllink" href="#" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>Scarica Hall Timer</a>
-        <span class="free">Gratis · v2.2</span>
+        <span class="free">Gratis · v2.3</span>
       </div>
-      <p class="fine">Per tutti i Mac, Apple Silicon e Intel, da macOS 11 · Ti è utile? <a href="#grazie">Offrimi un caffè</a></p>
+      <p class="fine">Per tutti i Mac, Apple Silicon e Intel, da macOS 10.15 · In italiano e in inglese · Ti è utile? <a href="#grazie">Offrimi un caffè</a></p>
       <p class="fine">Se Chrome avvisa che il file «potrebbe essere pericoloso», è normale per i programmi nuovi e gratuiti: clicca <b>Scarica file sospetto</b>. <a href="#faq-chrome">Perché?</a></p>
     </div>
     <figure class="clip" data-scene="hero" aria-label="Video: QLab manda il GO e Hall Timer parte da solo"></figure>
@@ -318,6 +325,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
           <li><b>Ignora le sessioni corte</b><span>così le prove non sporcano le medie</span></li>
           <li><b>Fine prevista</b><span>a che ora chiude lo show</span></li>
           <li><b>Scarto verde e rosso</b><span>nello storico, replica per replica</span></li>
+          <li><b>Lingua</b><span>automatica, italiano o inglese</span></li>
         </ul>
         <p>Le scelte restano salvate, e con Esporta e Importa te le porti su ogni Mac.</p></div>
       <figure class="clip" data-scene="settings" aria-label="Video: nelle impostazioni si accende la media delle repliche"></figure>
@@ -343,7 +351,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       <div><b>Tempo grande</b><span>Leggibile da lontano, con «Iniziato alle 21:02».</span></div>
       <div><b>Stop e Riprendi</b><span>Per l'intervallo. Azzera chiede conferma. Barra spaziatrice.</span></div>
       <div><b>Schermo sempre acceso</b><span>Il Mac non va in stop a metà atto.</span></div>
-      <div><b>Qualsiasi Mac</b><span>Apple Silicon e Intel, da macOS 11.</span></div>
+      <div><b>Qualsiasi Mac</b><span>Apple Silicon e Intel, da macOS 10.15. In italiano e in inglese.</span></div>
     </div>
   </div>
 </section>
@@ -354,9 +362,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
       <h2>Cosa c'è nel kit</h2>
       <ul>
         <li>L'app <b>Hall Timer</b> per Mac</li>
-        <li>La guida PDF passo passo</li>
-        <li>Le righe pronte da copiare nelle cue di QLab</li>
-        <li>Il promemoria per la prima apertura su un Mac nuovo</li>
+        <li>La guida PDF passo passo, in italiano e in inglese</li>
+        <li>Il file «Script QLab» con le righe pronte da copiare nelle cue</li>
       </ul>
       <div class="dl"><a class="btn main dllink" href="#" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>Scarica il kit</a><span class="free">Gratis</span></div>
       <p class="fine">Avviso di Chrome? Clicca <b>Scarica file sospetto</b>. <a href="#faq-chrome">Perché?</a></p>
@@ -364,11 +371,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     <div>
       <h2>Domande</h2>
       <details><summary>È davvero gratis?</summary><p>Sì, scarichi e usi tutto. Se ti è utile puoi lasciarmi un'offerta libera con PayPal, ma non è obbligatorio.</p></details>
-      <details><summary>Con quale versione di QLab funziona?</summary><p>Usa le cue Script ed è provato con QLab 5. Le righe da incollare sono già pronte nel kit, non serve saper programmare.</p></details>
+      <details><summary>Con quale versione di QLab funziona?</summary><p>Con QLab 3, 4 e 5, usando le cue Script. Da QLab 4 puoi usare anche le cue Network (OSC), pure da un altro Mac in rete. Le righe da incollare sono già pronte nel kit, non serve saper programmare.</p></details>
       <details><summary>Devo ricordarmi di aprirlo prima dello show?</summary><p>No. Se l'app è chiusa, la cue di partenza la apre e la fa partire. Va aperta a mano solo la primissima volta su ogni Mac, per dare il permesso a macOS: la guida spiega come in due passaggi.</p></details>
       <details id="faq-chrome"><summary>Chrome dice che il file potrebbe essere pericoloso?</summary><p>È un avviso automatico che Chrome mostra per i file scaricati ancora da poche persone, come succede con un programma nuovo e gratuito. Il kit non contiene niente di strano: clicca «Scarica file sospetto» e il download parte. Con Safari l'avviso di solito non compare.</p></details>
-      <details><summary>Perché macOS dice che l'app non si può aprire?</summary><p>Perché non viene dall'App Store. È normale: la prima volta vai in Impostazioni di Sistema → Privacy e sicurezza → «Apri comunque». Lo trovi spiegato nel file «LEGGI PRIMA» del kit.</p></details>
+      <details><summary>Perché macOS dice che l'app non si può aprire?</summary><p>Perché non viene dall'App Store. È normale: la prima volta vai in Impostazioni di Sistema → Privacy e sicurezza → «Apri comunque». Lo trovi spiegato all'inizio della guida nel kit.</p></details>
       <details><summary>Va bene anche per concerti o convegni?</summary><p>Sì. I marker prendono il nome della cue che crei tu, quindi li adatti a qualsiasi scaletta: atti, brani, interventi dei relatori, pause.</p></details>
+      <details><summary>È anche in inglese?</summary><p>Sì. L'app segue la lingua del Mac, e da ⚙ Impostazioni → Lingua scegli tu italiano o inglese. Anche il PDF dell'export e la guida sono nelle due lingue. <a href="/hall-timer/en/" hreflang="en">English page</a></p></details>
       <details><summary>Serve internet?</summary><p>No, funziona tutto offline, sul Mac della regia.</p></details>
       <details><summary>Posso usarlo su più Mac?</summary><p>Sì. E con Esporta e Importa ti porti dietro anche lo storico e le impostazioni.</p></details>
       <details><summary>Ho un problema o un'idea, a chi scrivo?</summary><p>A me. Su Instagram <a href="https://www.instagram.com/salandrewhall/">@salandrewhall</a> o dal modulo su <a href="https://hallmusic.it/#contatti">hallmusic.it</a>. Molte funzioni sono nate proprio dalle sessioni vere.</p></details>
@@ -381,6 +389,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
     <h2>Novità</h2>
     <p class="lead">Il link per scaricare è sempre lo stesso e porta sempre all'ultima versione. Lo storico e le impostazioni restano anche quando aggiorni.</p>
     <div class="vers">
+      <div class="ver"><b>v2.3</b><span>Dicembre 2026</span><p>Hall Timer parla anche inglese: app, report PDF dell'export e guida. Lingua automatica come il Mac, oppure la scegli tu da ⚙ Impostazioni. Funziona da macOS 10.15 e con QLab 3, 4 e 5.</p></div>
       <div class="ver"><b>v2.2</b><span>Dicembre 2026</span><p>Storico delle sessioni con × e «Annulla», marker per gli atti, media delle repliche con secondo timer rosso, export in PDF con il nome che scegli e «Importa», pannello ⚙ Impostazioni.</p></div>
       <div class="ver"><b>v2.1</b><span>Dicembre 2026</span><p>Nuovo nome, Hall Timer. La cue di partenza apre l'app da sola se è chiusa.</p></div>
       <div class="ver"><b>v2.0</b><span>Dicembre 2026</span><p>App nativa per tutti i Mac, Apple Silicon e Intel.</p></div>
@@ -401,7 +410,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 </section>
 
 <footer>
-  <div class="wrap"><span>Hall Timer v2.2 · © 2026 Andrea Sala · <a href="https://hallmusic.it/">hallmusic.it</a></span><span>QLab è un marchio di Figure 53, che non è collegata a questa app.</span></div>
+  <div class="wrap"><span>Hall Timer v2.3 · © 2026 Andrea Sala · <a href="https://hallmusic.it/">hallmusic.it</a></span><span>QLab è un marchio di Figure 53, che non è collegata a questa app.</span></div>
 </footer>
 
 <aside class="thanks" id="thx" aria-live="polite">
