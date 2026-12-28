@@ -533,5 +533,7 @@ document.querySelectorAll('.clip').forEach(f=>{const sc=el('div','sc');const mob
 
 </script>
 <script>document.querySelectorAll('a[href="#faq-chrome"]').forEach(a=>a.addEventListener('click',()=>{const d=document.getElementById('faq-chrome');if(d)d.open=true}))</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.dllink');if(!a)return;try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'download-hall-timer'+(document.documentElement.lang==='en'?'-en':''),title:'Download Hall Timer',event:true});}catch(x){}});</script>
+<script data-goatcounter="https://hallmusic.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
