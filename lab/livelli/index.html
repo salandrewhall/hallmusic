@@ -122,6 +122,7 @@ ol li,ul li{margin:6px 0}
    <tr><td>dBV</td><td>0 dBV = 1 V. Il livello «consumer» e semi-pro è <b>−10 dBV = 0,316 V</b>.</td></tr>
    <tr><td>dBFS</td><td>Digitale: 0 dBFS è il valore massimo che il convertitore può scrivere. Tutto il resto è negativo; sopra non c'è niente, c'è il clip.</td></tr>
    <tr><td>dB SPL</td><td>Pressione sonora nell'aria, rispetto alla soglia dell'udito. È quello che misura il fonometro.</td></tr></table>
+  <p>Tra i due riferimenti c'è una differenza fissa di <b>2,21 dB</b> (0 dBV = +2,21 dBu). Bob McCarthy, nel suo libro, usa il dBV come unità di riferimento: chi lavora in dBu deve aggiungere 2,21 dB ai suoi valori.</p>
   <div class="box key"><h3>+4 dBu contro −10 dBV: quasi 12 dB</h3><p style="margin:0">Tra 1,228 V e 0,316 V ci sono circa <b>11,8 dB</b>, non 14 come verrebbe da pensare sottraendo i numeri: i riferimenti sono diversi. Collegare un'uscita −10 dBV a un ingresso +4 dBu dà un segnale debole; il contrario rischia di saturare l'ingresso.</p></div>
 
   <div class="calc">
@@ -144,7 +145,8 @@ ol li,ul li{margin:6px 0}
   <div id="quiz"></div>
   <h2>Fonti</h2>
   <div class="box"><ul style="margin:0;padding-left:18px;font-size:15px">
-    <li>Riferimenti dBu e dBV, +4 dBu e −10 dBV: <a href="https://sengpielaudio.com/calculator-db-volt.htm" rel="noopener">Sengpiel Audio</a> e <a href="https://www.soundonsound.com/sound-advice/q-are-all-decibels-equal" rel="noopener">Sound On Sound</a></li>
+    <li>Riferimenti dBu e dBV e differenza fissa di 2,21 dB: Bob McCarthy, <i>Sound Systems: Design and Optimization</i>, cap. 1 «Transmission», pp. 11–12</li>
+    <li>+4 dBu e −10 dBV: <a href="https://sengpielaudio.com/calculator-db-volt.htm" rel="noopener">Sengpiel Audio</a> e <a href="https://www.soundonsound.com/sound-advice/q-are-all-decibels-equal" rel="noopener">Sound On Sound</a></li>
     <li>Differenza di circa 11,8 dB tra i due livelli: <a href="https://www.soundonsound.com/sound-advice/q-can-you-explain-audio-interface-input-sensitivity" rel="noopener">Sound On Sound</a></li>
   </ul></div>
   <div class="next"><a href="../">← Tutti gli articoli di Hall Lab</a><span>Leggi anche: <a href="../somma/">Due casse: +3 o +6 dB?</a> · <a href="../phantom/">Alimentazione phantom</a></span></div>
