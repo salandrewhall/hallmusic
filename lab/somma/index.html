@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Due casse uguali: +3 o +6 dB? Somma e distanza · Hall Lab · Hall Music</title>
+<meta name="description" content="Due casse uguali suonano il doppio? +6 dB, +3 dB o cancellazione: quando succede cosa. E perché si perdono 6 dB a ogni raddoppio di distanza. Con esempio da ascoltare e gioco.">
+<link rel="canonical" href="https://hallmusic.it/lab/somma/">
+<meta property="og:url" content="https://hallmusic.it/lab/somma/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://hallmusic.it/img/anteprima.jpg">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--velvet:#3a0915;--deep:#16050a;--card:#21090f;--gold:#ffcf6e;--ink:#f6eef0;--mute:#c9b2b7;--line:#ffffff1f;--green:#7ee3a1;--red:#ff6b6b}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#5a1024,transparent),var(--deep);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif}
+a{color:var(--gold)}
+header{position:sticky;top:0;z-index:5;background:#1a050bcc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .in{max-width:760px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:inline-flex;align-items:center;font:700 21px "Archivo Narrow",sans-serif;text-decoration:none;color:var(--ink)}.brand span{color:var(--gold)}.brand svg{width:22px;height:22px;margin-right:8px}
+header nav a{font:500 15px "Archivo Narrow",sans-serif;color:var(--mute);text-decoration:none;margin-left:14px}
+main{max-width:760px;margin:0 auto;padding:36px 20px 60px}
+.crumb{font-size:13px;color:var(--mute);letter-spacing:.04em;text-transform:uppercase}
+h1{font:700 clamp(36px,7vw,54px)/1.02 "Archivo Narrow",sans-serif;margin:10px 0 12px}
+h1 em{font-style:normal;color:var(--gold)}
+.meta{color:var(--mute);font-size:14px;display:flex;gap:14px;flex-wrap:wrap}
+.meta b{color:var(--ink);font-weight:600}
+h2{font:700 30px/1.1 "Archivo Narrow",sans-serif;margin:44px 0 10px}
+.lead{font-size:19px;color:#ead8dc}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:20px 0}
+.box.key{border-color:#ffcf6e55;background:#2a1208}
+.box.key b{color:var(--gold)}
+.box h3{margin:0 0 6px;font:700 20px "Archivo Narrow",sans-serif}
+.f{font:600 18px "JetBrains Mono",monospace;background:#0006;border-radius:8px;padding:10px 14px;display:block;margin:10px 0;overflow-x:auto;color:var(--gold)}
+figure{margin:22px 0}
+figure svg{width:100%;height:auto;display:block;background:#12040a;border:1px solid var(--line);border-radius:14px}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+/* calcolatore */
+.calc{background:var(--card);border:1px solid #ffcf6e44;border-radius:16px;padding:20px;margin:24px 0}
+.calc h3{margin:0 0 14px;font:700 22px "Archivo Narrow",sans-serif}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:10px 16px;align-items:center;margin-bottom:12px}
+.row label{font-size:15px}.row small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
+.row input[type=range]{grid-column:1/-1;width:100%;accent-color:#ffcf6e}
+.val{font:700 18px "JetBrains Mono",monospace;text-align:right;color:var(--ink)}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.res div{background:#0005;border-radius:12px;padding:12px;text-align:center}
+.res b{display:block;font:700 clamp(22px,5vw,30px) "JetBrains Mono",monospace;color:var(--gold)}
+.res span{font-size:12.5px;color:var(--mute)}
+.res .big{background:#ffcf6e;color:#2a0610}.res .big b{color:#2a0610}.res .big span{color:#5a2a10}
+#sim{margin-top:16px}
+#sim svg{width:100%;height:auto;display:block;background:#12040a;border-radius:12px}
+.legend{font-size:13px;color:var(--mute);display:flex;gap:16px;flex-wrap:wrap;margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+/* quiz */
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+.q p{margin:0 0 10px;font-weight:600}
+.q button{display:block;width:100%;text-align:left;font:15px Inter,sans-serif;color:var(--ink);background:#0004;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0;cursor:pointer}
+.q button.ok{border-color:var(--green);background:#7ee3a122}.q button.no{border-color:var(--red);background:#ff6b6b1c}
+.q .why{display:none;font-size:14.5px;color:#ead8dc;margin-top:8px}.q.done .why{display:block}
+.read{display:flex;gap:16px;align-items:flex-start}
+.read .bk{flex:none;width:56px;height:76px;border-radius:4px;background:linear-gradient(135deg,#7d1730,#3a0915);border:1px solid #ffcf6e55;display:grid;place-items:center;font:700 11px "Archivo Narrow";color:var(--gold);text-align:center;line-height:1.1;padding:4px}
+.next{display:flex;justify-content:space-between;gap:12px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+footer .in{max-width:760px;margin:0 auto;padding:18px 20px}
+@media(max-width:560px){header nav a:not(.keep){display:none}.res{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.tag{display:inline-block;font:600 12px Inter;letter-spacing:.05em;text-transform:uppercase;color:#2a0610;background:var(--gold);border-radius:20px;padding:3px 10px}
+.spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.spec div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.spec b{display:block;font:700 16px "Archivo Narrow";color:var(--gold)}.spec span{font-size:14px;color:#ead8dc}
+.todo{border:1px dashed #ffcf6e88;background:#ffcf6e0d}
+.todo h3{color:var(--gold)}
+ol li,ul li{margin:6px 0}
+#spec svg{width:100%;height:auto;display:block;background:#0b0306;border-radius:12px;border:1px solid var(--line)}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ctl button{font:600 14px Inter;border:1px solid var(--line);background:#0005;color:var(--ink);border-radius:20px;padding:7px 14px;cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--gold);color:#2a0610;border-color:var(--gold)}
+@media(max-width:560px){.spec{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.btn{font:600 15px Inter;border:1px solid var(--gold);background:var(--gold);color:#2a0610;border-radius:20px;padding:10px 18px;cursor:pointer}
+.btn.o{background:transparent;color:var(--gold)}
+.hud{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute)}.hud b{color:var(--ink);font:700 18px "JetBrains Mono",monospace}
+.ans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.ans button{font:700 17px "JetBrains Mono",monospace;border-radius:12px;padding:14px 6px;cursor:pointer;color:var(--ink);background:#0005;border:2px solid var(--line)}
+.ans button.ok{border-color:var(--green);background:#7ee3a122}.ans button.no{border-color:var(--red);background:#ff6b6b1c}
+.ans.three{grid-template-columns:repeat(3,minmax(0,1fr))}.ans.three button{font:700 18px "Archivo Narrow",sans-serif}
+.fb{min-height:24px;margin:12px 0 0;font-size:15px;color:#ead8dc}
+.row2{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.lv{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+.lv button{font:600 14px Inter;border:1px solid var(--line);background:#0005;color:var(--ink);border-radius:20px;padding:7px 14px;cursor:pointer}
+.lv button[aria-pressed=true]{background:var(--gold);color:#2a0610;border-color:var(--gold)}
+.plot svg{width:100%;height:auto;display:block;background:#0b0306;border-radius:12px;border:1px solid var(--line)}
+.warn{font-size:14px;color:var(--mute);margin:8px 0 0}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0}.tbl td,.tbl th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}.tbl th{color:var(--gold);font:700 15px "Archivo Narrow"}.tbl td:first-child{font:700 15px "JetBrains Mono";color:var(--gold);white-space:nowrap}
+@media(max-width:560px){.ans{grid-template-columns:repeat(2,minmax(0,1fr))}.ans.three{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <a class="brand" href="/"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="20" y="4" width="60" height="92" rx="12" fill="none" stroke="#f6e9ec" stroke-width="7"/><circle cx="50" cy="28" r="9" fill="#f6e9ec"/><circle cx="50" cy="64" r="20" fill="none" stroke="#ffcf6e" stroke-width="7"/><circle cx="50" cy="64" r="7" fill="#ffcf6e"/></svg>Hall<span>Music</span></a>
+  <nav><a href="../" class="keep">Hall Lab</a><a href="/">Chi sono</a><a href="/hall-timer/">Hall Timer</a></nav>
+</div></header>
+
+<main>
+  <div class="crumb">Hall Lab · Come funziona</div>
+  <h1>Due casse uguali:<br><em>+3 o +6 dB?</em></h1>
+  <div class="meta"><span class="tag">Come funziona</span><span><b>Livello</b> base</span><span><b>Lettura</b> 5 minuti + gioco</span></div>
+
+  <p class="lead" style="margin-top:22px">Aggiungi una cassa uguale accanto alla prima: quanto sale il livello? +3 dB? +6 dB? La risposta giusta è «dipende», e capire da cosa dipende è una delle basi del mestiere.</p>
+
+  <h2>Pressione e potenza: due modi di contare</h2>
+  <p>Il decibel è un rapporto. Se raddoppi la <b>potenza</b> guadagni 3 dB; se raddoppi la <b>pressione</b> (o la tensione) guadagni 6 dB. Per avere +6 dB da una sola cassa ti serve quindi quattro volte la potenza dell'amplificatore.</p>
+
+  <h2>Due casse: +6, +3 o anche meno</h2>
+  <ul>
+    <li><b>Stesso segnale, stesso livello, in fase</b> (le due casse vicine, tu a uguale distanza): le pressioni si sommano e il livello sale di <b>6 dB</b>. Con quattro casse, +12 dB.</li>
+    <li><b>Segnali diversi</b>, non correlati (due strumenti diversi, o due rumori indipendenti): si sommano le potenze, <b>+3 dB</b>.</li>
+    <li><b>Stesso segnale ma sfasato</b>: tutto è possibile, dal +6 dB fino a una cancellazione quasi totale quando le due onde arrivano opposte. È quello che succede, frequenza per frequenza, quando ti sposti tra due casse che suonano la stessa cosa.</li>
+  </ul>
+
+  <div class="calc plot">
+    <h3>Prova: due onde uguali, sfasale</h3>
+    <svg id="wv" viewBox="0 0 400 160" aria-hidden="true"></svg>
+    <div class="row"><label for="ph">Sfasamento tra le due casse</label><span class="val" id="phv">0°</span><input type="range" id="ph" min="0" max="180" value="0"></div>
+    <div class="res"><div class="big"><b id="sum">+6,0 dB</b><span>somma rispetto a una cassa sola</span></div><div><b id="ms">0,00 ms</b><span>ritardo equivalente a 100 Hz</span></div><div><b id="cm">0 cm</b><span>differenza di percorso</span></div></div>
+    <div class="ctl"><button type="button" id="pl" aria-pressed="false">▶ Ascolta (100 Hz)</button></div>
+    <p class="warn">🔈 Prima di iniziare abbassa il volume, soprattutto in cuffia, e poi alzalo piano.</p>
+  </div>
+
+  <h2>E con la distanza?</h2>
+  <p>Allontanandoti da una sorgente il suono si allarga su una superficie sempre più grande: per ogni <b>raddoppio della distanza perdi circa 6 dB</b> (legge dell'inverso del quadrato, valida per una sorgente che si comporta come un punto e all'aperto). Da 1 a 2 metri −6 dB, da 2 a 4 metri altri −6 dB. Per questo chi sta in prima fila e chi sta in fondo sentono livelli così diversi, e per questo esistono le torri delay.</p>
+
+  <h2>Gioco: quanti dB?</h2>
+  <div class="calc" id="game">
+    <div class="hud"><span>Domanda <b id="rd">0/10</b></span><span>Giuste <b id="ok">0</b></span><span>Record <b id="bs">—</b></span></div>
+    <p class="req" id="rq" style="font:700 21px/1.25 'Archivo Narrow',sans-serif;color:var(--gold);margin:12px 0 0">Dieci domande veloci, a caso. Pronto?</p>
+    <div class="ans" id="ans"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div class="row2"><button class="btn" id="go" type="button">Inizia</button></div>
+  </div>
+
+  <h2>Mettiti alla prova</h2>
+  <div id="quiz"></div>
+  <h2>Fonti</h2>
+  <div class="box"><ul style="margin:0;padding-left:18px;font-size:15px">
+    <li>Somma correlata e non correlata (+6 / +3 dB): <a href="https://www.prosoundweb.com/audio-summation-part-3-in-an-ongoing-series-on-essential-fundamentals/" rel="noopener">ProSoundWeb, serie sulla somma audio</a> e <a href="https://sengpielaudio.com/calculator-coherentsources.htm" rel="noopener">Sengpiel Audio</a></li>
+    <li>−6 dB per raddoppio di distanza: <a href="https://europe.yamaha.com/en/business/audio/resources/self-training/micro-tutorial/20170810/" rel="noopener">Yamaha Pro Audio</a></li>
+    <li>Per approfondire: Bob McCarthy, <i>Sound Systems: Design and Optimization</i></li>
+  </ul></div>
+  <div class="next"><a href="../">← Tutti gli articoli di Hall Lab</a><span>Leggi anche: <a href="../ritardi/">Torri delay</a> · <a href="../livelli/">dBu, dBV, dBFS</a></span></div>
+</main>
+<footer><div class="in">Hall Lab · Hall Music · Andrea Sala, fonico a Roma · I nomi dei prodotti citati sono marchi dei rispettivi proprietari · © 2026</div></footer>
+<script>
+const $=id=>document.getElementById(id);
+let ac=null,master=null;
+function A(){if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();const l=ac.createDynamicsCompressor();l.threshold.value=-14;l.ratio.value=20;l.attack.value=.002;l.release.value=.1;master=ac.createGain();master.gain.value=.35;master.connect(l);l.connect(ac.destination)}if(ac.state==='suspended')ac.resume();return ac}
+const NB={};
+function noise(kind){if(NB[kind])return NB[kind];const n=ac.sampleRate*4,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0,last=0;
+ for(let i=0;i<n;i++){const w=Math.random()*2-1;if(kind==='w')d[i]=w;else if(kind==='p'){b0=.99886*b0+w*.0555179;b1=.99332*b1+w*.0750759;b2=.969*b2+w*.153852;b3=.8665*b3+w*.3104856;b4=.55*b4+w*.5329522;b5=-.7616*b5-w*.016898;d[i]=b0+b1+b2+b3+b4+b5+b6+w*.5362;b6=w*.115926}else{last=(last+.02*w)/1.02;d[i]=last}}
+ let s=0;for(let i=0;i<n;i++)s+=d[i]*d[i];const k=.18/Math.sqrt(s/n);for(let i=0;i<n;i++)d[i]*=k;
+ const f=Math.floor(ac.sampleRate*.05);for(let i=0;i<f;i++){d[i]*=i/f;d[n-1-i]*=i/f}return NB[kind]=b}
+const sh=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+const fq=f=>f>=1000?(f/1000)+' kHz':f+' Hz';
+function quiz(Q){$('quiz').innerHTML=Q.map((x,n)=>`<div class="q" data-i="${n}"><p>${n+1}. ${x.q}</p>${x.a.map((t,j)=>`<button type="button" data-j="${j}">${t}</button>`).join('')}<div class="why">${x.why}</div></div>`).join('');
+ $('quiz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=b.closest('.q');if(q.classList.contains('done'))return;const x=Q[+q.dataset.i],j=+b.dataset.j;b.classList.add(j===x.ok?'ok':'no');q.querySelectorAll('button')[x.ok].classList.add('ok');q.classList.add('done')})}
+function best(key,el,v){let b=null;try{b=+localStorage.getItem(key)||null}catch(e){}if(v!==undefined&&(b===null||v>b)){b=v;try{localStorage.setItem(key,v)}catch(e){};$(el).textContent=b;return true}$(el).textContent=b??'—';return false}
+
+function rapid(P,key){let rd=0,ok=0,cur=null,wait=false;best(key,'bs');
+ function next(){rd++;$('rd').textContent=rd+'/10';cur=P[Math.floor(Math.random()*P.length)]();wait=true;$('rq').innerHTML=cur.q;$('fb').textContent='';
+  $('ans').innerHTML=sh(cur.a).map(t=>`<button type="button">${t}</button>`).join('');$('go').style.display='none'}
+ $('go').onclick=()=>{if(rd>=10){rd=0;ok=0;$('ok').textContent=0}next()};
+ $('ans').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!wait)return;wait=false;
+  document.querySelectorAll('#ans button').forEach(x=>{x.disabled=true;if(x.textContent===cur.a[0])x.classList.add('ok')});
+  if(b.textContent===cur.a[0]){ok++;$('ok').textContent=ok;$('fb').innerHTML='✔ '+cur.w}else{b.classList.add('no');$('fb').innerHTML='✘ '+cur.w}
+  if(rd<10){$('go').style.display='';$('go').textContent='Prossima'}else{const r=best(key,'bs',ok);$('fb').innerHTML+=` <b>Finito: ${ok} su 10.</b>`+(r?' Nuovo record! 🎉':'');$('go').style.display='';$('go').textContent='Rigioca'}})}
+
+const C0=343;let osc=[],og=null;
+function upd(){const p=+$('ph').value,r=p*Math.PI/180,s=20*Math.log10(Math.max(1e-3,Math.abs(2*Math.cos(r/2))));
+ $('phv').textContent=p+'°';$('sum').textContent=s<-40?'si cancellano':(s>=0?'+':'−')+Math.abs(s).toFixed(1).replace('.',',')+' dB';const ms=p/360*10;$('ms').textContent=ms.toFixed(2).replace('.',',')+' ms';$('cm').textContent=Math.round(ms/1000*C0*100)+' cm';
+ const W=400,H=160,y=(v,o)=>o-v;let a='',b='',c='';for(let x=0;x<=W;x+=4){const t=x/W*4*Math.PI,v1=Math.sin(t),v2=Math.sin(t-r);a+=`${x},${y(v1*22,40)} `;b+=`${x},${y(v2*22,40)} `;c+=`${x},${y((v1+v2)*22,115)} `}
+ $('wv').innerHTML=`<polyline points="${a}" fill="none" stroke="#ffcf6e" stroke-width="2" opacity=".8"/><polyline points="${b}" fill="none" stroke="#7cc4ff" stroke-width="2" opacity=".8"/><text x="6" y="14" fill="#c9b2b7" font-size="11" font-family="Inter">cassa A e cassa B</text><line x1="0" y1="115" x2="400" y2="115" stroke="#ffffff22"/><polyline points="${c}" fill="none" stroke="#7ee3a1" stroke-width="3"/><text x="6" y="152" fill="#c9b2b7" font-size="11" font-family="Inter">quello che senti: la somma</text>`;
+ if(osc.length)osc[1].frequency.value=100,osc[1]._d.delayTime.value=ms/1000}
+function play(){A();const g=ac.createGain();g.gain.value=0;g.gain.setTargetAtTime(.35,ac.currentTime,.05);g.connect(master);og=g;
+ osc=[0,1].map(i=>{const o=ac.createOscillator();o.frequency.value=100;const d=ac.createDelay(.1);d.delayTime.value=i?(+$('ph').value/360*.01):0;o._d=d;o.connect(d).connect(g);o.start();return o});$('pl').textContent='■ Ferma';$('pl').setAttribute('aria-pressed','true')}
+function stop(){osc.forEach(o=>{try{o.stop()}catch(e){}});osc=[];$('pl').textContent='▶ Ascolta (100 Hz)';$('pl').setAttribute('aria-pressed','false')}
+$('pl').onclick=()=>osc.length?stop():play();$('ph').addEventListener('input',upd);upd();
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+rapid([
+ ()=>({q:'Due casse uguali, stesso segnale, vicine e in fase. Quanto sale il livello?',a:['+6 dB','+3 dB','+12 dB','+1 dB'],w:'Pressioni uguali e in fase si sommano: doppia pressione, +6 dB.'}),
+ ()=>({q:'Quattro casse uguali, stesso segnale, in fase. Quanto sale rispetto a una?',a:['+12 dB','+6 dB','+9 dB','+24 dB'],w:'Quattro volte la pressione: +12 dB (6 + 6).'}),
+ ()=>({q:'Raddoppi la potenza dell\'amplificatore sulla stessa cassa.',a:['+3 dB','+6 dB','+2 dB','+10 dB'],w:'Doppia potenza: +3 dB. Per +6 dB servirebbe quattro volte la potenza.'}),
+ ()=>({q:'Due sorgenti diverse, non correlate, allo stesso livello (per esempio due rumori indipendenti).',a:['+3 dB','+6 dB','0 dB','−3 dB'],w:'Segnali non correlati: si sommano le potenze, +3 dB.'}),
+ ()=>{const d=pick([[1,2],[2,4],[5,10],[10,20]]);return{q:`All'aperto ti sposti da ${d[0]} a ${d[1]} metri da una cassa. Quanto cambia?`,a:['−6 dB','−3 dB','−12 dB','−1 dB'],w:'Distanza doppia: circa −6 dB (inverso del quadrato).'}},
+ ()=>({q:'All\'aperto passi da 2 a 8 metri da una cassa.',a:['−12 dB','−6 dB','−18 dB','−8 dB'],w:'Da 2 a 8 metri sono due raddoppi: −6 −6 = −12 dB.'}),
+ ()=>({q:'Ti avvicini da 20 a 10 metri.',a:['+6 dB','+3 dB','+10 dB','+12 dB'],w:'Distanza dimezzata: +6 dB.'}),
+ ()=>({q:'Due casse uguali, stesso segnale, a una frequenza arrivano sfasate di 180°.',a:['Si cancellano quasi del tutto','+6 dB','+3 dB','Non cambia niente'],w:'Onde opposte: a quella frequenza la somma tende a zero.'}),
+ ()=>({q:'Per guadagnare +6 dB con una sola cassa, quanta potenza in più serve?',a:['4 volte','2 volte','6 volte','10 volte'],w:'+3 dB per ogni raddoppio di potenza: 2 × 2 = 4 volte.'}),
+ ()=>({q:'Aggiungi un secondo proiettore motorizzato rumoroso uguale al primo. Il rumore di fondo…',a:['+3 dB','+6 dB','raddoppia di 10 dB','non cambia'],w:'Due rumori indipendenti: non correlati, +3 dB.'})
+],'hm_somma_best');
+quiz([
+ {q:'Perché a volte si dice +3 dB e a volte +6 dB per due casse?',a:['Dipende dalla marca','Dipende se i segnali sono correlati e in fase o no','È un errore, è sempre +3'],ok:1,why:'Stesso segnale in fase: +6 dB. Segnali non correlati: +3 dB.'},
+ {q:'Quanto si perde all\'aperto raddoppiando la distanza da una cassa?',a:['Circa 3 dB','Circa 6 dB','Circa 10 dB'],ok:1,why:'È la legge dell\'inverso del quadrato: −6 dB per raddoppio di distanza.'},
+ {q:'Camminando tra due casse che suonano la stessa cosa, alcune frequenze spariscono e altre si rinforzano. Perché?',a:['Per lo sfasamento dovuto alle distanze diverse','Perché le casse si spengono','Per il rumore rosa'],ok:0,why:'La differenza di percorso crea uno sfasamento diverso a ogni frequenza: somme e cancellazioni.'}]);
+</script>
+<script data-goatcounter="https://hallmusic.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
