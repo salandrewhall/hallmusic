@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Funzione di trasferimento e coerenza spiegate facili · Hall Lab · Hall Music</title>
+<meta name="description" content="Cos’è la funzione di trasferimento di Smaart e degli altri analizzatori, cosa vuol dire la coerenza e quando ci si può fidare della misura. Dal libro di Bob McCarthy, con simulatore e gioco.">
+<link rel="canonical" href="https://hallmusic.it/lab/coerenza/">
+<meta property="og:url" content="https://hallmusic.it/lab/coerenza/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://hallmusic.it/img/anteprima.jpg">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--velvet:#3a0915;--deep:#16050a;--card:#21090f;--gold:#ffcf6e;--ink:#f6eef0;--mute:#c9b2b7;--line:#ffffff1f;--green:#7ee3a1;--red:#ff6b6b}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#5a1024,transparent),var(--deep);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif}
+a{color:var(--gold)}
+header{position:sticky;top:0;z-index:5;background:#1a050bcc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .in{max-width:760px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:inline-flex;align-items:center;font:700 21px "Archivo Narrow",sans-serif;text-decoration:none;color:var(--ink)}.brand span{color:var(--gold)}.brand svg{width:22px;height:22px;margin-right:8px}
+header nav a{font:500 15px "Archivo Narrow",sans-serif;color:var(--mute);text-decoration:none;margin-left:14px}
+main{max-width:760px;margin:0 auto;padding:36px 20px 60px}
+.crumb{font-size:13px;color:var(--mute);letter-spacing:.04em;text-transform:uppercase}
+h1{font:700 clamp(36px,7vw,54px)/1.02 "Archivo Narrow",sans-serif;margin:10px 0 12px}
+h1 em{font-style:normal;color:var(--gold)}
+.meta{color:var(--mute);font-size:14px;display:flex;gap:14px;flex-wrap:wrap}
+.meta b{color:var(--ink);font-weight:600}
+h2{font:700 30px/1.1 "Archivo Narrow",sans-serif;margin:44px 0 10px}
+.lead{font-size:19px;color:#ead8dc}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:20px 0}
+.box.key{border-color:#ffcf6e55;background:#2a1208}
+.box.key b{color:var(--gold)}
+.box h3{margin:0 0 6px;font:700 20px "Archivo Narrow",sans-serif}
+.f{font:600 18px "JetBrains Mono",monospace;background:#0006;border-radius:8px;padding:10px 14px;display:block;margin:10px 0;overflow-x:auto;color:var(--gold)}
+figure{margin:22px 0}
+figure svg{width:100%;height:auto;display:block;background:#12040a;border:1px solid var(--line);border-radius:14px}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+/* calcolatore */
+.calc{background:var(--card);border:1px solid #ffcf6e44;border-radius:16px;padding:20px;margin:24px 0}
+.calc h3{margin:0 0 14px;font:700 22px "Archivo Narrow",sans-serif}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:10px 16px;align-items:center;margin-bottom:12px}
+.row label{font-size:15px}.row small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
+.row input[type=range]{grid-column:1/-1;width:100%;accent-color:#ffcf6e}
+.val{font:700 18px "JetBrains Mono",monospace;text-align:right;color:var(--ink)}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.res div{background:#0005;border-radius:12px;padding:12px;text-align:center}
+.res b{display:block;font:700 clamp(22px,5vw,30px) "JetBrains Mono",monospace;color:var(--gold)}
+.res span{font-size:12.5px;color:var(--mute)}
+.res .big{background:#ffcf6e;color:#2a0610}.res .big b{color:#2a0610}.res .big span{color:#5a2a10}
+#sim{margin-top:16px}
+#sim svg{width:100%;height:auto;display:block;background:#12040a;border-radius:12px}
+.legend{font-size:13px;color:var(--mute);display:flex;gap:16px;flex-wrap:wrap;margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+/* quiz */
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+.q p{margin:0 0 10px;font-weight:600}
+.q button{display:block;width:100%;text-align:left;font:15px Inter,sans-serif;color:var(--ink);background:#0004;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0;cursor:pointer}
+.q button.ok{border-color:var(--green);background:#7ee3a122}.q button.no{border-color:var(--red);background:#ff6b6b1c}
+.q .why{display:none;font-size:14.5px;color:#ead8dc;margin-top:8px}.q.done .why{display:block}
+.read{display:flex;gap:16px;align-items:flex-start}
+.read .bk{flex:none;width:56px;height:76px;border-radius:4px;background:linear-gradient(135deg,#7d1730,#3a0915);border:1px solid #ffcf6e55;display:grid;place-items:center;font:700 11px "Archivo Narrow";color:var(--gold);text-align:center;line-height:1.1;padding:4px}
+.next{display:flex;justify-content:space-between;gap:12px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+footer .in{max-width:760px;margin:0 auto;padding:18px 20px}
+@media(max-width:560px){header nav a:not(.keep){display:none}.res{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.tag{display:inline-block;font:600 12px Inter;letter-spacing:.05em;text-transform:uppercase;color:#2a0610;background:var(--gold);border-radius:20px;padding:3px 10px}
+.spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.spec div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.spec b{display:block;font:700 16px "Archivo Narrow";color:var(--gold)}.spec span{font-size:14px;color:#ead8dc}
+.todo{border:1px dashed #ffcf6e88;background:#ffcf6e0d}
+.todo h3{color:var(--gold)}
+ol li,ul li{margin:6px 0}
+#spec svg{width:100%;height:auto;display:block;background:#0b0306;border-radius:12px;border:1px solid var(--line)}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ctl button{font:600 14px Inter;border:1px solid var(--line);background:#0005;color:var(--ink);border-radius:20px;padding:7px 14px;cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--gold);color:#2a0610;border-color:var(--gold)}
+@media(max-width:560px){.spec{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.btn{font:600 15px Inter;border:1px solid var(--gold);background:var(--gold);color:#2a0610;border-radius:20px;padding:10px 18px;cursor:pointer}
+.btn.o{background:transparent;color:var(--gold)}
+.hud{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute)}.hud b{color:var(--ink);font:700 18px "JetBrains Mono",monospace}
+.ans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.ans button{font:700 17px "JetBrains Mono",monospace;border-radius:12px;padding:14px 6px;cursor:pointer;color:var(--ink);background:#0005;border:2px solid var(--line)}
+.ans button.ok{border-color:var(--green);background:#7ee3a122}.ans button.no{border-color:var(--red);background:#ff6b6b1c}
+.ans.three{grid-template-columns:repeat(3,minmax(0,1fr))}.ans.three button{font:700 18px "Archivo Narrow",sans-serif}
+.fb{min-height:24px;margin:12px 0 0;font-size:15px;color:#ead8dc}
+.row2{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.lv{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+.lv button{font:600 14px Inter;border:1px solid var(--line);background:#0005;color:var(--ink);border-radius:20px;padding:7px 14px;cursor:pointer}
+.lv button[aria-pressed=true]{background:var(--gold);color:#2a0610;border-color:var(--gold)}
+.plot svg{width:100%;height:auto;display:block;background:#0b0306;border-radius:12px;border:1px solid var(--line)}
+.warn{font-size:14px;color:var(--mute);margin:8px 0 0}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0}.tbl td,.tbl th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}.tbl th{color:var(--gold);font:700 15px "Archivo Narrow"}.tbl td:first-child{font:700 15px "JetBrains Mono";color:var(--gold);white-space:nowrap}
+@media(max-width:560px){.ans{grid-template-columns:repeat(2,minmax(0,1fr))}.ans.three{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <a class="brand" href="/"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="20" y="4" width="60" height="92" rx="12" fill="none" stroke="#f6e9ec" stroke-width="7"/><circle cx="50" cy="28" r="9" fill="#f6e9ec"/><circle cx="50" cy="64" r="20" fill="none" stroke="#ffcf6e" stroke-width="7"/><circle cx="50" cy="64" r="7" fill="#ffcf6e"/></svg>Hall<span>Music</span></a>
+  <nav><a href="../" class="keep">Hall Lab</a><a href="/">Chi sono</a><a href="/hall-timer/">Hall Timer</a></nav>
+</div></header>
+
+<main>
+  <div class="crumb">Hall Lab · Come funziona</div>
+  <h1>Funzione di trasferimento<br><em>e coerenza.</em></h1>
+  <div class="meta"><span class="tag">Come funziona</span><span><b>Livello</b> medio</span><span><b>Lettura</b> 6 minuti + gioco</span></div>
+
+  <p class="lead" style="margin-top:22px">Smaart, SysTune, Open Sound Meter: quando tari un impianto, il cuore della misura è la <b>funzione di trasferimento</b>, e accanto c'è sempre una traccia che si chiama <b>coerenza</b>. Capire cosa ti dice la coerenza è la differenza tra equalizzare un problema vero e inseguire un fantasma.</p>
+
+  <h2>Due canali: quello che entra e quello che esce</h2>
+  <p>Un analizzatore a doppio canale confronta due segnali: il <b>riferimento</b> (quello che mandi all'impianto, preso dal mixer) e la <b>misura</b> (quello che il microfono raccoglie nella sala). La funzione di trasferimento è la differenza tra i due, frequenza per frequenza: quanto è cambiato il <b>livello</b> e quanto è cambiata la <b>fase</b>. Siccome confronta uscita e ingresso, non importa quale segnale usi: va bene il rumore rosa, ma va bene anche la musica.</p>
+  <div class="box key"><h3>Prima regola: compensa il ritardo</h3><p style="margin:0">Il suono ci mette tempo ad arrivare dalla cassa al microfono. Se non dici all'analizzatore di aspettarlo, confronta pezzi di segnale diversi: la coerenza crolla, soprattutto sugli acuti, e la misura non vale niente. Per questo ogni analizzatore ha un «trova ritardo» (delay finder) da usare per prima cosa. Provalo qui sotto.</p></div>
+
+  <h2>La coerenza: quanto ti puoi fidare</h2>
+  <p>La coerenza va da 0 a 1 (o da 0 a 100%) ed è calcolata a ogni frequenza. Risponde a una domanda: <b>quello che il microfono sente è davvero causato da quello che ho mandato?</b></p>
+  <table class="tbl"><tr><th>Coerenza</th><th>Che cosa vuol dire</th></tr>
+   <tr><td>1</td><td>In uscita c'è solo il nostro segnale: misura affidabile.</td></tr>
+   <tr><td>0,5</td><td>Segnale e rumore sono alla pari.</td></tr>
+   <tr><td>0</td><td>In uscita c'è solo roba che non c'entra con il nostro segnale.</td></tr></table>
+  <p>McCarthy la spiega come una festa: gli <b>invitati</b> sono i segnali causati dal nostro, cioè il suono diretto, le altre casse che suonano la stessa cosa e le riflessioni che arrivano presto. Gli <b>imbucati</b> sono tutto il resto: rumore di fondo, ronzii, distorsione, il pubblico, l'aria condizionata, i motori delle teste mobili, e anche le eco che arrivano troppo tardi. Gli invitati l'analizzatore li riconosce perché ha la lista: il segnale di riferimento. Gli imbucati abbassano la coerenza.</p>
+  <ul>
+    <li><b>Alzare il volume non cambia la coerenza</b>: il segnale resta legato a quello che hai mandato.</li>
+    <li><b>Un ritardo non compensato la abbassa</b>, perché confronta pezzi diversi.</li>
+    <li><b>Un buco da somma (filtro a pettine)</b> ha coerenza bassa ma <b>stabile</b>: lì il problema è la somma tra sorgenti, e la soluzione non è l'equalizzatore.</li>
+  </ul>
+  <div class="box"><h3>La lezione pratica</h3><p style="margin:0">Equalizza solo dove la misura è stabile e la coerenza è buona. Se la coerenza è bassa e ballerina, prima si lavora sulle cause: puntamento delle casse, posizione del microfono, riflessioni, rumore. Poi, sul resto stabile, l'equalizzatore.</p></div>
+
+  <div class="calc plot">
+    <h3>Prova: sporca la misura</h3>
+    <svg id="tf" viewBox="0 0 400 260" aria-hidden="true"></svg>
+    <div class="row"><label for="nz">Rumore di fondo in sala</label><span class="val" id="nzv"></span><input type="range" id="nz" min="-40" max="0" value="-30"></div>
+    <div class="row"><label for="rl">Riflessione: livello</label><span class="val" id="rlv"></span><input type="range" id="rl" min="-30" max="0" value="-30"></div>
+    <div class="row"><label for="rd">Riflessione: ritardo</label><span class="val" id="rdv"></span><input type="range" id="rd" min="0.5" max="80" step="0.5" value="5"></div>
+    <div class="row"><label for="dc">Ritardo non compensato</label><span class="val" id="dcv"></span><input type="range" id="dc" min="0" max="20" step="0.1" value="0"></div>
+    <div class="ctl"><button type="button" id="gn" aria-pressed="false">Alza il volume +6 dB</button><button type="button" id="df">Trova ritardo</button></div>
+    <p class="fb" id="msg"></p>
+    <p class="warn">Simulazione semplificata per capire l'idea: le curve non vengono da una misura vera.</p>
+  </div>
+
+  <h2>Gioco: leggi la misura</h2>
+  <div class="calc" id="game">
+    <div class="hud"><span>Domanda <b id="rd">0/10</b></span><span>Giuste <b id="ok">0</b></span><span>Record <b id="bs">—</b></span></div>
+    <p class="req" id="rq" style="font:700 21px/1.25 'Archivo Narrow',sans-serif;color:var(--gold);margin:12px 0 0">Dieci domande veloci, a caso. Pronto?</p>
+    <div class="ans" id="ans"></div>
+    <p class="fb" id="fb" aria-live="polite"></p>
+    <div class="row2"><button class="btn" id="go" type="button">Inizia</button></div>
+  </div>
+
+  <h2>Mettiti alla prova</h2>
+  <div id="quiz"></div>
+  <h2>Fonti</h2>
+  <div class="box"><ul style="margin:0;padding-left:18px;font-size:15px">
+    <li>Funzione di trasferimento, compensazione del ritardo, coerenza, segnali causali e non causali: Bob McCarthy, <i>Sound Systems: Design and Optimization</i>, cap. 8 «Examination», pp. 374–390</li>
+    <li>Funzione di trasferimento e coerenza in Smaart: <a href="https://www.rationalacoustics.com/" rel="noopener">Rational Acoustics</a></li>
+  </ul></div>
+  <div class="next"><a href="../">← Tutti gli articoli di Hall Lab</a><span>Leggi anche: <a href="../orecchio/rumore/">Che rumore è?</a> · <a href="../fase/">Polarità e fase</a></span></div>
+</main>
+<footer><div class="in">Hall Lab · Hall Music · Andrea Sala, fonico a Roma · I nomi dei prodotti citati sono marchi dei rispettivi proprietari · © 2026</div></footer>
+<script>
+const $=id=>document.getElementById(id);
+let ac=null,master=null;
+function A(){if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();const l=ac.createDynamicsCompressor();l.threshold.value=-14;l.ratio.value=20;l.attack.value=.002;l.release.value=.1;master=ac.createGain();master.gain.value=.35;master.connect(l);l.connect(ac.destination)}if(ac.state==='suspended')ac.resume();return ac}
+const NB={};
+function noise(kind){if(NB[kind])return NB[kind];const n=ac.sampleRate*4,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0,last=0;
+ for(let i=0;i<n;i++){const w=Math.random()*2-1;if(kind==='w')d[i]=w;else if(kind==='p'){b0=.99886*b0+w*.0555179;b1=.99332*b1+w*.0750759;b2=.969*b2+w*.153852;b3=.8665*b3+w*.3104856;b4=.55*b4+w*.5329522;b5=-.7616*b5-w*.016898;d[i]=b0+b1+b2+b3+b4+b5+b6+w*.5362;b6=w*.115926}else{last=(last+.02*w)/1.02;d[i]=last}}
+ let s=0;for(let i=0;i<n;i++)s+=d[i]*d[i];const k=.18/Math.sqrt(s/n);for(let i=0;i<n;i++)d[i]*=k;
+ const f=Math.floor(ac.sampleRate*.05);for(let i=0;i<f;i++){d[i]*=i/f;d[n-1-i]*=i/f}return NB[kind]=b}
+const sh=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+const fq=f=>f>=1000?(f/1000)+' kHz':f+' Hz';
+function quiz(Q){$('quiz').innerHTML=Q.map((x,n)=>`<div class="q" data-i="${n}"><p>${n+1}. ${x.q}</p>${x.a.map((t,j)=>`<button type="button" data-j="${j}">${t}</button>`).join('')}<div class="why">${x.why}</div></div>`).join('');
+ $('quiz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=b.closest('.q');if(q.classList.contains('done'))return;const x=Q[+q.dataset.i],j=+b.dataset.j;b.classList.add(j===x.ok?'ok':'no');q.querySelectorAll('button')[x.ok].classList.add('ok');q.classList.add('done')})}
+function best(key,el,v){let b=null;try{b=+localStorage.getItem(key)||null}catch(e){}if(v!==undefined&&(b===null||v>b)){b=v;try{localStorage.setItem(key,v)}catch(e){};$(el).textContent=b;return true}$(el).textContent=b??'—';return false}
+
+function rapid(P,key){let rd=0,ok=0,cur=null,wait=false;best(key,'bs');
+ function next(){rd++;$('rd').textContent=rd+'/10';cur=P[Math.floor(Math.random()*P.length)]();wait=true;$('rq').innerHTML=cur.q;$('fb').textContent='';
+  $('ans').innerHTML=sh(cur.a).map(t=>`<button type="button">${t}</button>`).join('');$('go').style.display='none'}
+ $('go').onclick=()=>{if(rd>=10){rd=0;ok=0;$('ok').textContent=0}next()};
+ $('ans').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!wait)return;wait=false;
+  document.querySelectorAll('#ans button').forEach(x=>{x.disabled=true;if(x.textContent===cur.a[0])x.classList.add('ok')});
+  if(b.textContent===cur.a[0]){ok++;$('ok').textContent=ok;$('fb').innerHTML='✔ '+cur.w}else{b.classList.add('no');$('fb').innerHTML='✘ '+cur.w}
+  if(rd<10){$('go').style.display='';$('go').textContent='Prossima'}else{const r=best(key,'bs',ok);$('fb').innerHTML+=` <b>Finito: ${ok} su 10.</b>`+(r?' Nuovo record! 🎉':'');$('go').style.display='';$('go').textContent='Rigioca'}})}
+
+let gain=0;const $v=(i,t)=>$(i+'v').textContent=t;
+function draw(){const nz=+$('nz').value,rl=+$('rl').value,rd=+$('rd').value/1000,dc=+$('dc').value/1000,r=10**(rl/20),N=10**(nz/10);
+ $v('nz',(nz<0?'−':'')+Math.abs(nz)+' dB');$v('rl',(rl<0?'−':'')+Math.abs(rl)+' dB');$v('rd',String(+$('rd').value).replace('.',',')+' ms');$v('dc',String(+$('dc').value).replace('.',',')+' ms');
+ const X=f=>20+Math.log2(f/20)*38,Ym=v=>70-v*3,Yc=c=>240-c*90;let s='';
+ [50,100,200,500,1000,2000,5000,10000].forEach(f=>s+=`<line x1="${X(f)}" y1="10" x2="${X(f)}" y2="245" stroke="#ffffff10"/><text x="${X(f)}" y="258" fill="#c9b2b7" font-size="10" text-anchor="middle" font-family="Inter">${f>=1000?f/1000+'k':f}</text>`);
+ s+=`<text x="22" y="20" fill="#ffcf6e" font-size="11" font-family="Inter">livello</text><line x1="15" y1="${Ym(0)}" x2="395" y2="${Ym(0)}" stroke="#ffffff22"/><text x="22" y="140" fill="#7cc4ff" font-size="11" font-family="Inter">coerenza</text><line x1="15" y1="${Yc(1)}" x2="395" y2="${Yc(1)}" stroke="#ffffff22"/><line x1="15" y1="${Yc(.5)}" x2="395" y2="${Yc(.5)}" stroke="#ffffff12" stroke-dasharray="3 3"/><text x="370" y="${Yc(.5)-3}" fill="#c9b2b7" font-size="9" font-family="Inter">0,5</text>`;
+ let pm='',pc='',sumC=0,n=0;
+ for(let i=0;i<=300;i++){const f=20*2**(i/300*10),T=Math.max(.005,24/f);const inside=rd<T;
+  let re=1,im=0,extraN=0;if(inside){re+=r*Math.cos(2*Math.PI*f*rd);im-=r*Math.sin(2*Math.PI*f*rd)}else extraN=r*r;
+  const S=(re*re+im*im),Nt=N+extraN;let c=S/(S+Nt);const k=Math.max(0,1-dc/T);c*=k*k;
+  const mag=10*Math.log10(S)+gain;pm+=`${X(f)},${Ym(Math.max(-20,Math.min(12,mag)))} `;pc+=`${X(f)},${Yc(c)} `;if(f>200){sumC+=c;n++}}
+ s+=`<polyline points="${pm}" fill="none" stroke="#ffcf6e" stroke-width="2.5"/><polyline points="${pc}" fill="none" stroke="#7cc4ff" stroke-width="2.5"/>`;$('tf').innerHTML=s;
+ const m=sumC/n;$('msg').textContent=dc>=.0005?'Ritardo non compensato: la coerenza crolla sugli acuti. Premi «Trova ritardo».':nz>-10?'Tanto rumore: coerenza bassa ovunque. Prima abbassa il rumore o alza il segnale di misura.':(rl>-10&&rd<.02)?'Riflessione forte e vicina: buchi a pettine nel livello, con coerenza bassa ma stabile nei buchi. Non si risolve con l\'EQ.':(rl>-10)?'Riflessione forte ma tardiva: sugli acuti arriva fuori dalla finestra di misura e conta come rumore.':m>.9?'Misura pulita: ci si può fidare.':'Misura accettabile.'}
+['nz','rl','rd','dc'].forEach(i=>$(i).addEventListener('input',draw));
+$('gn').onclick=()=>{gain=gain?0:6;$('gn').setAttribute('aria-pressed',!!gain);draw();$('msg').textContent='Il livello sale di 6 dB, ma la coerenza non cambia: il segnale è sempre lo stesso.'};
+$('df').onclick=()=>{$('dc').value=0;draw();$('msg').textContent='Ritardo compensato: ora l\'analizzatore confronta gli stessi pezzi di segnale.'};draw();
+rapid([
+ ()=>({q:'La coerenza è a 0,5 a una certa frequenza. Cosa vuol dire?',a:['Segnale e rumore sono alla pari','La misura è perfetta','Il microfono è spento','La cassa è in fase'],w:'Con segnale e rumore uguali la coerenza vale 0,5.'}),
+ ()=>({q:'Alzi il livello della cassa di 6 dB. La coerenza…',a:['non cambia','raddoppia','crolla','va a zero'],w:'Un cambio di guadagno non toglie il legame tra ingresso e uscita: la coerenza resta uguale.'}),
+ ()=>({q:'Appena attaccato il microfono, la coerenza è bassissima sugli acuti. Prima cosa da fare?',a:['Compensare il ritardo (trova ritardo)','Equalizzare gli acuti','Alzare il master','Cambiare microfono'],w:'Senza compensare il ritardo l\'analizzatore confronta pezzi di segnale diversi.'}),
+ ()=>({q:'C\'è un buco profondo con coerenza bassa ma stabile. Probabilmente è…',a:['una cancellazione da somma (pettine)','rumore di fondo','un microfono rotto','distorsione'],w:'Dati stabili nei buchi indicano una somma tra sorgenti: la soluzione non è l\'equalizzatore.'}),
+ ()=>({q:'Quale di questi è un «imbucato» per l\'analizzatore?',a:['Il condizionatore della sala','Il suono diretto della cassa','Una riflessione vicina','Un\'altra cassa con lo stesso segnale'],w:'Il rumore del condizionatore non è causato dal segnale di riferimento: abbassa la coerenza.'}),
+ ()=>({q:'Si può misurare la funzione di trasferimento usando musica invece del rumore rosa?',a:['Sì, confronta uscita e ingresso','No, solo rumore rosa','Solo con il sinusoide','Solo con il silenzio'],w:'Siccome confronta quello che esce con quello che entra, va bene anche la musica.'}),
+ ()=>({q:'Quando ha senso equalizzare?',a:['Dove la misura è stabile e la coerenza buona','Dove la coerenza è più bassa','Ovunque, sempre','Solo sotto i 100 Hz'],w:'Prima si sistemano le cause (puntamento, riflessioni, rumore), poi si equalizza la parte stabile.'}),
+ ()=>({q:'La coerenza vale 1. Cosa c\'è in uscita?',a:['Solo il nostro segnale, senza rumore','Solo rumore','Metà segnale e metà rumore','Niente'],w:'Coerenza 1: tutto quello che esce è legato a quello che entra.'})
+],'hm_coer_best');
+quiz([
+ {q:'La funzione di trasferimento confronta…',a:['il segnale mandato all\'impianto con quello misurato dal microfono','due microfoni qualsiasi','il livello con il tempo'],ok:0,why:'Riferimento (ingresso) contro misura (uscita), frequenza per frequenza.'},
+ {q:'Perché un ritardo non compensato abbassa la coerenza?',a:['Perché l\'analizzatore confronta pezzi di segnale diversi','Perché abbassa il volume','Perché inverte la polarità'],ok:0,why:'I due canali devono essere allineati nel tempo per confrontare lo stesso pezzo di segnale.'},
+ {q:'Coerenza bassa e ballerina: cosa fai prima di equalizzare?',a:['Lavoro sulle cause: puntamento, posizione, riflessioni, rumore','Alzo tutte le bande','Spengo l\'analizzatore'],ok:0,why:'L\'equalizzatore serve solo sui dati stabili.'}]);
+</script>
+<script data-goatcounter="https://hallmusic.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
