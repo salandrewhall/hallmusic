@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trova l'innesco: gioco per allenare l'orecchio · Hall Lab · Hall Music</title>
+<meta name="description" content="Un fischio sta crescendo: trova la frequenza dell'innesco e tagliala con l'EQ prima che esploda. Gioco gratuito per fonici e studenti, con punteggio e livelli.">
+<link rel="canonical" href="https://hallmusic.it/lab/orecchio/innesco/">
+<meta property="og:url" content="https://hallmusic.it/lab/orecchio/innesco/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://hallmusic.it/img/anteprima.jpg">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--velvet:#3a0915;--deep:#16050a;--card:#21090f;--gold:#ffcf6e;--ink:#f6eef0;--mute:#c9b2b7;--line:#ffffff1f;--green:#7ee3a1;--red:#ff6b6b}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#5a1024,transparent),var(--deep);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif}
+a{color:var(--gold)}
+header{position:sticky;top:0;z-index:5;background:#1a050bcc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .in{max-width:760px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:inline-flex;align-items:center;font:700 21px "Archivo Narrow",sans-serif;text-decoration:none;color:var(--ink)}.brand span{color:var(--gold)}.brand svg{width:22px;height:22px;margin-right:8px}
+header nav a{font:500 15px "Archivo Narrow",sans-serif;color:var(--mute);text-decoration:none;margin-left:14px}
+main{max-width:760px;margin:0 auto;padding:36px 20px 60px}
+.crumb{font-size:13px;color:var(--mute);letter-spacing:.04em;text-transform:uppercase}
+h1{font:700 clamp(36px,7vw,54px)/1.02 "Archivo Narrow",sans-serif;margin:10px 0 12px}
+h1 em{font-style:normal;color:var(--gold)}
+.meta{color:var(--mute);font-size:14px;display:flex;gap:14px;flex-wrap:wrap}
+.meta b{color:var(--ink);font-weight:600}
+h2{font:700 30px/1.1 "Archivo Narrow",sans-serif;margin:44px 0 10px}
+.lead{font-size:19px;color:#ead8dc}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:20px 0}
+.box.key{border-color:#ffcf6e55;background:#2a1208}
+.box.key b{color:var(--gold)}
+.box h3{margin:0 0 6px;font:700 20px "Archivo Narrow",sans-serif}
+.f{font:600 18px "JetBrains Mono",monospace;background:#0006;border-radius:8px;padding:10px 14px;display:block;margin:10px 0;overflow-x:auto;color:var(--gold)}
+figure{margin:22px 0}
+figure svg{width:100%;height:auto;display:block;background:#12040a;border:1px solid var(--line);border-radius:14px}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+/* calcolatore */
+.calc{background:var(--card);border:1px solid #ffcf6e44;border-radius:16px;padding:20px;margin:24px 0}
+.calc h3{margin:0 0 14px;font:700 22px "Archivo Narrow",sans-serif}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:10px 16px;align-items:center;margin-bottom:12px}
+.row label{font-size:15px}.row small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
+.row input[type=range]{grid-column:1/-1;width:100%;accent-color:#ffcf6e}
+.val{font:700 18px "JetBrains Mono",monospace;text-align:right;color:var(--ink)}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.res div{background:#0005;border-radius:12px;padding:12px;text-align:center}
+.res b{display:block;font:700 clamp(22px,5vw,30px) "JetBrains Mono",monospace;color:var(--gold)}
+.res span{font-size:12.5px;color:var(--mute)}
+.res .big{background:#ffcf6e;color:#2a0610}.res .big b{color:#2a0610}.res .big span{color:#5a2a10}
+#sim{margin-top:16px}
+#sim svg{width:100%;height:auto;display:block;background:#12040a;border-radius:12px}
+.legend{font-size:13px;color:var(--mute);display:flex;gap:16px;flex-wrap:wrap;margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+/* quiz */
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+.q p{margin:0 0 10px;font-weight:600}
+.q button{display:block;width:100%;text-align:left;font:15px Inter,sans-serif;color:var(--ink);background:#0004;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0;cursor:pointer}
+.q button.ok{border-color:var(--green);background:#7ee3a122}.q button.no{border-color:var(--red);background:#ff6b6b1c}
+.q .why{display:none;font-size:14.5px;color:#ead8dc;margin-top:8px}.q.done .why{display:block}
+.read{display:flex;gap:16px;align-items:flex-start}
+.read .bk{flex:none;width:56px;height:76px;border-radius:4px;background:linear-gradient(135deg,#7d1730,#3a0915);border:1px solid #ffcf6e55;display:grid;place-items:center;font:700 11px "Archivo Narrow";color:var(--gold);text-align:center;line-height:1.1;padding:4px}
+.next{display:flex;justify-content:space-between;gap:12px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+footer .in{max-width:760px;margin:0 auto;padding:18px 20px}
+@media(max-width:560px){header nav a:not(.keep){display:none}.res{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.game{background:var(--card);border:1px solid #ffcf6e44;border-radius:18px;padding:18px;margin:22px 0}
+.hud{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.hud b{color:var(--ink);font:700 18px "JetBrains Mono",monospace}
+.lv{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.lv button,.go{font:600 14px Inter;border:1px solid var(--line);background:#0005;color:var(--ink);border-radius:20px;padding:8px 14px;cursor:pointer}
+.lv button[aria-pressed=true]{background:var(--gold);color:#2a0610;border-color:var(--gold)}
+.go{background:var(--gold);color:#2a0610;border-color:var(--gold);font-size:16px;padding:12px 22px}
+.go:disabled{opacity:.5}
+.lvb{font:600 14px Inter;border:1px solid var(--line);background:#0005;color:var(--ink);border-radius:20px;padding:8px 14px;cursor:pointer}.lvb[aria-pressed=false]{color:var(--mute)}
+.go.stop{background:#0005;color:var(--ink);border-color:var(--line)}
+.meterw{height:16px;background:#0007;border-radius:8px;overflow:hidden;margin:14px 0 4px;border:1px solid var(--line)}
+.meterw i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7ee3a1,#ffcf6e 60%,#ff6b6b);transition:width .08s}
+.eq{display:flex;gap:4px;justify-content:space-between;margin-top:14px;padding:10px 6px;background:#0b0306;border-radius:12px;overflow-x:auto}
+.band{flex:1;min-width:34px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.band button{width:100%;height:120px;border-radius:8px;border:1px solid var(--line);background:linear-gradient(#ffffff08,#ffffff02);color:var(--mute);cursor:pointer;position:relative;padding:0}
+.band button::after{content:"";position:absolute;left:50%;top:44%;width:70%;height:12%;transform:translateX(-50%);background:#e9e0e2;border-radius:3px;transition:top .2s}
+.band button.cut::after{top:82%;background:var(--gold)}
+.band button.wrong{border-color:#ff6b6b}
+.band button.right{border-color:#7ee3a1;box-shadow:0 0 0 2px #7ee3a155}
+.band span{font:600 11px "JetBrains Mono",monospace;color:var(--mute);white-space:nowrap}
+.msg{min-height:48px;margin-top:12px;font-size:15.5px}
+.msg b{color:var(--gold)}
+.warn{font-size:13.5px;color:var(--mute);background:#0004;border-radius:10px;padding:8px 12px;margin-top:12px}
+.hist{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.hist i{font:600 12px "JetBrains Mono";font-style:normal;border-radius:6px;padding:3px 7px;background:#0005}
+.hist i.ok{color:#7ee3a1}.hist i.ko{color:#ff6b6b}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <a class="brand" href="/"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="20" y="4" width="60" height="92" rx="12" fill="none" stroke="#f6e9ec" stroke-width="7"/><circle cx="50" cy="28" r="9" fill="#f6e9ec"/><circle cx="50" cy="64" r="20" fill="none" stroke="#ffcf6e" stroke-width="7"/><circle cx="50" cy="64" r="7" fill="#ffcf6e"/></svg>Hall<span>Music</span></a>
+  <nav><a href="../../" class="keep">Hall Lab</a><a href="/">Chi sono</a><a href="/hall-timer/">Hall Timer</a></nav>
+</div></header>
+
+<main>
+  <div class="crumb">Hall Lab · Giochi d'orecchio</div>
+  <h1>Trova l'innesco<br><em>prima che esploda.</em></h1>
+  <div class="meta"><span><b>Livello</b> da base a pro</span><span><b>Durata</b> 10 round</span><span><b>Ti servono</b> cuffie o casse</span></div>
+
+  <p class="lead" style="margin-top:22px">Un microfono, una cassa, e da qualche parte nasce un fischio. Il pubblico non deve sentirlo. Tu hai pochi secondi per capire su che frequenza sta crescendo e tagliarla con l'EQ grafico.</p>
+
+  <div class="game" id="game">
+    <div class="hud"><span>Round <b id="rnd">0/10</b></span><span>Punti <b id="pts">0</b></span><span>Record <b id="best">0</b></span></div>
+    <div class="lv" id="lv">
+      <button type="button" data-l="0" aria-pressed="true">Facile · ottave</button>
+      <button type="button" data-l="1" aria-pressed="false">Medio · più bande</button>
+      <button type="button" data-l="2" aria-pressed="false">Pro · terzi d'ottava</button>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="go" id="go" type="button">Inizia</button><button class="lvb" id="bgt" type="button" aria-pressed="true">Rumore di sala: acceso</button></div>
+    <p style="font-size:13.5px;color:var(--mute);margin:8px 0 0">Il rumore di sala imita il pubblico e l'impianto acceso: in regia il fischio non nasce mai nel silenzio. Spegnilo se vuoi allenarti solo sulla frequenza.</p>
+    <div class="meterw" aria-hidden="true"><i id="fb"></i></div>
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mute)"><span>pulito</span><span>innesco!</span></div>
+    <div class="eq" id="eq" role="group" aria-label="EQ grafico: premi la banda da tagliare"></div>
+    <div class="msg" id="msg" aria-live="polite">Premi <b>Inizia</b>. Quando senti il fischio, premi la banda dell'EQ dove pensi che sia. Più sei veloce, più punti fai.</div>
+    <div class="hist" id="hist"></div>
+    <div class="warn">⚠ Parti con il volume basso: il fischio cresce. Il gioco ha un limitatore, ma le orecchie sono il tuo strumento di lavoro.</div>
+  </div>
+
+  <h2>Cos'è un innesco</h2>
+  <p>Il microfono capta la cassa, la cassa riproduce il microfono, il microfono ricapta la cassa… Il giro si chiude e, su una frequenza dove il guadagno complessivo supera il punto di equilibrio, il suono si rinforza da solo a ogni passaggio. Nasce il fischio, il <b>feedback</b> o innesco.</p>
+  <p>Succede su una frequenza precisa, che dipende dalla stanza, dal microfono, dalla cassa e da dove sono. Per questo si combatte con un taglio stretto proprio lì: abbassi quella frequenza quel tanto che basta, e il resto del suono resta com'è.</p>
+
+  <div class="box key">
+    <h3>Come ti alleni davvero</h3>
+    <p style="margin:0">Le frequenze che innescano più spesso in sala stanno tra i <b>250 Hz e i 4 kHz</b>, dove l'orecchio è più sensibile e dove lavorano voci e microfoni. Impara prima a distinguere le ottave (250, 500, 1k, 2k, 4k): quando le riconosci al volo, passa ai terzi d'ottava, che sono le bande dell'EQ grafico a 31 bande.</p>
+  </div>
+
+  <h2>Mettiti alla prova</h2>
+  <div id="quiz"></div>
+
+  <h2>Fonti</h2>
+  <div class="box">
+    <ul style="margin:0;padding-left:18px;font-size:15px">
+      <li>Bande in terzi d'ottava dell'EQ grafico: frequenze preferite della norma ISO 266 / IEC 61260</li>
+      <li>Larsen e controllo del feedback: le guide tecniche dei produttori di microfoni, per esempio <a href="https://www.shure.com/" rel="noopener">Shure</a> e <a href="https://www.sennheiser.com/" rel="noopener">Sennheiser</a></li>
+    </ul>
+  </div>
+
+  <div class="next"><a href="../../">← Tutti gli articoli di Hall Lab</a><span>Leggi anche: <a href="../../attrezzi/rf-explorer/">RF Explorer</a> · <a href="../../ritardi/">Torri delay</a></span></div>
+</main>
+
+<footer><div class="in">Hall Lab · Hall Music · giochi creati per hallmusic.it · i suoni sono generati dal tuo browser · © 2026</div></footer>
+
+<script>
+const LV=[
+ [125,250,500,1000,2000,4000,8000],
+ [200,315,500,800,1250,2000,3150,5000],
+ [250,315,400,500,630,800,1000,1250,1600,2000,2500,3150,4000]
+];
+const lab=f=>f>=1000?(f/1000+'k').replace('.',','):String(f);
+let ng,bgOn=true,lvl=0,ac,master,lim,noiseSrc,tone,tg,bp,running=false,round=0,pts=0,target=-1,t0=0,raf=0,lock=false,tries=0;
+const $=id=>document.getElementById(id);
+let best=0;try{best=+localStorage.getItem('hm_innesco_best')||0}catch(e){}
+$('best').textContent=best;
+function buildEq(){$('eq').innerHTML=LV[lvl].map((f,i)=>`<div class="band"><button type="button" data-i="${i}" aria-label="Taglia ${lab(f)} hertz"></button><span>${lab(f)}</span></div>`).join('')}
+buildEq();
+$('lv').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(running)stopGame('Livello cambiato. Premi <b>Inizia</b> per giocare.');lvl=+b.dataset.l;$('lv').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));buildEq()});
+function audio(){
+  ac=new (window.AudioContext||window.webkitAudioContext)();
+  lim=ac.createDynamicsCompressor();lim.threshold.value=-14;lim.ratio.value=20;lim.attack.value=.002;lim.release.value=.1;
+  master=ac.createGain();master.gain.value=.5;master.connect(lim);lim.connect(ac.destination);
+  // "sala": rumore rosa filtrato, morbido
+  const len=ac.sampleRate*2,buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);
+  let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;for(let i=0;i<len;i++){const w=Math.random()*2-1;b0=.99886*b0+w*.0555179;b1=.99332*b1+w*.0750759;b2=.969*b2+w*.153852;b3=.8665*b3+w*.3104856;b4=.55*b4+w*.5329522;b5=-.7616*b5-w*.016898;d[i]=(b0+b1+b2+b3+b4+b5+b6+w*.5362)*.11;b6=w*.115926}
+  noiseSrc=ac.createBufferSource();noiseSrc.buffer=buf;noiseSrc.loop=true;
+  ng=ac.createGain();ng.gain.value=0;bp=ac.createBiquadFilter();bp.type='lowpass';bp.frequency.value=6000;
+  noiseSrc.connect(bp);bp.connect(ng);ng.connect(master);noiseSrc.start();
+}
+function startRound(){
+  if(!running)return;round++;$('rnd').textContent=round+'/10';tries=0;lock=false;
+  $('eq').querySelectorAll('button').forEach(b=>b.className='');
+  const f=LV[lvl];target=Math.floor(Math.random()*f.length);
+  tone=ac.createOscillator();tone.type='sine';tone.frequency.value=f[target]*(1+(Math.random()-.5)*.02);
+  tg=ac.createGain();tg.gain.value=.0001;tone.connect(tg);tg.connect(master);tone.start();
+  t0=ac.currentTime+0.6;const T=8;
+  tg.gain.setValueAtTime(.0001,t0);tg.gain.exponentialRampToValueAtTime(.35,t0+T);
+  $('msg').innerHTML='Ascolta… il fischio sta crescendo. <b>Dove lo tagli?</b>';
+  cancelAnimationFrame(raf);const tick=()=>{const p=Math.max(0,Math.min(1,(ac.currentTime-t0)/T));$('fb').style.width=(p*100)+'%';
+    if(p>=1&&!lock){lock=true;fail()}else if(!lock)raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick);
+}
+function stopTone(fast){if(!tg)return;const t=ac.currentTime;tg.gain.cancelScheduledValues(t);tg.gain.setValueAtTime(tg.gain.value,t);tg.gain.exponentialRampToValueAtTime(.0001,t+(fast?.25:.8));const o=tone;setTimeout(()=>{try{o.stop()}catch(e){}},1000)}
+function fail(){stopTone(true);const f=LV[lvl][target];$('eq').querySelectorAll('button')[target].classList.add('right');
+  $('msg').innerHTML=`💥 Innesco! Era a <b>${lab(f)} Hz</b>.`;$('hist').insertAdjacentHTML('beforeend',`<i class="ko">${lab(f)}</i>`);next()}
+let nt=0;function next(){cancelAnimationFrame(raf);clearTimeout(nt);nt=round>=10?setTimeout(end,1400):setTimeout(startRound,1800)}
+function bg(on){if(!ng)return;const t=ac.currentTime;ng.gain.cancelScheduledValues(t);ng.gain.setTargetAtTime(on&&bgOn?.07:0,t,.15)}
+function stopGame(m){running=false;bg(false);lock=true;clearTimeout(nt);cancelAnimationFrame(raf);stopTone(true);$('fb').style.width='0%';$('go').textContent='Inizia';$('go').classList.remove('stop');$('eq').querySelectorAll('button').forEach(b=>b.className='');$('rnd').textContent='0/10';$('msg').innerHTML=m||'Partita fermata. Scegli il livello e premi <b>Inizia</b>.'}
+function end(){running=false;bg(false);$('go').textContent='Rigioca';$('go').classList.remove('stop');
+  if(pts>best){best=pts;try{localStorage.setItem('hm_innesco_best',best)}catch(e){};$('best').textContent=best;$('msg').innerHTML=`Fine! <b>${pts} punti</b>: nuovo record. 🎉`}
+  else $('msg').innerHTML=`Fine! <b>${pts} punti</b>. Il tuo record è ${best}.`}
+$('eq').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!running||lock)return;const i=+b.dataset.i;b.classList.add('cut');
+  if(i===target){lock=true;stopTone(false);b.classList.add('right');const el=Math.max(0,ac.currentTime-t0),gain=Math.max(10,Math.round(100-el*11-tries*25));pts+=gain;$('pts').textContent=pts;
+    const f=LV[lvl][target];$('msg').innerHTML=`✔ Preso! <b>${lab(f)} Hz</b> in ${el.toFixed(1).replace('.',',')} s · +${gain}`;$('hist').insertAdjacentHTML('beforeend',`<i class="ok">${lab(f)}</i>`);next()}
+  else{tries++;b.classList.add('wrong');const d=i<target?'più in alto ↑':'più in basso ↓';$('msg').innerHTML=`Non è lì: il fischio è <b>${d}</b>.`;
+    setTimeout(()=>b.classList.remove('cut','wrong'),700)}});
+$('go').addEventListener('click',async()=>{if(running){stopGame();return}try{if(!ac)audio();if(ac.state!=='running')await ac.resume()}catch(e){$('msg').textContent='Il tuo browser non riesce a riprodurre l\'audio.';return}
+  running=true;round=0;pts=0;$('pts').textContent=0;$('hist').innerHTML='';$('go').textContent='Ferma';$('go').classList.add('stop');bg(true);startRound()});
+$('bgt').addEventListener('click',()=>{bgOn=!bgOn;$('bgt').setAttribute('aria-pressed',bgOn);$('bgt').textContent=bgOn?'Rumore di sala: acceso':'Rumore di sala: spento';if(running)bg(true)});
+
+const Q=[
+ {q:'Perché un innesco nasce su una frequenza precisa e non su tutte?',a:['Perché il microfono è rotto','Perché lì il giro microfono → cassa → microfono rinforza il suono più che altrove','Perché il mixer ha un difetto'],ok:1,why:'Stanza, microfono e cassa non rispondono uguali a tutte le frequenze: dove il guadagno del giro è più alto, il suono si rinforza da solo e nasce il fischio.'},
+ {q:'Qual è il modo migliore per eliminare un innesco senza rovinare la voce?',a:['Abbassare tutto il volume','Un taglio stretto solo su quella frequenza','Alzare i bassi'],ok:1,why:'Un taglio stretto toglie solo la frequenza che fischia: il resto della voce resta naturale e puoi mantenere il volume.'},
+ {q:'Un EQ grafico a 31 bande ha bande larghe…',a:['un\'ottava','un terzo d\'ottava','un semitono'],ok:1,why:'31 bande da 20 Hz a 20 kHz: ogni banda copre un terzo d\'ottava. Quello a 10 bande, invece, lavora per ottave.'}
+];
+$('quiz').innerHTML=Q.map((x,i)=>`<div class="q" data-i="${i}"><p>${i+1}. ${x.q}</p>${x.a.map((t,j)=>`<button type="button" data-j="${j}">${t}</button>`).join('')}<div class="why">${x.why}</div></div>`).join('');
+$('quiz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=b.closest('.q');if(q.classList.contains('done'))return;
+  const x=Q[+q.dataset.i],j=+b.dataset.j;b.classList.add(j===x.ok?'ok':'no');q.querySelectorAll('button')[x.ok].classList.add('ok');q.classList.add('done');});
+</script>
+<script data-goatcounter="https://hallmusic.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
