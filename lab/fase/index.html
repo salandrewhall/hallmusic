@@ -128,10 +128,15 @@ ol li,ul li{margin:6px 0}
     <svg id="cf" viewBox="0 0 400 170" aria-hidden="true"></svg>
     <div class="row"><label for="dl">Ritardo del secondo microfono</label><span class="val" id="dlv">0,0 ms</span><input type="range" id="dl" min="0" max="5" step="0.05" value="0"></div>
     <div class="row"><label for="lv2">Livello del secondo microfono</label><span class="val" id="lvv">0 dB</span><input type="range" id="lv2" min="-20" max="0" value="0"></div>
-    <div class="res"><div class="big"><b id="nt">—</b><span>prima cancellazione</span></div><div><b id="cmv">0 cm</b><span>differenza di distanza</span></div><div><b id="dp">0 dB</b><span>profondità dei buchi</span></div></div>
+    <div class="res"><div class="big"><b id="nt">—</b><span>prima cancellazione</span></div><div><b id="cmv">0 cm</b><span>differenza di distanza</span></div><div><b id="dp">0 dB</b><span>profondità dei buchi</span></div><div><b id="zn">accoppiamento</b><span>zona di McCarthy</span></div></div>
+    <p class="warn">Nel simulatore la zona vale per tutto lo spettro; nella realtà cambia frequenza per frequenza.</p>
     <div class="ctl"><button type="button" id="pol" aria-pressed="false">Ø Inverti polarità</button><button type="button" id="pl" aria-pressed="false">▶ Ascolta (rumore rosa)</button></div>
     <p class="warn">🔈 Prima di iniziare abbassa il volume, soprattutto in cuffia, e poi alzalo piano.</p>
   </div>
+
+  <h2>Le zone di McCarthy</h2>
+  <p>Bob McCarthy dà un nome a ogni situazione. Due segnali uguali, allo stesso livello e senza ritardo, sono in <b>accoppiamento</b>: si sommano e basta. Con un ritardo e livelli simili (meno di 4 dB di differenza) si finisce nella zona del <b>pettine</b>, la peggiore. Da 4 a 10 dB di differenza si parla di <b>combinazione</b>: le variazioni restano entro 6 dB. Oltre 10 dB c'è l'<b>isolamento</b>, e i due segnali quasi non si disturbano più: è la stessa idea della regola del 3:1. Prova a portare il secondo microfono a −10 dB nel simulatore.</p>
+  <p>McCarthy fa notare anche un'altra cosa: noi sentiamo per ottave, non per hertz. Con un ritardo di una sola lunghezza d'onda il picco del pettine è largo un'ottava e si sente come una vera colorazione; con ritardi più lunghi picchi e buchi si stringono e si sentono meno, finché, con ritardi troppo grandi, il secondo segnale si sente come un'eco separata.</p>
 
   <h2>Gioco: polarità o fase?</h2>
   <div class="calc" id="game">
@@ -146,11 +151,11 @@ ol li,ul li{margin:6px 0}
   <div id="quiz"></div>
   <h2>Fonti</h2>
   <div class="box"><ul style="margin:0;padding-left:18px;font-size:15px">
+    <li>Zone della somma, filtro a pettine e percezione per ottave: Bob McCarthy, <i>Sound Systems: Design and Optimization</i>, cap. 2 «Summation», pp. 70–78</li>
     <li>Polarità, rullante sopra e sotto: <a href="https://www.soundonsound.com/sound-advice/q-why-should-snare-bottom-mic-be-polarity-inverted" rel="noopener">Sound On Sound</a> e <a href="https://www.prosoundweb.com/not-so-mysterious-using-polarity-as-a-tool-for-optimizing-drum-sound/" rel="noopener">ProSoundWeb</a></li>
     <li>Polarità contro ritardo: <a href="https://www.prosoundweb.com/in-the-studio-phase-timing-difference-or-polarity/" rel="noopener">ProSoundWeb</a></li>
     <li>Filtro a pettine, prima cancellazione: <a href="https://support.biamp.com/General/Audio/Comb_filters" rel="noopener">Biamp</a> e <a href="https://dpamicrophones.com/mic-university/the-basics-about-comb-filtering-and-how-to-avoid-it" rel="noopener">DPA Microphones</a></li>
     <li>Regola del 3:1: <a href="https://www.prosoundweb.com/preventing-hollow-sound-through-microphone-techniques/" rel="noopener">ProSoundWeb</a></li>
-    <li>Per approfondire somme, cancellazioni e allineamento: Bob McCarthy, <i>Sound Systems: Design and Optimization</i></li>
   </ul></div>
   <div class="next"><a href="../">← Tutti gli articoli di Hall Lab</a><span>Leggi anche: <a href="../somma/">Due casse: +3 o +6 dB?</a> · <a href="../ritardi/">Torri delay</a></span></div>
 </main>
@@ -186,7 +191,7 @@ function draw(){const X=f=>20+Math.log2(f/20)*37.5,Y=v=>70-v*3.5;let s='';[50,10
  s+=`<polyline points="${p}" fill="none" stroke="#7ee3a1" stroke-width="2.5"/>`;$('cf').innerHTML=s;
  $('dlv').textContent=d.toFixed(2).replace('.',',')+' ms';$('lvv').textContent=lv+' dB';$('cmv').textContent=Math.round(d*34.3)+' cm';
  const n=inv?(d>0?1000/d:0):(d>0?500/d:0);$('nt').textContent=inv&&d===0?'tutto (si cancella)':d===0?'nessuna':(inv?'0 Hz e '+Math.round(n)+' Hz':Math.round(n)+' Hz');
- const a=10**(lv/20);$('dp').textContent=a>=.999?'totali':'−'+Math.round(-20*Math.log10(1-a))+' dB';
+ const off=-lv;$('zn').textContent=off>=10?'isolamento':off>=4?'combinazione':(d===0?(inv?'cancellazione':'accoppiamento'):'pettine');const a=10**(lv/20);$('dp').textContent=a>=.999?'totali':'−'+Math.round(-20*Math.log10(1-a))+' dB';
  if(dn){dn.delayTime.value=d/1000;g2.gain.value=(inv?-1:1)*a}}
 $('dl').addEventListener('input',()=>{d=+$('dl').value;draw()});$('lv2').addEventListener('input',()=>{lv=+$('lv2').value;draw()});
 $('pol').onclick=()=>{inv=!inv;$('pol').setAttribute('aria-pressed',inv);draw()};
