@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connettori audio: XLR, jack, speakON e gli altri · Hall Lab · Hall Music</title>
+<meta name="description" content="I connettori che un fonico usa ogni giorno: XLR, jack TS e TRS, minijack, RCA, speakON, powerCON, spine CEE 16, 32 e 63 A, MIDI, BNC, etherCON. A cosa serve ognuno, con disegni e un gioco per abbinare nomi e connettori.">
+<link rel="canonical" href="https://hallmusic.it/lab/attrezzi/connettori/">
+<meta property="og:url" content="https://hallmusic.it/lab/attrezzi/connettori/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://hallmusic.it/img/anteprima.jpg">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--velvet:#3a0915;--deep:#16050a;--card:#21090f;--gold:#ffcf6e;--ink:#f6eef0;--mute:#c9b2b7;--line:#ffffff1f;--green:#7ee3a1;--red:#ff6b6b}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#5a1024,transparent),var(--deep);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif}
+a{color:var(--gold)}
+header{position:sticky;top:0;z-index:5;background:#1a050bcc;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .in{max-width:760px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:inline-flex;align-items:center;font:700 21px "Archivo Narrow",sans-serif;text-decoration:none;color:var(--ink)}.brand span{color:var(--gold)}.brand svg{width:22px;height:22px;margin-right:8px}
+header nav a{font:500 15px "Archivo Narrow",sans-serif;color:var(--mute);text-decoration:none;margin-left:14px}
+main{max-width:760px;margin:0 auto;padding:36px 20px 60px}
+.crumb{font-size:13px;color:var(--mute);letter-spacing:.04em;text-transform:uppercase}
+h1{font:700 clamp(36px,7vw,54px)/1.02 "Archivo Narrow",sans-serif;margin:10px 0 12px}
+h1 em{font-style:normal;color:var(--gold)}
+.meta{color:var(--mute);font-size:14px;display:flex;gap:14px;flex-wrap:wrap}
+.meta b{color:var(--ink);font-weight:600}
+h2{font:700 30px/1.1 "Archivo Narrow",sans-serif;margin:44px 0 10px}
+.lead{font-size:19px;color:#ead8dc}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:20px 0}
+.box.key{border-color:#ffcf6e55;background:#2a1208}
+.box.key b{color:var(--gold)}
+.box h3{margin:0 0 6px;font:700 20px "Archivo Narrow",sans-serif}
+.f{font:600 18px "JetBrains Mono",monospace;background:#0006;border-radius:8px;padding:10px 14px;display:block;margin:10px 0;overflow-x:auto;color:var(--gold)}
+figure{margin:22px 0}
+figure svg{width:100%;height:auto;display:block;background:#12040a;border:1px solid var(--line);border-radius:14px}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+/* calcolatore */
+.calc{background:var(--card);border:1px solid #ffcf6e44;border-radius:16px;padding:20px;margin:24px 0}
+.calc h3{margin:0 0 14px;font:700 22px "Archivo Narrow",sans-serif}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:10px 16px;align-items:center;margin-bottom:12px}
+.row label{font-size:15px}.row small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
+.row input[type=range]{grid-column:1/-1;width:100%;accent-color:#ffcf6e}
+.val{font:700 18px "JetBrains Mono",monospace;text-align:right;color:var(--ink)}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.res div{background:#0005;border-radius:12px;padding:12px;text-align:center}
+.res b{display:block;font:700 clamp(22px,5vw,30px) "JetBrains Mono",monospace;color:var(--gold)}
+.res span{font-size:12.5px;color:var(--mute)}
+.res .big{background:#ffcf6e;color:#2a0610}.res .big b{color:#2a0610}.res .big span{color:#5a2a10}
+#sim{margin-top:16px}
+#sim svg{width:100%;height:auto;display:block;background:#12040a;border-radius:12px}
+.legend{font-size:13px;color:var(--mute);display:flex;gap:16px;flex-wrap:wrap;margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+/* quiz */
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+.q p{margin:0 0 10px;font-weight:600}
+.q button{display:block;width:100%;text-align:left;font:15px Inter,sans-serif;color:var(--ink);background:#0004;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0;cursor:pointer}
+.q button.ok{border-color:var(--green);background:#7ee3a122}.q button.no{border-color:var(--red);background:#ff6b6b1c}
+.q .why{display:none;font-size:14.5px;color:#ead8dc;margin-top:8px}.q.done .why{display:block}
+.read{display:flex;gap:16px;align-items:flex-start}
+.read .bk{flex:none;width:56px;height:76px;border-radius:4px;background:linear-gradient(135deg,#7d1730,#3a0915);border:1px solid #ffcf6e55;display:grid;place-items:center;font:700 11px "Archivo Narrow";color:var(--gold);text-align:center;line-height:1.1;padding:4px}
+.next{display:flex;justify-content:space-between;gap:12px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+footer .in{max-width:760px;margin:0 auto;padding:18px 20px}
+@media(max-width:560px){header nav a:not(.keep){display:none}.res{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.tag{display:inline-block;font:600 12px Inter;letter-spacing:.05em;text-transform:uppercase;color:#2a0610;background:var(--gold);border-radius:20px;padding:3px 10px}
+.spec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.spec div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.spec b{display:block;font:700 16px "Archivo Narrow";color:var(--gold)}.spec span{font-size:14px;color:#ead8dc}
+.todo{border:1px dashed #ffcf6e88;background:#ffcf6e0d}
+.todo h3{color:var(--gold)}
+ol li,ul li{margin:6px 0}
+#spec svg{width:100%;height:auto;display:block;background:#0b0306;border-radius:12px;border:1px solid var(--line)}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ctl button{font:600 14px Inter;border:1px solid var(--line);background:#0005;color:var(--ink);border-radius:20px;padding:7px 14px;cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--gold);color:#2a0610;border-color:var(--gold)}
+@media(max-width:560px){.spec{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.grp{font:700 24px "Archivo Narrow",sans-serif;margin:26px 0 2px;display:flex;align-items:center;gap:10px}.grp::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c)}
+.grpd{margin:0;color:var(--mute);font-size:15px}
+.cx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.cx article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:center}
+.cx svg{width:110px;height:84px;background:#0b0306;border-radius:10px}
+.cx h3{margin:0 0 4px;font:700 19px "Archivo Narrow",sans-serif;color:var(--gold)}
+.cx p{margin:0;font-size:14.5px;line-height:1.5;color:#ead8dc}
+.match{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pic,.nm{background:#0b0306;border:2px solid var(--line);border-radius:12px;cursor:pointer;padding:6px;color:var(--ink);font:600 14px Inter}
+.pic svg{width:100%;height:auto;display:block}
+.names{display:flex;flex-direction:column;gap:8px}
+.nm{text-align:left;padding:11px 12px}
+.pic.sel,.nm.sel{border-color:var(--gold);box-shadow:0 0 0 3px #ffcf6e33}
+.pic.ok,.nm.ok{border-color:#7ee3a1;opacity:.45;cursor:default}
+.pic.bad,.nm.bad{border-color:#ff6b6b;animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media(max-width:600px){.cx{grid-template-columns:minmax(0,1fr)}.match{grid-template-columns:minmax(0,1fr)}.pics{grid-template-columns:repeat(4,minmax(0,1fr))}.names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <a class="brand" href="/"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="20" y="4" width="60" height="92" rx="12" fill="none" stroke="#f6e9ec" stroke-width="7"/><circle cx="50" cy="28" r="9" fill="#f6e9ec"/><circle cx="50" cy="64" r="20" fill="none" stroke="#ffcf6e" stroke-width="7"/><circle cx="50" cy="64" r="7" fill="#ffcf6e"/></svg>Hall<span>Music</span></a>
+  <nav><a href="../../" class="keep">Hall Lab</a><a href="/">Chi sono</a><a href="/hall-timer/">Hall Timer</a></nav>
+</div></header>
+
+<main>
+  <div class="crumb">Hall Lab · Cassetta degli attrezzi</div>
+  <h1>Connettori:<br><em>riconoscili al volo.</em></h1>
+  <div class="meta"><span class="tag">Cavi e connettori</span><span><b>Livello</b> base</span><span><b>Lettura</b> 6 minuti + gioco</span></div>
+
+  <p class="lead" style="margin-top:22px">Nel camion, in un baule pieno di cavi, al buio dietro un palco: un fonico riconosce un connettore anche al tatto. Ognuno ha un compito preciso, e collegare quello sbagliato nel posto sbagliato, nel migliore dei casi, non suona. Ecco quelli che usi davvero, e un gioco per impararli.</p>
+
+  <h2>Bilanciato o sbilanciato?</h2>
+  <p>Prima di tutto, una parola che sentirai sempre. Un collegamento <b>bilanciato</b> porta il segnale su due fili, uno «dritto» e uno «rovesciato», più la massa. All'arrivo il segnale rovesciato viene girato di nuovo e sommato all'altro: il suono si rinforza, mentre i disturbi raccolti lungo il cavo, che erano uguali sui due fili, si cancellano. Per questo i microfoni e le linee lunghe viaggiano bilanciati.</p>
+  <p>Uno <b>sbilanciato</b> ha un solo filo di segnale più la massa: va bene per tratti corti, come chitarra → pedaliera → amplificatore, ma su decine di metri raccoglie ronzii.</p>
+
+  <h2>I connettori del mestiere</h2>
+  <div class="cx" id="cx"></div>
+
+  <div class="box key" style="border-color:#ff6b6b88;background:#2a0a0a">
+    <h3 style="color:#ff8a8a">Regola d'oro: segnale e potenza sempre separati</h3>
+    <p style="margin:0">I cavi di segnale (microfoni, linee, multicavo) vanno tenuti lontani da quelli di corrente e di potenza: stesi in parallelo, la corrente induce ronzii nel segnale. Fai passare le due «famiglie» su percorsi diversi e, quando devono incrociarsi, falle incrociare ad angolo retto. E non usare mai un connettore di una famiglia per l'altra: i connettori di corrente e di potenza sono diversi apposta, perché non si possano confondere.</p>
+  </div>
+
+  <div class="box key">
+    <h3>Da sapere a memoria: l'XLR</h3>
+    <p style="margin:0">Nell'XLR a 3 poli, per convenzione: <b>pin 1 massa, pin 2 caldo (+), pin 3 freddo (−)</b>. Il segnale va sempre dal maschio (che esce) alla femmina (che riceve): l'uscita di un microfono è maschio, l'ingresso del mixer è femmina.</p>
+  </div>
+
+  <h2>Gioco: abbina nome e connettore</h2>
+  <div class="game calc" id="game">
+    <div class="hud" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute)"><span>Abbinati <b id="done" style="color:var(--ink);font:700 18px 'JetBrains Mono'">0/8</b></span><span>Errori <b id="err" style="color:var(--ink);font:700 18px 'JetBrains Mono'">0</b></span><span>Tempo <b id="tm" style="color:var(--ink);font:700 18px 'JetBrains Mono'">0,0 s</b></span><span>Record <b id="best" style="color:var(--ink);font:700 18px 'JetBrains Mono'">—</b></span></div>
+    <p style="margin:10px 0 0;font-size:15px;color:#ead8dc">Tocca un connettore, poi il suo nome. Il tempo parte al primo tocco.</p>
+    <div class="match"><div class="pics" id="pics"></div><div class="names" id="names"></div></div>
+    <p class="msg" id="gmsg" aria-live="polite" style="min-height:24px;margin:12px 0 0"></p>
+    <button class="go" id="again" type="button" style="font:600 15px Inter;border:1px solid var(--gold);background:var(--gold);color:#2a0610;border-radius:20px;padding:10px 18px;cursor:pointer;display:none">Rigioca</button>
+  </div>
+
+  <h2>Errori da evitare</h2>
+  <ul>
+    <li><b>Jack TS al posto del TRS</b> su un'uscita bilanciata: il segnale passa, ma perdi il bilanciamento e a volte metà livello.</li>
+    <li><b>Jack sulle casse amplificate di potenza</b>: per le casse passive si usa lo speakON, che si blocca e regge la corrente. Un jack si sfila e può andare in corto.</li>
+    <li><b>Cuffie da telefono (TRRS) nel jack da 3,5 di un mixer</b>: i contatti non coincidono, e senti male o solo un lato.</li>
+    <li><b>Staccare un powerCON classico sotto carico</b>: va scollegato con l'apparecchio spento. Esiste il powerCON TRUE1, pensato per essere collegato e staccato anche sotto tensione.</li>
+    <li><b>Cavi di rete normali per lo stagebox digitale</b>: in tournée servono cavi e connettori robusti come l'etherCON, e meglio un cavo di scorta già steso.</li>
+  </ul>
+
+  <h2>Mettiti alla prova</h2>
+  <div id="quiz"></div>
+
+  <h2>Fonti</h2>
+  <div class="box">
+    <ul style="margin:0;padding-left:18px;font-size:15px">
+      <li>Spine industriali CEE: norma IEC 60309 (codice colori: giallo 110 V, blu 230 V, rosso 400 V)</li>
+    <li>Connettori speakON, powerCON, etherCON, XLR: <a href="https://www.neutrik.com/" rel="noopener">Neutrik</a>, produttore</li>
+      <li>Jack TS, TRS e TRRS: <a href="https://www.thomann.it/blog/didattica/" rel="noopener">Blog didattico Thomann</a></li>
+      <li>Collegamenti bilanciati e assegnazione dei pin XLR: norma IEC 60268-12 e guide tecniche dei produttori di microfoni come <a href="https://www.shure.com/" rel="noopener">Shure</a></li>
+    </ul>
+  </div>
+
+  <div class="next"><a href="../../">← Tutti gli articoli di Hall Lab</a><span>Leggi anche: <a href="../rf-explorer/">RF Explorer</a> · <a href="../../orecchio/innesco/">Trova l'innesco</a></span></div>
+</main>
+
+<footer><div class="in">Hall Lab · Hall Music · Andrea Sala, fonico a Roma · I nomi dei prodotti citati sono marchi dei rispettivi proprietari · © 2026</div></footer>
+
+<script>
+const G='#ffcf6e',W='#e9e0e2',M='#8a7077',B='#0b0306';
+const jack=(rings,len,cap)=>{let s=`<rect x="70" y="30" width="38" height="24" rx="5" fill="${M}"/><rect x="${70-len}" y="36" width="${len}" height="12" fill="${W}"/>`;
+  rings.forEach(x=>s+=`<rect x="${x}" y="35" width="3" height="14" fill="${B}"/>`);s+=`<path d="M${70-len} 36 q-6 6 0 12z" fill="${W}"/>`;if(cap)s+=`<text x="88" y="70" fill="${M}" font-size="9" text-anchor="middle" font-family="Inter">${cap}</text>`;return s};
+const C=[
+ {id:'xlrm',n:'XLR maschio',d:'Il connettore dei microfoni e delle linee bilanciate. Tre pin, si blocca con il gancio. Il maschio è l\'uscita: microfono, uscita del mixer.',s:`<circle cx="55" cy="42" r="30" fill="${M}"/><circle cx="55" cy="42" r="24" fill="${B}"/><circle cx="44" cy="36" r="4" fill="${G}"/><circle cx="66" cy="36" r="4" fill="${G}"/><circle cx="55" cy="54" r="4" fill="${G}"/><rect x="51" y="12" width="8" height="5" fill="${B}"/>`},
+ {id:'xlrf',n:'XLR femmina',d:'La parte che riceve: ingresso del mixer, dello stagebox, della cassa amplificata. Tre fori e il pulsante per sganciare.',s:`<circle cx="55" cy="42" r="30" fill="${M}"/><circle cx="55" cy="42" r="24" fill="#2a1a1e"/><circle cx="44" cy="36" r="4.5" fill="${B}"/><circle cx="66" cy="36" r="4.5" fill="${B}"/><circle cx="55" cy="54" r="4.5" fill="${B}"/><rect x="80" y="38" width="10" height="8" rx="2" fill="${G}"/>`},
+ {id:'ts',n:'Jack TS 6,3 mm',d:'Punta e corpo, un solo anello di separazione: sbilanciato e mono. Chitarre, bassi, tastiere, pedali.',s:jack([40],44),cap:'T · S'},
+ {id:'trs',n:'Jack TRS 6,3 mm',d:'Punta, anello e corpo: due anelli di separazione. Linea bilanciata mono, oppure stereo per le cuffie, o insert del mixer.',s:jack([34,46],44),cap:'T · R · S'},
+ {id:'trrs',n:'Minijack TRRS 3,5 mm',d:'Il jack piccolo con tre anelli: cuffie con microfono di telefoni e computer. Non va confuso con il minijack stereo TRS.',s:jack([44,51,58],30),cap:'T · R · R · S'},
+ {id:'rca',n:'RCA',d:'Il connettore «da hi-fi»: sbilanciato, rosso e bianco per destra e sinistra. Lettori, mixer piccoli, uscite di computer e DJ.',s:`<rect x="62" y="34" width="34" height="16" rx="4" fill="${M}"/><rect x="34" y="31" width="30" height="22" rx="3" fill="#c0392b"/><rect x="28" y="39" width="10" height="6" fill="${W}"/><rect x="18" y="40.5" width="12" height="3" fill="${W}"/>`},
+ {id:'spk',n:'speakON',d:'Il connettore per le casse passive: porta la potenza dell\'amplificatore, si gira e si blocca: non si sfila e i contatti non restano scoperti.',s:`<circle cx="55" cy="42" r="30" fill="${M}"/><circle cx="55" cy="42" r="22" fill="${B}"/><circle cx="55" cy="42" r="8" fill="${G}"/><rect x="51" y="14" width="8" height="9" fill="${G}"/><rect x="51" y="61" width="8" height="9" fill="${G}"/>`},
+ {id:'bnc',n:'BNC',d:'Si avvita con un quarto di giro a baionetta. Nell\'audio lo trovi sulle antenne dei radiomicrofoni e sul word clock.',s:`<rect x="38" y="26" width="34" height="32" rx="4" fill="${M}"/><rect x="72" y="32" width="26" height="20" rx="3" fill="#5a4248"/><rect x="24" y="36" width="16" height="12" rx="2" fill="${W}"/><circle cx="55" cy="26" r="3" fill="${G}"/><circle cx="55" cy="58" r="3" fill="${G}"/><rect x="16" y="40" width="10" height="4" fill="${G}"/>`},
+];
+C.push(
+ {id:'pcb',n:'powerCON blu',d:'Corrente elettrica per casse amplificate, mixer e processori. Il blu è l\'ingresso: porta la corrente dentro l\'apparecchio. Si gira e si blocca.',s:`<circle cx="55" cy="42" r="30" fill="#2e6fc9"/><circle cx="55" cy="42" r="22" fill="${B}"/><rect x="45" y="30" width="20" height="5" rx="2" fill="${W}"/><rect x="45" y="49" width="20" height="5" rx="2" fill="${W}"/><rect x="52" y="38" width="6" height="8" fill="${W}"/><rect x="51" y="12" width="8" height="6" fill="${B}"/>`},
+ {id:'pcg',n:'powerCON grigio',d:'Il fratello grigio del powerCON blu: è l\'uscita, per portare la corrente da una cassa alla successiva (link). Non si scambiano: forme diverse apposta.',s:`<circle cx="55" cy="42" r="30" fill="#b9b3b5"/><circle cx="55" cy="42" r="22" fill="${B}"/><rect x="45" y="30" width="20" height="5" rx="2" fill="${W}"/><rect x="45" y="49" width="20" height="5" rx="2" fill="${W}"/><rect x="52" y="38" width="6" height="8" fill="${W}"/><rect x="51" y="66" width="8" height="6" fill="${B}"/>`},
+ {id:'cee16',n:'CEE 16 A blu',d:'La presa industriale blu da 230 V monofase, a 3 poli (due poli più la terra). È la più comune sui palchi: alimenta la regia, le ciabatte e le casse amplificate.',s:`<circle cx="55" cy="42" r="28" fill="#2e6fc9"/><circle cx="55" cy="42" r="21" fill="${B}"/><circle cx="68.3" cy="34.3" r="3.1" fill="${W}"/><circle cx="41.7" cy="34.3" r="3.1" fill="${W}"/><circle cx="55.0" cy="57.4" r="4.5" fill="${W}"/><rect x="52" y="11" width="6" height="7" fill="#2e6fc9"/>`},
+ {id:'cee32',n:'CEE 32 A rossa',d:'Rossa vuol dire 400 V trifase. A 5 poli (tre fasi, neutro e terra): la trovi sui quadri dei service per alimentare rack di amplificatori e distribuzioni.',s:`<circle cx="55" cy="42" r="30" fill="#d8382f"/><circle cx="55" cy="42" r="23" fill="${B}"/><circle cx="70.5" cy="36.4" r="3.3" fill="${W}"/><circle cx="67.6" cy="52.6" r="3.3" fill="${W}"/><circle cx="42.4" cy="52.6" r="3.3" fill="${W}"/><circle cx="39.5" cy="36.4" r="3.3" fill="${W}"/><circle cx="55.0" cy="58.5" r="4.8" fill="${W}"/><rect x="52" y="9" width="6" height="7" fill="#d8382f"/>`},
+ {id:'cee63',n:'CEE 63 A rossa',ng:1,d:'Sempre rossa e trifase a 5 poli, ma più grande e con un contatto in più (il pilota): porta molta più corrente. La usi per i quadri principali degli impianti grandi.',s:`<circle cx="55" cy="42" r="36" fill="#d8382f"/><circle cx="55" cy="42" r="29" fill="${B}"/><circle cx="73.6" cy="35.2" r="4.0" fill="${W}"/><circle cx="70.2" cy="54.7" r="4.0" fill="${W}"/><circle cx="39.8" cy="54.7" r="4.0" fill="${W}"/><circle cx="36.4" cy="35.2" r="4.0" fill="${W}"/><circle cx="55.0" cy="61.8" r="5.8" fill="${W}"/><rect x="52" y="3" width="6" height="7" fill="#d8382f"/>`},
+ {id:'schuko',n:'Schuko',d:'La spina di casa a due poli tondi con la messa a terra laterale. In regia la usi per ciabatte, computer e piccoli apparecchi.',s:`<circle cx="55" cy="42" r="30" fill="${W}"/><circle cx="55" cy="42" r="24" fill="#d8d0d2"/><circle cx="44" cy="42" r="4" fill="${B}"/><circle cx="66" cy="42" r="4" fill="${B}"/><rect x="51" y="13" width="8" height="6" fill="${M}"/><rect x="51" y="65" width="8" height="6" fill="${M}"/>`},
+ {id:'midi',n:'MIDI (DIN 5 poli)',d:'Il connettore tondo a cinque pin del MIDI: comandi tra tastiere, computer e mixer. Nel teatro spesso fa partire scene e cue.',s:`<circle cx="55" cy="42" r="28" fill="${M}"/><circle cx="55" cy="42" r="21" fill="${B}"/>${[[-14,4],[-10,-8],[0,-13],[10,-8],[14,4]].map(([x,y])=>`<circle cx="${55+x}" cy="${42+y}" r="2.6" fill="${G}"/>`).join('')}<rect x="52" y="58" width="6" height="5" fill="${M}"/>`},
+ {id:'tos',n:'Ottico TOSLINK',d:'Porta l\'audio digitale con la luce, dentro una fibra ottica: per esempio i canali ADAT tra schede audio e preamplificatori.',s:`<rect x="30" y="24" width="50" height="36" rx="5" fill="${M}"/><path d="M40 32 h30 v14 l-6 6 h-18 l-6 -6z" fill="${B}"/><circle cx="55" cy="42" r="4" fill="#ff5a5a"/>`}
+);
+// eventuale etherCON come extra spiegazione
+C.push({id:'ether',n:'etherCON',d:'Una presa di rete (RJ45) dentro un corpo robusto con aggancio: collega stagebox digitali e mixer nelle reti audio dal vivo.',s:`<circle cx="55" cy="42" r="30" fill="${M}"/><circle cx="55" cy="42" r="24" fill="#2a1a1e"/><rect x="40" y="30" width="30" height="24" rx="2" fill="${B}"/><g fill="${G}">${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${43+i*3.2}" y="32" width="1.6" height="6"/>`).join('')}</g><rect x="50" y="54" width="10" height="5" fill="${B}"/>`});
+const svg=(s,cap)=>`<svg viewBox="0 0 110 84" aria-hidden="true">${s}${cap?`<text x="88" y="70" fill="#8a7077" font-size="9" text-anchor="middle" font-family="Inter">${cap}</text>`:''}</svg>`;
+const GR=[['seg','Segnale audio','#ffcf6e','Portano il suono a livello di microfono o di linea: piccole tensioni, da proteggere dai disturbi.',['xlrm','xlrf','ts','trs','trrs','rca']],
+ ['dig','Segnale digitale e dati','#7cc4ff','Portano audio digitale, comandi e sincronismi tra le macchine.',['ether','bnc','midi','tos']],
+ ['pot','Potenza alle casse','#ff8a5c','Dall\'amplificatore alle casse passive: qui passa la potenza che muove gli altoparlanti.',['spk']],
+ ['cor','Corrente elettrica','#ff6b6b','L\'alimentazione degli apparecchi: attenzione, qui si parla di sicurezza. Nelle spine industriali CEE il colore dice la tensione: blu 230 V, rossa 400 V trifase (la gialla da 110 V è dei cantieri inglesi). La grandezza dice la corrente: 16, 32, 63 A.',['pcb','pcg','schuko','cee16','cee32','cee63']]];
+document.getElementById('cx').outerHTML=GR.map(([k,t,col,dsc,ids])=>`<h3 class="grp" style="--c:${col}">${t}</h3><p class="grpd">${dsc}</p><div class="cx">${ids.map(id=>C.find(c=>c.id===id)).map(c=>`<article style="border-left:4px solid ${col}">${svg(c.s,c.cap)}<div><h3>${c.n}</h3><p>${c.d}</p></div></article>`).join('')}</div>`).join('');
+
+// gioco: 8 a caso
+let pick,sel=null,done=0,err=0,t0=0,tim=0,best=null;
+try{best=+localStorage.getItem('hm_conn_best')||null}catch(e){}
+const fmt=x=>x.toFixed(1).replace('.',',')+' s';
+document.getElementById('best').textContent=best?fmt(best):'—';
+const sh=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+function newGame(){pick=sh(C.filter(c=>!c.ng)).slice(0,8);sel=null;done=0;err=0;t0=0;clearInterval(tim);
+  document.getElementById('done').textContent='0/8';document.getElementById('err').textContent='0';document.getElementById('tm').textContent='0,0 s';document.getElementById('gmsg').textContent='';document.getElementById('again').style.display='none';
+  document.getElementById('pics').innerHTML=sh(pick).map(c=>`<button type="button" class="pic" data-id="${c.id}" aria-label="Connettore da abbinare">${svg(c.s)}</button>`).join('');
+  document.getElementById('names').innerHTML=sh(pick).map(c=>`<button type="button" class="nm" data-id="${c.id}">${c.n}</button>`).join('')}
+function start(){if(!t0){t0=performance.now();tim=setInterval(()=>document.getElementById('tm').textContent=fmt((performance.now()-t0)/1000),100)}}
+document.getElementById('game').addEventListener('click',e=>{const b=e.target.closest('.pic,.nm');if(!b||b.classList.contains('ok'))return;start();
+  if(!sel||sel.classList.contains(b.classList.contains('pic')?'pic':'nm')){if(sel)sel.classList.remove('sel');sel=b;b.classList.add('sel');return}
+  const a=sel;sel=null;a.classList.remove('sel');
+  if(a.dataset.id===b.dataset.id){a.classList.add('ok');b.classList.add('ok');done++;document.getElementById('done').textContent=done+'/8';
+    const c=C.find(x=>x.id===a.dataset.id);document.getElementById('gmsg').innerHTML='✔ <b>'+c.n+'</b>: '+c.d;
+    if(done===8){clearInterval(tim);const t=(performance.now()-t0)/1000+err*3;let m='Fatto in '+fmt((performance.now()-t0)/1000)+(err?' con '+err+' errori (+3 s ciascuno): '+fmt(t):'')+'.';
+      if(!best||t<best){best=t;try{localStorage.setItem('hm_conn_best',t)}catch(x){};document.getElementById('best').textContent=fmt(t);m+=' Nuovo record! 🎉'}
+      document.getElementById('gmsg').innerHTML=m;document.getElementById('again').style.display=''}}
+  else{err++;document.getElementById('err').textContent=err;[a,b].forEach(x=>{x.classList.add('bad');setTimeout(()=>x.classList.remove('bad'),400)});document.getElementById('gmsg').textContent='Non è lui: riprova.'}});
+document.getElementById('again').addEventListener('click',newGame);newGame();
+
+const Q=[
+ {q:'In un XLR, quale pin è il «caldo» (+)?',a:['Pin 1','Pin 2','Pin 3'],ok:1,why:'Per convenzione il pin 1 è la massa, il 2 il caldo (+) e il 3 il freddo (−).'},
+ {q:'Perché un collegamento bilanciato raccoglie meno ronzii?',a:['Perché il cavo è più spesso','Perché i disturbi arrivano uguali sui due fili e si cancellano','Perché il segnale è più forte'],ok:1,why:'Il segnale viaggia dritto e rovesciato; all\'arrivo il rovesciato viene girato e sommato: il segnale si rinforza, il disturbo uguale sui due fili si cancella.'},
+ {q:'Per collegare un amplificatore a una cassa passiva usi…',a:['un jack TS','un XLR','uno speakON'],ok:2,why:'Lo speakON è fatto per portare la potenza alle casse: si blocca e non lascia contatti scoperti.'}
+];
+document.getElementById('quiz').innerHTML=Q.map((x,i)=>`<div class="q" data-i="${i}"><p>${i+1}. ${x.q}</p>${x.a.map((t,j)=>`<button type="button" data-j="${j}">${t}</button>`).join('')}<div class="why">${x.why}</div></div>`).join('');
+document.getElementById('quiz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=b.closest('.q');if(q.classList.contains('done'))return;
+  const x=Q[+q.dataset.i],j=+b.dataset.j;b.classList.add(j===x.ok?'ok':'no');q.querySelectorAll('button')[x.ok].classList.add('ok');q.classList.add('done');});
+</script>
+<script data-goatcounter="https://hallmusic.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
