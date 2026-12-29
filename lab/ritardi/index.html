@@ -111,8 +111,8 @@ footer .in{max-width:760px;margin:0 auto;padding:18px 20px}
 
   <h2>La temperatura conta</h2>
   <p>Il suono è più veloce quando fa caldo. Una formula semplice e abbastanza precisa:</p>
-  <span class="f">velocità (m/s) ≈ 331,3 + 0,606 × temperatura (°C)</span>
-  <p>A 10 °C il suono va a circa 337 m/s, a 35 °C a circa 352 m/s. Su 60 metri la differenza è di quasi 5 millisecondi. Non sembra molto, ma un concerto estivo che inizia alle 21 con 32 gradi e finisce a mezzanotte con 22 gradi cambia davvero. Per questo il ritardo si controlla anche durante lo show, non solo in prova.</p>
+  <span class="f">velocità (m/s) ≈ 331,4 + 0,607 × temperatura (°C)</span>
+  <p>A 10 °C il suono va a circa 337 m/s, a 35 °C a circa 352 m/s. Su 60 metri la differenza è di circa 7,5 millisecondi. Non sembra molto, ma un concerto estivo che inizia alle 21 con 32 gradi e finisce a mezzanotte con 22 gradi cambia davvero. Per questo il ritardo si controlla anche durante lo show, non solo in prova.</p>
 
   <h2>Il trucco: un pizzico in più</h2>
   <p>Allineare perfettamente palco e torre funziona sul tempo, ma c'è un effetto del nostro cervello: <b>sentiamo arrivare il suono da dove arriva per primo</b>. Se la torre arriva insieme o prima, il pubblico sente la voce "uscire" dalla torre, non dal palco, anche se guarda il cantante.</p>
@@ -153,9 +153,9 @@ footer .in{max-width:760px;margin:0 auto;padding:18px 20px}
   <h2>Fonti</h2>
   <div class="box">
     <ul style="margin:0;padding-left:18px;font-size:15px">
-      <li>Velocità del suono e temperatura: <a href="https://sengpielaudio.com/TemperatureSound.htm" rel="noopener">Sengpiel Audio</a> e <a href="https://hyperphysics.gsu.edu/hbase/Sound/souspe3.html" rel="noopener">HyperPhysics, Georgia State University</a></li>
+      <li>Velocità del suono e temperatura (formula 331,4 + 0,607 × T): Bob McCarthy, <i>Sound Systems: Design and Optimization</i>, cap. 1 «Transmission», pp. 5–6</li>
+      <li>Conferme: <a href="https://sengpielaudio.com/TemperatureSound.htm" rel="noopener">Sengpiel Audio</a> e <a href="https://hyperphysics.gsu.edu/hbase/Sound/souspe3.html" rel="noopener">HyperPhysics, Georgia State University</a></li>
       <li>Misura a doppio canale: <a href="https://www.rationalacoustics.com/" rel="noopener">Rational Acoustics, produttore di Smaart</a></li>
-      <li>Bob McCarthy, <i>Sound Systems: Design and Optimization</i>, Routledge</li>
     </ul>
   </div>
 
@@ -168,7 +168,7 @@ footer .in{max-width:760px;margin:0 auto;padding:18px 20px}
 const $=id=>document.getElementById(id), fmt=(n,d=1)=>n.toFixed(d).replace('.',',');
 function calc(){
   const d=+$('d').value,t=+$('t').value,x=+$('x').value;
-  const c=331.3+0.606*t, al=d/c*1000, tot=al+x;
+  const c=331.4+0.607*t, al=d/c*1000, tot=al+x;
   $('dv').textContent=d+' m';$('tv').textContent=t+' °C';$('xv').textContent='+'+x+' ms';
   $('sp').textContent=Math.round(c);$('al').textContent=fmt(al);$('tot').textContent=fmt(tot);
   draw(al,x);
