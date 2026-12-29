@@ -125,6 +125,16 @@ ol li,ul li{margin:6px 0}
     <li><b>Stesso segnale ma sfasato</b>: tutto è possibile, dal +6 dB fino a una cancellazione quasi totale quando le due onde arrivano opposte. È quello che succede, frequenza per frequenza, quando ti sposti tra due casse che suonano la stessa cosa.</li>
   </ul>
 
+  <h2>Le cinque zone della somma</h2>
+  <p>Bob McCarthy riassume tutto quello che può succedere quando due segnali uguali si sommano in cinque «zone». Dipendono da due cose sole: <b>quanto sono diversi di livello</b> e <b>quanto sono sfasati</b>.</p>
+  <table class="tbl"><tr><th>Zona</th><th>Quando</th><th>Cosa succede</th></tr>
+   <tr><td>Accoppiamento</td><td>Sfasamento entro 120° (un terzo di lunghezza d'onda)</td><td>Solo somma: da 0 a +6 dB. È la zona che cerchiamo, per esempio tra sub vicini.</td></tr>
+   <tr><td>Cancellazione</td><td>Sfasamento oltre i 120°, sempre dal lato della sottrazione</td><td>Solo perdita. Utile solo se vuoi togliere suono da una zona.</td></tr>
+   <tr><td>Pettine</td><td>Meno di 4 dB di differenza di livello, sfasamento che varia con la frequenza</td><td>Picchi fino a +6 dB e buchi anche totali: la zona da evitare.</td></tr>
+   <tr><td>Combinazione</td><td>Da 4 a 10 dB di differenza</td><td>Somme e buchi limitati: la variazione resta entro 6 dB.</td></tr>
+   <tr><td>Isolamento</td><td>Oltre 10 dB di differenza</td><td>I due segnali quasi non interagiscono più.</td></tr></table>
+  <p>La lezione pratica: due sorgenti che suonano la stessa cosa allo stesso livello sono sicure solo se arrivano insieme. Se non possono arrivare insieme, conviene che una delle due sia almeno 10 dB più bassa dell'altra.</p>
+
   <div class="calc plot">
     <h3>Prova: due onde uguali, sfasale</h3>
     <svg id="wv" viewBox="0 0 400 160" aria-hidden="true"></svg>
@@ -150,9 +160,10 @@ ol li,ul li{margin:6px 0}
   <div id="quiz"></div>
   <h2>Fonti</h2>
   <div class="box"><ul style="margin:0;padding-left:18px;font-size:15px">
-    <li>Somma correlata e non correlata (+6 / +3 dB): <a href="https://www.prosoundweb.com/audio-summation-part-3-in-an-ongoing-series-on-essential-fundamentals/" rel="noopener">ProSoundWeb, serie sulla somma audio</a> e <a href="https://sengpielaudio.com/calculator-coherentsources.htm" rel="noopener">Sengpiel Audio</a></li>
-    <li>−6 dB per raddoppio di distanza: <a href="https://europe.yamaha.com/en/business/audio/resources/self-training/micro-tutorial/20170810/" rel="noopener">Yamaha Pro Audio</a></li>
-    <li>Per approfondire: Bob McCarthy, <i>Sound Systems: Design and Optimization</i></li>
+    <li>Somma, zone di accoppiamento, pettine, combinazione, isolamento e cancellazione: Bob McCarthy, <i>Sound Systems: Design and Optimization</i>, cap. 2 «Summation», pp. 60–78</li>
+    <li>−6 dB per raddoppio di distanza (legge dell'inverso del quadrato): Bob McCarthy, <i>Sound Systems: Design and Optimization</i>, cap. 6 «Variation», p. 236</li>
+    <li>Conferme sulla somma correlata e non correlata (+6 / +3 dB): <a href="https://www.prosoundweb.com/audio-summation-part-3-in-an-ongoing-series-on-essential-fundamentals/" rel="noopener">ProSoundWeb, serie sulla somma audio</a> e <a href="https://sengpielaudio.com/calculator-coherentsources.htm" rel="noopener">Sengpiel Audio</a></li>
+    <li>Conferme sui −6 dB per raddoppio di distanza: <a href="https://europe.yamaha.com/en/business/audio/resources/self-training/micro-tutorial/20170810/" rel="noopener">Yamaha Pro Audio</a></li>
   </ul></div>
   <div class="next"><a href="../">← Tutti gli articoli di Hall Lab</a><span>Leggi anche: <a href="../ritardi/">Torri delay</a> · <a href="../livelli/">dBu, dBV, dBFS</a></span></div>
 </main>
