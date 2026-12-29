@@ -73,7 +73,13 @@ footer .in{max-width:760px;margin:0 auto;padding:18px 20px}
 .area{margin:34px 0}
 .area h2{margin:0 0 4px}
 .area>p{color:var(--mute);margin:0 0 14px}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 30px}
+.search{margin-top:30px}
+.search input{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid #ffcf6e55;border-radius:12px;padding:13px 16px;outline:none}
+.search input:focus{border-color:var(--gold)}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.cats button{font:600 13.5px Inter;border:1px solid var(--line);background:#0005;color:var(--ink);border-radius:20px;padding:7px 13px;cursor:pointer}
+.cats button[aria-pressed=true]{background:var(--gold);color:#2a0610;border-color:var(--gold)}
 .card{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;transition:border-color .2s,transform .2s}
 a.card:hover{border-color:#ffcf6e88;transform:translateY(-2px)}
 .card small{font:600 11.5px Inter;letter-spacing:.05em;text-transform:uppercase;color:var(--gold)}
@@ -97,41 +103,25 @@ a.card:hover{border-color:#ffcf6e88;transform:translateY(-2px)}
   <p class="lead" style="margin-top:14px">Fare il fonico è il mio lavoro, ma prima ancora è la mia passione. Hall Lab è il posto dove la condivido: smonto il mestiere pezzo per pezzo e te lo faccio provare. Come si allinea un impianto, come si trovano le frequenze per i radiomicrofoni, come si ferma un fischio prima che lo senta il pubblico. Con disegni, esempi da toccare con mano e qualche gioco per allenare l'orecchio.</p>
   <p style="color:var(--mute);font-size:15px">Gratis, per chi comincia e per chi vuole ripassare. Ogni cosa è controllata su fonti ufficiali, che trovi in fondo a ogni pagina. — Andrea Sala, fonico di teatro e di eventi a Roma</p>
 
-  <section class="area">
-    <h2>Come funziona</h2>
-    <p>Le spiegazioni, a tappe, dalla base in su.</p>
-    <div class="cards">
-      <a class="card" href="ritardi/"><small>Impianti · lezione 1</small><b>Torri delay: quanto ritardarle, e perché</b><span>Con il calcolatore distanza → millisecondi.</span></a>
-      <div class="card soon"><small>Impianti · in arrivo</small><b>Perché due casse uguali non suonano il doppio</b><span>Somme, fase e cancellazioni.</span></div>
-      <div class="card soon"><small>Il mix · in arrivo</small><b>Il compressore spiegato facile</b><span>Con un compressore da regolare ascoltando.</span></div>
-      <div class="card soon"><small>Le basi · in arrivo</small><b>Il percorso del segnale</b><span>Dal microfono al pubblico, schema interattivo.</span></div>
-    </div>
-  </section>
-
-  <section class="area">
-    <h2>La mia cassetta degli attrezzi</h2>
-    <p>Gli strumenti del mestiere: cos'è, a cosa serve, come si usa ed errori da evitare.</p>
-    <div class="cards">
-      <a class="card" href="attrezzi/rf-explorer/"><small>Radiofrequenze</small><b>RF Explorer: vedere l'invisibile</b><span>Con una scansione di esempio da esplorare.</span></a>
-      <div class="card soon"><small>Plugin · in arrivo</small><b>I plugin Waves dal vivo</b><span>Cosa fanno, come si usano, SoundGrid e latenza.</span></div>
-    </div>
-  </section>
-
-  <section class="area">
-    <h2>Giochi d'orecchio</h2>
-    <p>Con punteggio e record. I suoni li genera il tuo browser.</p>
-    <div class="cards">
-      <a class="card" href="orecchio/innesco/"><small>Gioco 1</small><b>Trova l'innesco</b><span>Taglia il fischio con l'EQ prima che esploda.</span></a>
-      <div class="card soon"><small>Gioco 2 · in arrivo</small><b>Che rumore è?</b><span>Bianco, rosa o marrone.</span></div>
-      <div class="card soon"><small>Gioco 3 · in arrivo</small><b>Indovina la frequenza</b><span>200 Hz o 1 kHz? Dalle ottave ai terzi.</span></div>
-      <div class="card soon"><small>Gioco 4 · in arrivo</small><b>Quale banda è alzata?</b><span>Prima e dopo l'EQ: dove hanno messo le mani?</span></div>
-    </div>
-  </section>
+  <div class="search"><input id="q" type="search" placeholder="Cerca: delay, radiomicrofoni, EQ, feedback…" aria-label="Cerca negli articoli di Hall Lab"><div class="cats" id="cats"><button type="button" data-c="" aria-pressed="true">Tutto</button><button type="button" data-c="come" aria-pressed="false">Come funziona</button><button type="button" data-c="attrezzi" aria-pressed="false">Cassetta degli attrezzi</button><button type="button" data-c="giochi" aria-pressed="false">Giochi d'orecchio</button></div></div>
+  <div class="cards" id="arts">
+    <a class="card" href="orecchio/innesco/" data-c="giochi" data-k="feedback larsen innesco inneschi fischio fischi eq equalizzatore grafico terzi ottava frequenze orecchio gioco"><small>Giochi d'orecchio</small><b>Trova l'innesco</b><span>Un fischio sta crescendo: taglialo con l'EQ prima che esploda. Con punteggio e record.</span></a>
+    <a class="card" href="attrezzi/rf-explorer/" data-c="attrezzi" data-k="rf explorer radiomicrofoni in-ear frequenze scansione analizzatore spettro wireless workbench uhf tv coordinamento intermodulazione"><small>Cassetta degli attrezzi</small><b>RF Explorer: vedere l'invisibile</b><span>A cosa serve l'analizzatore di spettro tascabile, con una scansione da esplorare.</span></a>
+    <a class="card" href="ritardi/" data-c="come" data-k="torri torre delay ritardo ritardi impianto allineamento line array velocità del suono temperatura smaart misura millisecondi"><small>Come funziona</small><b>Torri delay: quanto ritardarle, e perché</b><span>Perché senza ritardo c'è l'eco, e come si calcola. Con il calcolatore.</span></a>
+  </div>
+  <p id="none" style="display:none;color:var(--mute)">Nessun articolo trovato. Prova con un'altra parola, oppure scrivimi cosa ti piacerebbe leggere.</p>
 
   <div class="box"><p style="margin:0;font-size:15px">Hai trovato un errore o vuoi proporre un argomento? Scrivimi su <a href="https://www.instagram.com/salandrewhall/">Instagram @salandrewhall</a> o dal <a href="/#contatti">modulo contatti</a>.</p></div>
 </main>
 
 <footer><div class="in">Hall Lab · Hall Music · Andrea Sala, fonico a Roma · I nomi dei prodotti citati sono marchi dei rispettivi proprietari · © 2026</div></footer>
 <script data-goatcounter="https://hallmusic.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+const q=document.getElementById('q'),arts=[...document.querySelectorAll('#arts .card')];let cat='';
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function filter(){const w=norm(q.value).split(/\s+/).filter(Boolean);let n=0;arts.forEach(a=>{const t=norm(a.textContent+' '+a.dataset.k);const ok=(!cat||a.dataset.c===cat)&&w.every(x=>t.includes(x)||(x.length>=6&&t.includes(x.slice(0,-2)))||(x.length>=5&&t.includes(x.slice(0,-1))));a.style.display=ok?'':'none';if(ok)n++});document.getElementById('none').style.display=n?'none':''}
+q.addEventListener('input',filter);
+document.getElementById('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;document.querySelectorAll('#cats button').forEach(x=>x.setAttribute('aria-pressed',x===b));filter()});
+</script>
 </body>
 </html>
